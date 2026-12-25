@@ -289,7 +289,7 @@ export default function VendorRequestModal({
                     rows={4}
                     value={businessDescription}
                     onChange={(e) => setBusinessDescription(e.target.value)}
-                    placeholder="Detail what products you sell, estimated catalog size, business registration/TIN details, or storefront background..."
+                    placeholder="Detail what products you sell, estimated catalog size, business information background..."
                     className="w-full bg-zinc-50 dark:bg-white/2 border border-zinc-200 dark:border-white/10 rounded-2xl p-3.5 text-zinc-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500 transition-all resize-none shadow-sm"
                     required
                     disabled={loading}
