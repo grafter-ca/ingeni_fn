@@ -175,12 +175,12 @@ const ProductCard = ({ product, onOpenAuthModal, priority = false }: Props) => {
       {/* ── 2. Card Information Body ── */}
       <section className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between gap-2.5">
         <article className="space-y-1">
-          <div className="flex items-center justify-between gap-2">
+          <section className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 tracking-wide truncate max-w-[65%]">
               {product.category?.name || "General Matrix"}
             </span>
 
-            <div className="flex items-center gap-1 text-amber-500 text-xs shrink-0 font-semibold">
+            <section className="flex items-center gap-1 text-amber-500 text-xs shrink-0 font-semibold">
               <Star size={12} className="fill-current" />
               <span>{Number(averageRating).toFixed(1)}</span>
               {reviewCount > 0 && (
@@ -188,8 +188,8 @@ const ProductCard = ({ product, onOpenAuthModal, priority = false }: Props) => {
                   ({reviewCount})
                 </span>
               )}
-            </div>
-          </div>
+            </section>
+          </section>
 
           <h3 className="font-semibold text-zinc-900 dark:text-gray-100 text-xs sm:text-sm leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
             {product.title}
@@ -197,7 +197,7 @@ const ProductCard = ({ product, onOpenAuthModal, priority = false }: Props) => {
         </article>
 
         <article className="space-y-1.5 pt-1.5 border-t border-zinc-200 dark:border-white/5">
-          <div className="flex items-center gap-1.5 text-zinc-700 dark:text-gray-300">
+          <section className="flex items-center gap-1.5 text-zinc-700 dark:text-gray-300">
             <Store
               size={12}
               className="text-blue-600 dark:text-blue-400 shrink-0"
@@ -205,17 +205,17 @@ const ProductCard = ({ product, onOpenAuthModal, priority = false }: Props) => {
             <span className="text-[11px] font-medium truncate">
               {product.vendor?.storeName || "Ingeni Official Merchant"}
             </span>
-          </div>
+          </section>
 
-          <div className="flex items-center gap-1.5 text-zinc-500 dark:text-gray-500">
+          <section className="flex items-center gap-1.5 text-zinc-500 dark:text-gray-500">
             <MapPin size={12} className="shrink-0" />
             <span className="text-[11px] tracking-normal truncate">
               {product.location || "Kigali, Rwanda"}
             </span>
-          </div>
+          </section>
 
           {cleanPhone && (
-            <div className="flex items-center gap-1.5 pt-1">
+            <section className="flex items-center gap-1.5 pt-1">
               <ContactActionBtn
                 type="whatsapp"
                 to={cleanPhone}
@@ -237,22 +237,22 @@ const ProductCard = ({ product, onOpenAuthModal, priority = false }: Props) => {
                 <Phone size={10} />
                 Call
               </ContactActionBtn>
-            </div>
+            </section>
           )}
         </article>
 
         {/* ── 3. Footer: Price & Stock ── */}
         <article className="pt-2 flex items-center justify-between border-t border-zinc-200 dark:border-white/5 mt-auto gap-2">
-          <div>
+          <section>
             <span className="text-[10px] font-medium text-zinc-500 dark:text-gray-500 tracking-wide block">
               Unit Price
             </span>
             <p className="font-bold text-zinc-900 dark:text-white text-sm sm:text-base tracking-tight">
               RWF {Number(product.price).toLocaleString()}
             </p>
-          </div>
+          </section>
 
-          <div
+          <section
             className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border shrink-0 ${
               product.stock > 0
                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
@@ -260,7 +260,7 @@ const ProductCard = ({ product, onOpenAuthModal, priority = false }: Props) => {
             }`}
           >
             {product.stock > 0 ? `${product.stock} in stock` : "Sold Out"}
-          </div>
+          </section>
         </article>
       </section>
     </motion.section>

@@ -52,17 +52,17 @@ const AdminVendorPage = () => {
   const estimatedCommission = grossRevenue * PLATFORM_COMMISSION_RATE;
 
   return (
-    <div className="min-h-screen bg-[#050505] p-6 lg:p-8 text-white max-w-360 mx-auto space-y-8">
+    <section className="min-h-screen bg-[#050505] p-6 lg:p-8 text-white max-w-360 mx-auto space-y-8">
       {/* Header Section */}
       <header className="border-b border-white/10 pb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
+        <section>
           <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight flex items-center gap-3">
             <Store className="text-blue-500" size={30} /> Merchant Ecosystem
           </h1>
           <p className="mt-1.5 text-gray-400 text-xs lg:text-sm">
             Manage store onboarding requests, review merchant verification parameters, monitor operational metrics, and control fulfillment performance.
           </p>
-        </div>
+        </section>
 
         <button
           type="button"
@@ -79,9 +79,9 @@ const AdminVendorPage = () => {
       </header>
 
       {error && (
-        <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-red-300 text-xs font-medium">
+        <section className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-red-300 text-xs font-medium">
           {error}
-        </div>
+        </section>
       )}
 
       {/* Main Balanced Grid Layout */}
@@ -93,13 +93,13 @@ const AdminVendorPage = () => {
 
         {/* Operational Sidebar Overview */}
         <aside className="lg:col-span-4 space-y-6 sticky top-8">
-          <div className="rounded-3xl border border-white/10 bg-[#0a0a0a] p-6 shadow-xl space-y-5">
+          <section className="rounded-3xl border border-white/10 bg-[#0a0a0a] p-6 shadow-xl space-y-5">
             <h3 className="font-bold text-sm text-white flex items-center gap-2 border-b border-white/10 pb-3 uppercase tracking-wider">
               <TrendingUp size={16} className="text-blue-500" /> Operational Overview
             </h3>
 
-            <div className="space-y-3 text-xs">
-              <div className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
+            <section className="space-y-3 text-xs">
+              <section className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
                 <span className="text-gray-400 flex items-center gap-2 font-medium">
                   <Store size={14} className="text-blue-400" /> Total Active Vendors
                 </span>
@@ -109,34 +109,34 @@ const AdminVendorPage = () => {
                     / {safeVendors.length}
                   </span>
                 </span>
-              </div>
+              </section>
 
-              <div className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
+              <section className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
                 <span className="text-gray-400 flex items-center gap-2 font-medium">
                   <Smartphone size={14} className="text-emerald-400" /> MoMo Payout Ready
                 </span>
                 <span className="font-bold text-emerald-400 text-sm font-mono">
                   {momoConfiguredCount} / {safeVendors.length}
                 </span>
-              </div>
+              </section>
 
-              <div className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
+              <section className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
                 <span className="text-gray-400 flex items-center gap-2 font-medium">
                   <UserCheck size={14} className="text-amber-400" /> Pending Requests
                 </span>
                 <span className="font-bold text-amber-400 text-sm">
                   {safePending.length}
                 </span>
-              </div>
+              </section>
 
-              <div className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
+              <section className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
                 <span className="text-gray-400 font-medium">Ecosystem Revenue</span>
                 <span className="font-bold text-white text-sm">
                   {grossRevenue.toLocaleString()} RWF
                 </span>
-              </div>
+              </section>
 
-              <div className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
+              <section className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
                 <span className="text-gray-400 font-medium">Est. Commission (8%)</span>
                 <span className="font-bold text-blue-400 text-sm font-mono">
                   {estimatedCommission.toLocaleString(undefined, {
@@ -144,25 +144,25 @@ const AdminVendorPage = () => {
                   })}{" "}
                   RWF
                 </span>
-              </div>
+              </section>
 
-              <div className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
+              <section className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
                 <span className="text-gray-400 flex items-center gap-2 font-medium">
                   <Package size={14} className="text-indigo-400" /> Pending Orders
                 </span>
                 <span className="font-bold text-white text-sm">
                   {stats?.activeOrders ?? 0}
                 </span>
-              </div>
+              </section>
 
-              <div className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
+              <section className="flex justify-between items-center bg-white/2 hover:bg-white/4 transition-colors p-3.5 rounded-2xl border border-white/5">
                 <span className="text-gray-400 font-medium">Total Products Listed</span>
                 <span className="font-bold text-white text-sm">
                   {stats?.productCount ?? 0}
                 </span>
-              </div>
+              </section>
 
-              <div className="flex justify-between items-center bg-white/2 p-3.5 rounded-2xl border border-white/5 pt-3.5 mt-2">
+              <section className="flex justify-between items-center bg-white/2 p-3.5 rounded-2xl border border-white/5 pt-3.5 mt-2">
                 <span className="text-gray-400 flex items-center gap-2 font-medium">
                   <ShieldCheck size={14} className="text-green-400" /> System Status
                 </span>
@@ -175,12 +175,12 @@ const AdminVendorPage = () => {
                 >
                   {isLoading ? "Synchronizing..." : "Healthy"}
                 </span>
-              </div>
-            </div>
-          </div>
+              </section>
+            </section>
+          </section>
         </aside>
       </main>
-    </div>
+    </section>
   );
 };
 

@@ -29,7 +29,7 @@ const UserTable = ({ users, loading, refresh }: UserTableProps) => {
   };
 
   return (
-    <div className="overflow-x-auto custom-scrollbar">
+    <section className="overflow-x-auto custom-scrollbar">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-white/5 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 bg-white/5">
@@ -40,12 +40,12 @@ const UserTable = ({ users, loading, refresh }: UserTableProps) => {
             <th className="px-8 py-6 text-right">Operations</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-white/5">
+        <tbody className="sectionide-y sectionide-white/5">
           {loading ? (
             [...Array(6)].map((_, i) => (
               <tr key={i} className="animate-pulse">
                  <td colSpan={5} className="px-8 py-8">
-                    <div className="h-4 bg-white/5 rounded-full w-3/4"></div>
+                    <section className="h-4 bg-white/5 rounded-full w-3/4"></section>
                  </td>
               </tr>
             ))
@@ -55,16 +55,16 @@ const UserTable = ({ users, loading, refresh }: UserTableProps) => {
             return (
               <tr key={user.id} className="group hover:bg-white/2 transition-all duration-300">
                 <td className="px-8 py-6">
-                  <div className="flex items-center gap-4">
-                    <div className="relative">
+                  <section className="flex items-center gap-4">
+                    <section className="relative">
                       <img src={user.image} alt="" className="w-10 h-10 rounded-xl border border-white/10 object-cover" />
-                      <div className={`absolute -bottom-1 -right-1 w-3 h-3 border-2 border-[#0a0a0a] rounded-full ${isBanned ? 'bg-red-500' : 'bg-green-500'}`}></div>
-                    </div>
-                    <div>
+                      <section className={`absolute -bottom-1 -right-1 w-3 h-3 border-2 border-[#0a0a0a] rounded-full ${isBanned ? 'bg-red-500' : 'bg-green-500'}`}></section>
+                    </section>
+                    <section>
                       <p className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">{user.name}</p>
                       <p className="text-[10px] font-mono text-gray-600 uppercase tracking-tighter">UID: {user.id.slice(0, 8)}</p>
-                    </div>
-                  </div>
+                    </section>
+                  </section>
                 </td>
                 <td className="px-8 py-6">
                   <span className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border shadow-sm ${
@@ -85,17 +85,17 @@ const UserTable = ({ users, loading, refresh }: UserTableProps) => {
                   </span>
                 </td>
                 <td className="px-8 py-6">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2 text-[11px] text-gray-400 font-medium">
+                  <section className="space-y-1.5">
+                    <section className="flex items-center gap-2 text-[11px] text-gray-400 font-medium">
                       <Mail size={12} className="text-blue-500/50" /> {user.email}
-                    </div>
-                    <div className="flex items-center gap-2 text-[10px] text-gray-600 font-bold uppercase tracking-tight">
+                    </section>
+                    <section className="flex items-center gap-2 text-[10px] text-gray-600 font-bold uppercase tracking-tight">
                       <Calendar size={12} /> {new Date(user.createdAt).toLocaleDateString()}
-                    </div>
-                  </div>
+                    </section>
+                  </section>
                 </td>
                 <td className="px-8 py-6 text-right">
-                  <div className="flex justify-end gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <section className="flex justify-end gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <button 
                       title="View Profile" 
                       onClick={() => openModal(user, "view")} 
@@ -134,7 +134,7 @@ const UserTable = ({ users, loading, refresh }: UserTableProps) => {
                     >
                       <Trash2 size={15} />
                     </button>
-                  </div>
+                  </section>
                 </td>
               </tr>
             );
@@ -150,7 +150,7 @@ const UserTable = ({ users, loading, refresh }: UserTableProps) => {
           refresh={refresh}
         />
       )}
-    </div>
+    </section>
   );
 };
 

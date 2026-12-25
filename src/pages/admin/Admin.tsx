@@ -73,42 +73,42 @@ function Admin() {
 
   if (isAuthLoading) {
     return (
-      <div className="text-white p-6 font-mono text-xs uppercase tracking-widest">
+      <section className="text-white p-6 font-mono text-xs uppercase tracking-widest">
         Verifying session...
-      </div>
+      </section>
     );
   }
 
   if (!user) {
     return (
-      <div className="text-red-500 p-6 font-mono text-xs uppercase tracking-widest">
+      <section className="text-red-500 p-6 font-mono text-xs uppercase tracking-widest">
         Access Denied. Admin privileges required.
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="space-y-10 animate-in fade-in duration-700">
+    <section className="space-y-10 animate-in fade-in duration-700">
       {/* Header Section */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
-        <div>
+      <section className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+        <section>
           <h1 className="text-3xl font-bold tracking-tighter text-white uppercase">
             Core Overview
           </h1>
           <p className="text-[10px] font-black text-gray-600 uppercase tracking-[0.3em] mt-1">
             System Intelligence &amp; Resource Management
           </p>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {syncWarnings.length > 0 && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">
+        <section className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">
           Missing or unmapped backend routes: {syncWarnings.join(" • ")}
-        </div>
+        </section>
       )}
 
       {/* Core Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <StatCard
           title="Total Users"
           value={loading ? "..." : userCount}
@@ -127,27 +127,27 @@ function Admin() {
           icon={<ShoppingCart size={20} />}
           color="text-amber-500"
         />
-      </div>
+      </section>
 
       {/* Traffic Analytics Graph/Card Section */}
-      <div className="space-y-4">
+      <section className="space-y-4">
         <h3 className="text-[10px] font-black text-gray-700 uppercase tracking-[0.4em] ml-2">
           Customer Engagement Analytics
         </h3>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <TrafficAnalyticsCard
             vendorId="global-store"
             vendorName="Platform Overall"
           />
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Operational Quick Links */}
-      <div className="space-y-4">
+      <section className="space-y-4">
         <h3 className="text-[10px] font-black text-gray-700 uppercase tracking-[0.4em] ml-2">
           Quick Operations
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <QuickLink
             href="/admin/users"
             label="Registry"
@@ -166,9 +166,9 @@ function Admin() {
             desc="Order Processing"
             accent="group-hover:text-amber-400"
           />
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 }
 
@@ -187,7 +187,7 @@ const QuickLink = ({
     href={href}
     className="group p-6 bg-[#0a0a0a] border border-white/5 rounded-4xl hover:bg-white/10 transition-all relative overflow-hidden block"
   >
-    <div className="flex justify-between items-center mb-1">
+    <section className="flex justify-between items-center mb-1">
       <span
         className={`text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 ${accent} transition-colors`}
       >
@@ -197,7 +197,7 @@ const QuickLink = ({
         size={14}
         className="text-gray-700 group-hover:text-white transition-colors"
       />
-    </div>
+    </section>
     <p className="text-sm font-bold text-white/80">{desc}</p>
   </a>
 );

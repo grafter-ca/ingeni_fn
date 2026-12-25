@@ -47,10 +47,10 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto select-none">
+      <section className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto select-none">
         
         {/* Backdrop */}
-        <motion.div 
+        <motion.section 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -59,7 +59,7 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
         />
 
         {/* Modal Container */}
-        <motion.div
+        <motion.section
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -68,7 +68,7 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
         >
           
           {/* Subtle Ambient Glow */}
-          <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+          <section className="absolute -top-24 -right-24 w-48 h-48 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Close Button */}
           <button 
@@ -82,10 +82,10 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
 
           {/* CASE 1: USER IS NOT LOGGED IN */}
           {!user?.user?.id ? (
-            <div className="text-center py-4 sm:py-6">
-              <div className="w-14 h-14 bg-blue-600/10 border border-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 text-blue-600 dark:text-blue-400 shadow-inner">
+            <section className="text-center py-4 sm:py-6">
+              <section className="w-14 h-14 bg-blue-600/10 border border-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 text-blue-600 dark:text-blue-400 shadow-inner">
                 <Lock size={24} />
-              </div>
+              </section>
               <h2 className="text-xl sm:text-2xl font-bold font-poppins text-zinc-900 dark:text-white mb-2 tracking-tight">
                 Authentication Required
               </h2>
@@ -93,7 +93,7 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                 You must sign in or register an account before submitting a vendor onboarding request.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <section className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
                   label="Sign In"
                   variant="primary"
@@ -112,14 +112,14 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                     navigate("/register");
                   }}
                 />
-              </div>
-            </div>
+              </section>
+            </section>
           ) : submitted ? (
             /* CASE 2: SUCCESS STATE */
-            <div className="text-center py-4 sm:py-6">
-              <div className="w-14 h-14 bg-emerald-600/10 border border-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 text-emerald-600 dark:text-emerald-400 shadow-inner">
+            <section className="text-center py-4 sm:py-6">
+              <section className="w-14 h-14 bg-emerald-600/10 border border-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 text-emerald-600 dark:text-emerald-400 shadow-inner">
                 <Store size={24} />
-              </div>
+              </section>
               <h2 className="text-xl sm:text-2xl font-bold font-poppins text-zinc-900 dark:text-white mb-2 tracking-tight">
                 Request Dispatched
               </h2>
@@ -136,33 +136,33 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                   onClose();
                 }}
               />
-            </div>
+            </section>
           ) : (
             /* CASE 3: LOGGED IN - SHOW FORM */
-            <div>
-              <div className="flex items-center gap-3.5 mb-6 pr-8">
-                <div className="w-12 h-12 bg-blue-600/10 border border-blue-500/20 rounded-2xl flex items-center justify-center shrink-0 text-blue-600 dark:text-blue-400 shadow-inner">
+            <section>
+              <section className="flex items-center gap-3.5 mb-6 pr-8">
+                <section className="w-12 h-12 bg-blue-600/10 border border-blue-500/20 rounded-2xl flex items-center justify-center shrink-0 text-blue-600 dark:text-blue-400 shadow-inner">
                   <Store size={22} />
-                </div>
-                <div>
+                </section>
+                <section>
                   <h2 className="text-base sm:text-lg font-bold font-poppins text-zinc-900 dark:text-white tracking-wide">
                     Request Vendor Account
                   </h2>
                   <p className="text-xs text-zinc-500 dark:text-gray-400 font-mono mt-0.5">
                     Authenticated as <span className="text-zinc-800 dark:text-gray-200 font-medium">{user.user.email}</span>
                   </p>
-                </div>
-              </div>
+                </section>
+              </section>
 
               {error && (
-                <div className="mb-5 p-3.5 bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs rounded-xl flex items-center gap-2">
+                <section className="mb-5 p-3.5 bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs rounded-xl flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
                   <span>{error}</span>
-                </div>
+                </section>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
+                <section>
                   <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-2 font-semibold flex items-center gap-1.5">
                     <Sparkles size={12} className="text-blue-500" />
                     Business Description & Inventory Scope
@@ -176,7 +176,7 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                     required
                     disabled={loading}
                   />
-                </div>
+                </section>
 
                 <button
                   type="submit"
@@ -193,11 +193,11 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                   )}
                 </button>
               </form>
-            </div>
+            </section>
           )}
 
-        </motion.div>
-      </div>
+        </motion.section>
+      </section>
     </AnimatePresence>
   );
 }

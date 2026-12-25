@@ -72,9 +72,9 @@ export const VendorForm = () => {
   };
 
   return (
-    <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 shadow-xl space-y-6 max-w-3xl mx-auto">
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <div className="flex items-center gap-3">
+    <section className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 shadow-xl space-y-6 max-w-3xl mx-auto">
+      <section className="flex items-center justify-between border-b border-white/10 pb-4">
+        <section className="flex items-center gap-3">
           <button
             type="button"
             disabled={submitting}
@@ -92,18 +92,18 @@ export const VendorForm = () => {
               ? `Edit Merchant: ${isEditing.storeName}`
               : "Provision New Merchant Account"}
           </h2>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {errorMessage && (
-        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-medium">
+        <section className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-medium">
           {errorMessage}
-        </div>
+        </section>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="space-y-1.5">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <section className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
               Store Title / Brand Name *
             </label>
@@ -118,9 +118,9 @@ export const VendorForm = () => {
               placeholder="e.g., Kigali Apex Hub"
               className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
             />
-          </div>
+          </section>
 
-          <div className="space-y-1.5">
+          <section className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
               Phone Number
             </label>
@@ -131,9 +131,9 @@ export const VendorForm = () => {
               placeholder="+250 780 000 000"
               className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
             />
-          </div>
+          </section>
 
-          <div className="space-y-1.5">
+          <section className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
               MoMo Merchant Code
             </label>
@@ -144,9 +144,9 @@ export const VendorForm = () => {
               placeholder="e.g., 123456"
               className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-blue-500 font-medium"
             />
-          </div>
+          </section>
 
-          <div className="space-y-1.5">
+          <section className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
               Store Address
             </label>
@@ -157,10 +157,10 @@ export const VendorForm = () => {
               placeholder="Ex: Nyabugogo, Mumashyirahamwe"
               className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
             />
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="space-y-1.5">
+        <section className="space-y-1.5">
           <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
             Store Overview / Description
           </label>
@@ -171,9 +171,9 @@ export const VendorForm = () => {
             placeholder="Describe product categories, specialty lines, and fulfillment terms..."
             className="w-full bg-black/50 border border-white/10 rounded-xl p-4 text-xs text-white focus:outline-none focus:border-blue-500 font-medium resize-none"
           />
-        </div>
+        </section>
 
-        <div className="flex items-center gap-3 pt-2">
+        <section className="flex items-center gap-3 pt-2">
           <input
             type="checkbox"
             id="isActiveStore"
@@ -187,10 +187,10 @@ export const VendorForm = () => {
           >
             Active Merchant Store Status
           </label>
-        </div>
+        </section>
 
-        <div className="flex items-center justify-end pt-4 border-t border-white/10">
-          <div className="flex items-center gap-3">
+        <section className="flex items-center justify-end pt-4 border-t border-white/10">
+          <section className="flex items-center gap-3">
             <button
               type="button"
               disabled={submitting}
@@ -218,9 +218,9 @@ export const VendorForm = () => {
                 ? "Update Merchant Profile"
                 : "Create Merchant Profile"}
             </button>
-          </div>
-        </div>
+          </section>
+        </section>
       </form>
-    </div>
+    </section>
   );
 };

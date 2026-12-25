@@ -160,17 +160,17 @@ export default function AdminProducts() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white py-8 px-4 sm:px-6 lg:px-8 selection:bg-emerald-500/20">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <section className="min-h-screen bg-[#050505] text-white py-8 px-4 sm:px-6 lg:px-8 selection:bg-emerald-500/20">
+      <section className="max-w-7xl mx-auto space-y-6">
         {/* --- PAGE HEADER --- */}
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div>
-            <div className="flex items-center gap-2 text-emerald-400 mb-1.5">
+          <section>
+            <section className="flex items-center gap-2 text-emerald-400 mb-1.5">
               <Package size={16} />
               <span className="text-[10px] font-black uppercase tracking-[0.22em]">
                 Catalog &amp; Stock Operations
               </span>
-            </div>
+            </section>
             <h1 className="text-3xl font-black uppercase tracking-tight text-white">
               Inventory Catalog
             </h1>
@@ -187,20 +187,20 @@ export default function AdminProducts() {
                 "Manage marketplace listings, pricing, and product availability."
               )}
             </p>
-          </div>
+          </section>
 
           {/* Summary Telemetry Strip */}
-          <div className="flex items-center gap-4 bg-[#0a0a0a] border border-white/10 rounded-2xl px-4 py-2.5 self-start lg:self-auto">
-            <div>
+          <section className="flex items-center gap-4 bg-[#0a0a0a] border border-white/10 rounded-2xl px-4 py-2.5 self-start lg:self-auto">
+            <section>
               <p className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500">
                 Matching Assets
               </p>
               <p className="text-lg font-mono font-bold text-white">
                 {totalItems.toLocaleString()}
               </p>
-            </div>
-            <div className="h-7 w-px bg-white/10" />
-            <div>
+            </section>
+            <section className="h-7 w-px bg-white/10" />
+            <section>
               <p className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500">
                 Page
               </p>
@@ -210,8 +210,8 @@ export default function AdminProducts() {
                   /{totalPages}
                 </span>
               </p>
-            </div>
-            <div className="h-7 w-px bg-white/10" />
+            </section>
+            <section className="h-7 w-px bg-white/10" />
             <button
               type="button"
               onClick={() => syncCatalog(safePage, pageSize)}
@@ -225,12 +225,12 @@ export default function AdminProducts() {
                 className={isSyncing ? "animate-spin text-emerald-400" : ""}
               />
             </button>
-          </div>
+          </section>
         </header>
 
         {/* --- SEARCH, FILTER & SORT TOOLBAR --- */}
         <section className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-3.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          <div className="relative flex-1">
+          <section className="relative flex-1">
             <Search
               size={16}
               className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500"
@@ -245,9 +245,9 @@ export default function AdminProducts() {
               placeholder="Search products by name, SKU, or category..."
               className="w-full bg-[#050505] border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-gray-600 outline-none focus:border-emerald-500/40 transition"
             />
-          </div>
+          </section>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <section className="flex flex-wrap items-center gap-2.5">
             <select
               value={selectedCategory}
               onChange={(e) => {
@@ -327,26 +327,26 @@ export default function AdminProducts() {
                 Reset
               </button>
             )}
-          </div>
+          </section>
         </section>
 
         {/* --- ORCHESTRATED MANAGEMENT LAYER --- */}
         <section className="bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden shadow-xl">
           {isSyncing && productList.length === 0 ? (
-            <div className="p-20 flex flex-col items-center justify-center text-gray-500 gap-3">
+            <section className="p-20 flex flex-col items-center justify-center text-gray-500 gap-3">
               <Loader2 className="animate-spin text-emerald-500" size={36} />
               <p className="text-xs font-mono uppercase tracking-widest">
                 Syncing inventory catalog...
               </p>
-            </div>
+            </section>
           ) : (
-            <div className="p-4 sm:p-6">
+            <section className="p-4 sm:p-6">
               <ProductManagement />
-            </div>
+            </section>
           )}
 
           {/* --- PAGINATION BAR --- */}
-          <div className="px-6 py-4 bg-[#070707] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <section className="px-6 py-4 bg-[#070707] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs font-mono text-gray-400">
               Showing <span className="text-white font-bold">{startItem}</span>–
               <span className="text-white font-bold">{endItem}</span> of{" "}
@@ -354,7 +354,7 @@ export default function AdminProducts() {
               {totalItems === 1 ? "product" : "products"}
             </p>
 
-            <div className="flex items-center gap-1.5">
+            <section className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setCurrentPage(1)}
@@ -376,7 +376,7 @@ export default function AdminProducts() {
                 <span className="hidden sm:inline">Prev</span>
               </button>
 
-              <div className="flex items-center gap-1 mx-1">
+              <section className="flex items-center gap-1 mx-1">
                 {pageNumbers.map((page, idx) =>
                   page === "..." ? (
                     <span
@@ -402,7 +402,7 @@ export default function AdminProducts() {
                     </button>
                   ),
                 )}
-              </div>
+              </section>
 
               <button
                 type="button"
@@ -426,10 +426,10 @@ export default function AdminProducts() {
               >
                 <ChevronsRight size={15} />
               </button>
-            </div>
-          </div>
+            </section>
+          </section>
         </section>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 }

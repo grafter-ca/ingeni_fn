@@ -58,7 +58,7 @@ export default function SubscribeForm({
   };
 
   return (
-    <div className={`flex flex-col gap-2.5 ${className}`}>
+    <section className={`flex flex-col gap-2.5 ${className}`}>
       {description && (
         <p className="text-sm font-light text-zinc-500 dark:text-gray-400">
           {description}
@@ -109,6 +109,6 @@ export default function SubscribeForm({
           <span>{subscribedEmail} is active for Ingeni Market alerts.</span>
         </p>
       )}
-    </div>
+    </section>
   );
 }

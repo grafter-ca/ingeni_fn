@@ -6,7 +6,7 @@ import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 
 const IngeniLogo: React.FC = () => (
   <Link to="/" className="inline-flex flex-col items-center gap-2.5 select-none group">
-    <div className="w-20 h-20 rounded-full overflow-hidden bg-white dark:bg-white/4 border border-zinc-200 dark:border-white/10 p-1 shadow-md">
+    <section className="w-20 h-20 rounded-full overflow-hidden bg-white dark:bg-white/4 border border-zinc-200 dark:border-white/10 p-1 shadow-md">
       <img
         src="/ingeni-logo-2.png"
         alt="Ingeni Market Logo"
@@ -15,13 +15,13 @@ const IngeniLogo: React.FC = () => (
         fetchPriority="high"
         className="w-full h-full object-contain"
       />
-    </div>
-    <div className="flex flex-col leading-none">
+    </section>
+    <section className="flex flex-col leading-none">
       <span className="block text-lg font-extrabold tracking-widest uppercase font-mono text-zinc-900 dark:text-white leading-none">
         Ingeni  Portal
       </span>
       <span className="block text-[10px] font-medium tracking-widest uppercase font-mono text-zinc-500 dark:text-gray-400 leading-none">Market Place</span>
-    </div>
+    </section>
   </Link>
 );
 
@@ -102,7 +102,7 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors">
+    <section className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors">
       {/* Top Header */}
       <header className="w-full max-w-md mb-4 mx-auto flex items-center justify-between">
         <button
@@ -115,8 +115,8 @@ const Login: React.FC = () => {
       </header>
 
       {/* Main Form Container */}
-      <div className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 md:p-8 flex flex-col gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
-        <div className="flex flex-col items-center text-center gap-2.5 pb-1">
+      <section className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 md:p-8 flex flex-col gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
+        <section className="flex flex-col items-center text-center gap-2.5 pb-1">
           <IngeniLogo />
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white mt-1">
             Welcome Back
@@ -125,10 +125,10 @@ const Login: React.FC = () => {
             Sign in to access your Ingeni storefront, orders, and marketplace
             activity.
           </p>
-        </div>
+        </section>
 
         <form onSubmit={handleLogin} className="flex flex-col gap-4" noValidate>
-          <div className="space-y-1.5">
+          <section className="space-y-1.5">
             <label
               htmlFor="login-email"
               className="block text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1"
@@ -142,10 +142,10 @@ const Login: React.FC = () => {
               value={formData.email}
               onChange={(val: string) => handleChange("email", val)}
             />
-          </div>
+          </section>
 
-          <div className="space-y-1.5">
-            <div className="flex justify-between items-center ml-1">
+          <section className="space-y-1.5">
+            <section className="flex justify-between items-center ml-1">
               <label
                 htmlFor="login-password"
                 className="text-zinc-700 dark:text-gray-200 font-medium text-xs"
@@ -158,9 +158,9 @@ const Login: React.FC = () => {
               >
                 Forgot password?
               </Link>
-            </div>
-            <div className="relative flex items-center">
-              <div className="w-full [&_input]:pr-10">
+            </section>
+            <section className="relative flex items-center">
+              <section className="w-full [&_input]:pr-10">
                 <Input
                   label=""
                   type={showPassword ? "text" : "password"}
@@ -168,7 +168,7 @@ const Login: React.FC = () => {
                   value={formData.password}
                   onChange={(val: string) => handleChange("password", val)}
                 />
-              </div>
+              </section>
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
@@ -177,28 +177,28 @@ const Login: React.FC = () => {
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
-            </div>
-          </div>
+            </section>
+          </section>
 
           {localError && (
-            <div
+            <section
               role="alert"
               className="bg-red-500/10 border border-red-500/20 p-3.5 rounded-xl"
             >
               <p className="text-red-600 dark:text-red-400 text-xs text-center font-medium">
                 {localError}
               </p>
-            </div>
+            </section>
           )}
 
-          <div className="pt-2">
+          <section className="pt-2">
             <button
               type="submit"
               disabled={loading}
               className="w-full relative flex items-center justify-center px-4 py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-semibold rounded-xl shadow-md transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#0a0a0a]"
             >
               {loading ? (
-                <div className="flex items-center justify-center gap-2.5">
+                <section className="flex items-center justify-center gap-2.5">
                   <svg
                     className="animate-spin h-4 w-4 text-white shrink-0"
                     xmlns="http://www.w3.org/2000/svg"
@@ -220,12 +220,12 @@ const Login: React.FC = () => {
                     />
                   </svg>
                   <span>Signing in...</span>
-                </div>
+                </section>
               ) : (
                 "Sign In"
               )}
             </button>
-          </div>
+          </section>
         </form>
 
         <footer className="text-center pt-3 border-t border-zinc-100 dark:border-white/5">
@@ -239,11 +239,11 @@ const Login: React.FC = () => {
             </Link>
           </p>
         </footer>
-      </div>
+      </section>
 
       {/* Spacer for vertical alignment */}
-      <div className="max-w-md w-full mx-auto hidden md:block" />
-    </div>
+      <section className="max-w-md w-full mx-auto hidden md:block" />
+    </section>
   );
 };
 

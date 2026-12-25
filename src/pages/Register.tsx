@@ -31,7 +31,7 @@ const IngeniLogo: React.FC = () => (
     to="/"
     className="inline-flex flex-col items-center gap-2.5 select-none group"
   >
-    <div className="w-20 h-20 rounded-full overflow-hidden bg-white dark:bg-white/4 border border-zinc-200 dark:border-white/10 p-1 shadow-md">
+    <section className="w-20 h-20 rounded-full overflow-hidden bg-white dark:bg-white/4 border border-zinc-200 dark:border-white/10 p-1 shadow-md">
       <img
         src="/ingeni-logo-2.png"
         alt="Ingeni Market Logo"
@@ -40,7 +40,7 @@ const IngeniLogo: React.FC = () => (
         fetchPriority="high"
         className="w-full h-full object-contain"
       />
-    </div>
+    </section>
   </Link>
 );
 
@@ -197,7 +197,7 @@ const Register: React.FC = () => {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 sm:px-6 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors overflow-y-auto">
+      <section className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 sm:px-6 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors overflow-y-auto">
         <header className="w-full max-w-md mx-auto">
           <button
             type="button"
@@ -208,12 +208,12 @@ const Register: React.FC = () => {
           </button>
         </header>
 
-        <div className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 flex flex-col items-center text-center gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
+        <section className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 flex flex-col items-center text-center gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
           <IngeniLogo />
-          <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+          <section className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
             <MailCheck size={32} />
-          </div>
-          <div className="space-y-2">
+          </section>
+          <section className="space-y-2">
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
               Check your email
             </h1>
@@ -224,9 +224,9 @@ const Register: React.FC = () => {
               </span>
               . Please verify your inbox to activate your Ingeni Market account.
             </p>
-          </div>
+          </section>
 
-          <div className="w-full pt-4 border-t border-zinc-100 dark:border-white/10">
+          <section className="w-full pt-4 border-t border-zinc-100 dark:border-white/10">
             <button
               type="button"
               onClick={() => navigate("/login")}
@@ -234,15 +234,15 @@ const Register: React.FC = () => {
             >
               Proceed to Sign In
             </button>
-          </div>
-        </div>
-        <div className="max-w-md w-full mx-auto hidden md:block" />
-      </div>
+          </section>
+        </section>
+        <section className="max-w-md w-full mx-auto hidden md:block" />
+      </section>
     );
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 sm:px-6 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors overflow-y-auto">
+    <section className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 sm:px-6 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors overflow-y-auto">
       <header className="w-full max-w-md mx-auto mb-4">
         <button
           type="button"
@@ -253,8 +253,8 @@ const Register: React.FC = () => {
         </button>
       </header>
 
-      <div className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 flex flex-col gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
-        <div className="flex flex-col items-center text-center gap-2.5 border-b border-zinc-100 dark:border-white/10 pb-4">
+      <section className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 flex flex-col gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
+        <section className="flex flex-col items-center text-center gap-2.5 border-b border-zinc-100 dark:border-white/10 pb-4">
           <IngeniLogo />
           <h1 className="text-2xl capitalize font-bold tracking-tight text-zinc-900 dark:text-white mt-1">
             Create Your Ingeni account
@@ -265,20 +265,20 @@ const Register: React.FC = () => {
           </p>
 
           {/* 2-Step Progress Bar */}
-          <div className="w-full max-w-48 grid grid-cols-2 gap-1.5 pt-1">
-            <div className="h-1.5 rounded-full bg-blue-600 transition-colors" />
-            <div
+          <section className="w-full max-w-48 grid grid-cols-2 gap-1.5 pt-1">
+            <section className="h-1.5 rounded-full bg-blue-600 transition-colors" />
+            <section
               className={`h-1.5 rounded-full transition-colors ${
                 step === 2 ? "bg-blue-600" : "bg-zinc-200 dark:bg-white/10"
               }`}
             />
-          </div>
-        </div>
+          </section>
+        </section>
 
         <form onSubmit={handleNextStep} className="flex flex-col gap-4" noValidate>
           {step === 1 ? (
             <>
-              <div className="space-y-1.5">
+              <section className="space-y-1.5">
                 <label className="block text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1">
                   Full Name
                 </label>
@@ -289,9 +289,9 @@ const Register: React.FC = () => {
                   value={formData.name}
                   onChange={(val: string) => handleChange("name", val)}
                 />
-              </div>
+              </section>
 
-              <div className="space-y-1.5">
+              <section className="space-y-1.5">
                 <label className="block text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1">
                   Email Address
                 </label>
@@ -302,14 +302,14 @@ const Register: React.FC = () => {
                   value={formData.email}
                   onChange={(val: string) => handleChange("email", val)}
                 />
-              </div>
+              </section>
 
-              <div className="space-y-1.5">
+              <section className="space-y-1.5">
                 <label className="block text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1">
                   Password
                 </label>
-                <div className="relative flex items-center">
-                  <div className="w-full [&_input]:pr-10">
+                <section className="relative flex items-center">
+                  <section className="w-full [&_input]:pr-10">
                     <Input
                       label=""
                       type={showPassword ? "text" : "password"}
@@ -317,7 +317,7 @@ const Register: React.FC = () => {
                       value={formData.password}
                       onChange={(val: string) => handleChange("password", val)}
                     />
-                  </div>
+                  </section>
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
@@ -328,15 +328,15 @@ const Register: React.FC = () => {
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
-                </div>
-              </div>
+                </section>
+              </section>
 
-              <div className="space-y-1.5">
+              <section className="space-y-1.5">
                 <label className="block text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1">
                   Confirm Password
                 </label>
-                <div className="relative flex items-center">
-                  <div className="w-full [&_input]:pr-10">
+                <section className="relative flex items-center">
+                  <section className="w-full [&_input]:pr-10">
                     <Input
                       label=""
                       type={showConfirmPassword ? "text" : "password"}
@@ -346,7 +346,7 @@ const Register: React.FC = () => {
                         handleChange("confirmPassword", val)
                       }
                     />
-                  </div>
+                  </section>
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
@@ -363,11 +363,11 @@ const Register: React.FC = () => {
                       <Eye size={16} />
                     )}
                   </button>
-                </div>
-              </div>
+                </section>
+              </section>
 
               {/* Live Password Requirements Checklist */}
-              <div className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-white/3 border border-zinc-200 dark:border-white/10 space-y-2">
+              <section className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-white/3 border border-zinc-200 dark:border-white/10 space-y-2">
                 <p className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
                   Password requirements:
                 </p>
@@ -433,33 +433,33 @@ const Register: React.FC = () => {
                     <span>Must be unique (not a leaked/common password)</span>
                   </li>
                 </ul>
-              </div>
+              </section>
 
-              <div
+              <section
                 className={`pt-1 ${
                   !isPasswordStepValid ? "opacity-80" : ""
                 }`}
               >
                 <Button label="Continue" type="submit" />
-              </div>
+              </section>
             </>
           ) : (
             <>
               {/* Avatar URI Input Section */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex flex-wrap justify-between items-center ml-1 gap-1">
+              <section className="flex flex-col gap-1.5">
+                <section className="flex flex-wrap justify-between items-center ml-1 gap-1">
                   <label className="text-zinc-700 dark:text-gray-200 font-medium text-xs">
                     Profile Avatar URI (Optional)
                   </label>
                   <span className="text-[10px] text-zinc-400">
                     e.g. Cloudinary / Unsplash URL
                   </span>
-                </div>
+                </section>
 
-                <div className="relative flex items-center">
-                  <div className="absolute left-3.5 text-zinc-400 pointer-events-none">
+                <section className="relative flex items-center">
+                  <section className="absolute left-3.5 text-zinc-400 pointer-events-none">
                     <LinkIcon size={16} />
-                  </div>
+                  </section>
                   <input
                     type="url"
                     placeholder="https://res.cloudinary.com/.../avatar.png"
@@ -467,9 +467,9 @@ const Register: React.FC = () => {
                     onChange={(e) => handleChange("image", e.target.value)}
                     className="w-full bg-zinc-50 dark:bg-white/3 border border-zinc-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 pl-10 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-blue-500 transition-colors"
                   />
-                </div>
+                </section>
 
-                <div className="flex items-center justify-between px-1">
+                <section className="flex items-center justify-between px-1">
                   <span className="text-[10px] text-zinc-400">
                     Need a quick test placeholder?
                   </span>
@@ -485,11 +485,11 @@ const Register: React.FC = () => {
                   >
                     Use Sample URL
                   </button>
-                </div>
+                </section>
 
                 {formData.image && (
-                  <div className="flex items-center gap-3 p-2.5 bg-zinc-50 dark:bg-white/2 border border-zinc-200 dark:border-white/10 rounded-xl mt-1">
-                    <div className="w-9 h-9 rounded-full overflow-hidden bg-zinc-200 dark:bg-white/10 flex items-center justify-center shrink-0 border border-zinc-300 dark:border-white/10">
+                  <section className="flex items-center gap-3 p-2.5 bg-zinc-50 dark:bg-white/2 border border-zinc-200 dark:border-white/10 rounded-xl mt-1">
+                    <section className="w-9 h-9 rounded-full overflow-hidden bg-zinc-200 dark:bg-white/10 flex items-center justify-center shrink-0 border border-zinc-300 dark:border-white/10">
                       <img
                         src={formData.image}
                         alt="Avatar preview"
@@ -498,15 +498,15 @@ const Register: React.FC = () => {
                           (e.target as HTMLElement).style.display = "none";
                         }}
                       />
-                    </div>
+                    </section>
                     <span className="text-[11px] text-zinc-500 truncate flex-1">
                       {formData.image}
                     </span>
-                  </div>
+                  </section>
                 )}
-              </div>
+              </section>
 
-              <div className="flex flex-col gap-1.5">
+              <section className="flex flex-col gap-1.5">
                 <label className="text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1">
                   Phone Number
                 </label>
@@ -514,9 +514,9 @@ const Register: React.FC = () => {
                   value={formData.phone}
                   onChange={(phone: string) => handleChange("phone", phone)}
                 />
-              </div>
+              </section>
 
-              <div className="flex flex-col gap-1.5">
+              <section className="flex flex-col gap-1.5">
                 <label className="text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1">
                   Country / Region
                 </label>
@@ -526,9 +526,9 @@ const Register: React.FC = () => {
                     handleChange("country", country)
                   }
                 />
-              </div>
+              </section>
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <section className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setStep(1)}
@@ -536,14 +536,14 @@ const Register: React.FC = () => {
                 >
                   Back
                 </button>
-                <div className="w-full sm:w-2/3">
+                <section className="w-full sm:w-2/3">
                   <button
                     type="submit"
                     disabled={loading}
                     className="w-full relative flex items-center justify-center px-4 py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-semibold rounded-xl shadow-md transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#0a0a0a]"
                   >
                     {loading ? (
-                      <div className="flex items-center justify-center gap-2.5">
+                      <section className="flex items-center justify-center gap-2.5">
                         <svg
                           className="animate-spin h-4 w-4 text-white shrink-0"
                           xmlns="http://www.w3.org/2000/svg"
@@ -565,25 +565,25 @@ const Register: React.FC = () => {
                           />
                         </svg>
                         <span>Registering...</span>
-                      </div>
+                      </section>
                     ) : (
                       "Complete Signup"
                     )}
                   </button>
-                </div>
-              </div>
+                </section>
+              </section>
             </>
           )}
 
           {localError && (
-            <div
+            <section
               role="alert"
               className="bg-red-500/10 border border-red-500/20 p-3.5 rounded-xl mt-1"
             >
               <p className="text-red-600 dark:text-red-400 text-xs text-center font-medium">
                 {localError}
               </p>
-            </div>
+            </section>
           )}
         </form>
 
@@ -598,9 +598,9 @@ const Register: React.FC = () => {
             </Link>
           </p>
         </footer>
-      </div>
-      <div className="max-w-md w-full mx-auto hidden md:block" />
-    </div>
+      </section>
+      <section className="max-w-md w-full mx-auto hidden md:block" />
+    </section>
   );
 };
 

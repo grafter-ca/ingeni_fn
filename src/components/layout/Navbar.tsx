@@ -41,11 +41,11 @@ const Navbar = () => {
     <>
       {/* Top Navbar */}
       <header className="font-poppins bg-white/90 dark:bg-[#050505]/95 border-b border-zinc-200 dark:border-white/5 sticky top-0 z-50 backdrop-blur-md transition-colors">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <section className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
 
           {/* Logo & Brand Image */}
           <Link to="/" className="flex items-center gap-2 shrink-0 group">
-            <div className="w-10 h-10 shrink-0">
+            <section className="w-10 h-10 shrink-0">
               <img
                 src="/ingeni-logo-2.png"
                 alt="Ingeni Logo"
@@ -54,19 +54,19 @@ const Navbar = () => {
                 fetchPriority="high"
                 className="w-full h-full object-cover"
               />
-            </div>
+            </section>
             <span className="font-bold text-xl tracking-widest text-zinc-900 dark:text-white uppercase font-mono leading-none">
               Ingeni
             </span>
           </Link>
 
           {/* Global Search Bar (Center / Flexible) */}
-          <div className="hidden md:block flex-1 max-w-sm mx-2">
+          <section className="hidden md:block flex-1 max-w-sm mx-2">
             <GlobalSearch />
-          </div>
+          </section>
 
           {/* Desktop Actions & User Profile */}
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <section className="hidden md:flex items-center gap-3 shrink-0">
             <ul className="hidden md:flex items-center gap-3">
               <li>
                 <Link
@@ -130,7 +130,7 @@ const Navbar = () => {
                 Sign In
               </Link>
             )}
-          </div>
+          </section>
 
           {/* Mobile Menu Toggle Button */}
           <button
@@ -140,26 +140,26 @@ const Navbar = () => {
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-        </div>
+        </section>
 
         {/* Mobile Slide-down Drawer for Extended Options & Search */}
         {menuOpen && (
-          <div className="md:hidden bg-white dark:bg-[#0b0b0b] border-t border-zinc-200 dark:border-white/5 px-6 py-6 flex flex-col gap-5 shadow-2xl transition-colors">
+          <section className="md:hidden bg-white dark:bg-[#0b0b0b] border-t border-zinc-200 dark:border-white/5 px-6 py-6 flex flex-col gap-5 shadow-2xl transition-colors">
             {/* Mobile Search Bar */}
-            <div className="w-full">
+            <section className="w-full">
               <GlobalSearch />
-            </div>
+            </section>
 
             {user && (
-              <div className="flex items-center gap-3 pb-3 border-b border-zinc-200 dark:border-white/5">
-                <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold uppercase overflow-hidden">
+              <section className="flex items-center gap-3 pb-3 border-b border-zinc-200 dark:border-white/5">
+                <section className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold uppercase overflow-hidden">
                   {user.image ? <img src={user.image} alt={user.name} className="w-full h-full object-cover" /> : user.name.charAt(0)}
-                </div>
-                <div>
+                </section>
+                <section>
                   <p className="text-xs font-mono font-bold text-zinc-900 dark:text-white">{user.name}</p>
                   <p className="text-[10px] font-mono text-zinc-500 dark:text-gray-400">{user.email}</p>
-                </div>
-              </div>
+                </section>
+              </section>
             )}
 
             <ul className="flex flex-col gap-3 pb-3 border-b border-zinc-200 dark:border-white/5">
@@ -206,7 +206,7 @@ const Navbar = () => {
             </button>
 
             {user ? (
-              <div className="flex flex-col gap-3 pt-3 border-t border-zinc-200 dark:border-white/5">
+              <section className="flex flex-col gap-3 pt-3 border-t border-zinc-200 dark:border-white/5">
                 <Link
                   to="/profile"
                   onClick={handleMenuClose}
@@ -222,13 +222,13 @@ const Navbar = () => {
                   <LogOut size={16} />
                   <span>Logout System</span>
                 </button>
-              </div>
+              </section>
             ) : (
               <Link to="/login" onClick={handleMenuClose} className="text-xs border-t-2 pt-2 border-zinc-200 dark:border-white/10 uppercase tracking-widest text-zinc-600 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white font-mono text-center cursor-pointer w-full py-2 rounded-lg transition-colors">
                 Sign In
               </Link>
             )}
-          </div>
+          </section>
         )}
       </header>
 
@@ -241,17 +241,17 @@ const Navbar = () => {
           className="relative flex flex-col items-center justify-center w-14 py-1 cursor-pointer group"
         >
           {location.pathname === "/" ? (
-            <motion.div
+            <motion.section
               layoutId="icyuziActiveNav"
               className="absolute -top-6 w-11 h-11 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/40 border-4 border-white dark:border-[#0c0c0e]"
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
             >
               <Home size={18} />
-            </motion.div>
+            </motion.section>
           ) : (
-            <div className="text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
+            <section className="text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
               <Home size={18} />
-            </div>
+            </section>
           )}
           <span className={`text-[9px] uppercase font-mono tracking-tight mt-5 ${location.pathname === "/" ? "text-blue-600 dark:text-blue-500 font-black" : "text-zinc-400 dark:text-gray-500"}`}>
             Home
@@ -264,17 +264,17 @@ const Navbar = () => {
           className="relative flex flex-col items-center justify-center w-14 py-1 cursor-pointer group"
         >
           {location.pathname.startsWith("/products") ? (
-            <motion.div
+            <motion.section
               layoutId="icyuziActiveNav"
               className="absolute -top-6 w-11 h-11 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/40 border-4 border-white dark:border-[#0c0c0e]"
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
             >
               <Package size={18} />
-            </motion.div>
+            </motion.section>
           ) : (
-            <div className="text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
+            <section className="text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
               <Package size={18} />
-            </div>
+            </section>
           )}
           <span className={`text-[9px] uppercase font-mono tracking-tight mt-5 ${location.pathname.startsWith("/products") ? "text-blue-600 dark:text-blue-500 font-black" : "text-zinc-400 dark:text-gray-500"}`}>
             Products
@@ -288,17 +288,17 @@ const Navbar = () => {
             className="relative flex flex-col items-center justify-center w-14 py-1 cursor-pointer group"
           >
             {location.pathname === "/wishlist" ? (
-              <motion.div
+              <motion.section
                 layoutId="icyuziActiveNav"
                 className="absolute -top-6 w-11 h-11 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/40 border-4 border-white dark:border-[#0c0c0e]"
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
               >
                 <Heart size={18} />
-              </motion.div>
+              </motion.section>
             ) : (
-              <div className="text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
+              <section className="text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
                 <Heart size={18} />
-              </div>
+              </section>
             )}
             <span className={`text-[9px] uppercase font-mono tracking-tight mt-5 ${location.pathname === "/wishlist" ? "text-blue-600 dark:text-blue-500 font-black" : "text-zinc-400 dark:text-gray-500"}`}>
               Wishlist
@@ -312,7 +312,7 @@ const Navbar = () => {
           className="relative flex flex-col items-center justify-center w-14 py-1 cursor-pointer group"
         >
           {location.pathname === "/cart" ? (
-            <motion.div
+            <motion.section
               layoutId="icyuziActiveNav"
               className="absolute -top-6 w-11 h-11 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/40 border-4 border-white dark:border-[#0c0c0e]"
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
@@ -323,16 +323,16 @@ const Navbar = () => {
                   {totalItems}
                 </span>
               )}
-            </motion.div>
+            </motion.section>
           ) : (
-            <div className="relative text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
+            <section className="relative text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
               <ShoppingCart size={18} />
               {totalItems > 0 && (
                 <span className="absolute -top-1 -right-2 text-[9px] w-4 h-4 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">
                   {totalItems}
                 </span>
               )}
-            </div>
+            </section>
           )}
           <span className={`text-[9px] uppercase font-mono tracking-tight mt-5 ${location.pathname === "/cart" ? "text-blue-600 dark:text-blue-500 font-black" : "text-zinc-400 dark:text-gray-500"}`}>
             Cart
@@ -345,17 +345,17 @@ const Navbar = () => {
           className="relative flex flex-col items-center justify-center w-14 py-1 cursor-pointer group"
         >
           {location.pathname === "/profile" || location.pathname === "/login" ? (
-            <motion.div
+            <motion.section
               layoutId="icyuziActiveNav"
               className="absolute -top-6 w-11 h-11 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-blue-500/40 border-4 border-white dark:border-[#0c0c0e]"
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
             >
               <User size={18} />
-            </motion.div>
+            </motion.section>
           ) : (
-            <div className="text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
+            <section className="text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white transition-colors py-1">
               <User size={18} />
-            </div>
+            </section>
           )}
           <span className={`text-[9px] uppercase font-mono tracking-tight mt-5 ${location.pathname === "/profile" || location.pathname === "/login" ? "text-blue-600 dark:text-blue-500 font-black" : "text-zinc-400 dark:text-gray-500"}`}>
             Profile

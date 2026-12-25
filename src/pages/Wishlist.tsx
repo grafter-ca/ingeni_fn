@@ -45,47 +45,47 @@ const Wishlist = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#050505] flex items-center justify-center font-poppins transition-colors duration-200">
-        <div className="flex flex-col items-center gap-4">
+      <section className="min-h-screen bg-gray-50 dark:bg-[#050505] flex items-center justify-center font-poppins transition-colors duration-200">
+        <section className="flex flex-col items-center gap-4">
           <Loader2 className="animate-spin text-blue-600 dark:text-blue-500" size={40} />
           <p className="text-gray-500 text-sm animate-pulse">
             Loading your saved wishlist...
           </p>
-        </div>
-      </div>
+        </section>
+      </section>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-white py-12 px-6 font-poppins transition-colors duration-200">
-      <div className="max-w-6xl mx-auto">
+    <section className="min-h-screen bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-white py-12 px-6 font-poppins transition-colors duration-200">
+      <section className="max-w-6xl mx-auto">
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-gray-200 dark:border-white/5">
-          <div>
-            <div className="flex items-center gap-2.5 mb-1">
-              <div className="p-2 bg-rose-500/10 text-rose-500 rounded-xl">
+        <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-gray-200 dark:border-white/5">
+          <section>
+            <section className="flex items-center gap-2.5 mb-1">
+              <section className="p-2 bg-rose-500/10 text-rose-500 rounded-xl">
                 <Heart size={24} className="fill-rose-500/20" />
-              </div>
+              </section>
               <h1 className="text-3xl font-bold tracking-tight">My Wishlist</h1>
-            </div>
+            </section>
             <p className="text-gray-500 dark:text-gray-400 text-sm">
               Keep track of items you love and grab them when you're ready
             </p>
-          </div>
+          </section>
           <span className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-rose-500/10 text-rose-500 border border-rose-500/20 self-start sm:self-auto">
             {wishlistedProducts.length} Saved Products
           </span>
-        </div>
+        </section>
 
         {/* Wishlist Grid or Empty State */}
         {wishlistedProducts.length > 0 ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {wishlistedProducts.map((product) => {
               const primaryImage = product.images?.[0] || "/placeholder.jpg";
               const isOutOfStock = (product.stock ?? 0) <= 0;
 
               return (
-                <div
+                <section
                   key={product.id}
                   className="group bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl p-4 flex flex-col justify-between hover:border-blue-500/40 transition-all shadow-sm relative"
                 >
@@ -98,7 +98,7 @@ const Wishlist = () => {
                     <Trash2 size={16} />
                   </button>
 
-                  <div>
+                  <section>
                     {/* Product Image */}
                     <Link to={`/products/${product.id}`} className="block relative w-full h-52 rounded-2xl overflow-hidden bg-gray-100 dark:bg-white/5 mb-4">
                       <img
@@ -122,18 +122,18 @@ const Wishlist = () => {
                     <p className="text-gray-500 dark:text-gray-400 text-xs mt-1 line-clamp-2">
                       {product.description}
                     </p>
-                  </div>
+                  </section>
 
                   {/* Card Footer: Price & Actions */}
-                  <div className="mt-6 pt-4 border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
-                    <div>
+                  <section className="mt-6 pt-4 border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
+                    <section>
                       <span className="text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500 block font-medium">
                         Price
                       </span>
                       <span className="font-mono text-base font-bold text-gray-900 dark:text-white">
                         RWF {(product.price || 0).toLocaleString()}
                       </span>
-                    </div>
+                    </section>
 
                     <Link
                       to={`/products/${product.id}`}
@@ -141,16 +141,16 @@ const Wishlist = () => {
                     >
                       View Item <ArrowRight size={14} />
                     </Link>
-                  </div>
-                </div>
+                  </section>
+                </section>
               );
             })}
-          </div>
+          </section>
         ) : (
-          <div className="text-center py-24 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-dashed border-gray-200 dark:border-white/10 p-8 shadow-sm">
-            <div className="bg-rose-500/10 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 text-rose-500">
+          <section className="text-center py-24 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-dashed border-gray-200 dark:border-white/10 p-8 shadow-sm">
+            <section className="bg-rose-500/10 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 text-rose-500">
               <Sparkles size={28} />
-            </div>
+            </section>
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Your wishlist is empty</h2>
             <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm max-w-sm mx-auto mb-8">
               Explore our product catalogue and click the heart icon on any item to save it for later.
@@ -161,10 +161,10 @@ const Wishlist = () => {
             >
               <ShoppingBag size={18} /> Discover Products
             </Link>
-          </div>
+          </section>
         )}
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };
 

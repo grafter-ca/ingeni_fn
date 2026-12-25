@@ -70,10 +70,10 @@ const ProductSidebar = ({
   };
 
   return (
-    <div className="flex flex-col gap-10 font-sans">
+    <section className="flex flex-col gap-10 font-sans">
       
       {/* --- HEADER ACTIONS --- */}
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/5 pb-4">
+      <section className="flex items-center justify-between border-b border-zinc-200 dark:border-white/5 pb-4">
         <h3 className="text-[9px] uppercase tracking-[0.25em] text-zinc-500 dark:text-gray-500 font-black font-mono">
           System Filters
         </h3>
@@ -83,7 +83,7 @@ const ProductSidebar = ({
         >
           Reset All
         </button>
-      </div>
+      </section>
 
       {/* --- CATEGORIES SECTION --- */}
       <section>
@@ -103,7 +103,7 @@ const ProductSidebar = ({
             >
               <span className="flex items-center gap-2">
                 {selectedCategory === null && (
-                  <motion.div layoutId="activeCatIndicator" className="w-1 h-1 bg-blue-600 dark:bg-blue-500 rounded-full" />
+                  <motion.section layoutId="activeCatIndicator" className="w-1 h-1 bg-blue-600 dark:bg-blue-500 rounded-full" />
                 )}
                 All Inventories
               </span>
@@ -129,7 +129,7 @@ const ProductSidebar = ({
                 >
                   <span className="flex items-center gap-2">
                     {selectedCategory === cat.name && (
-                      <motion.div layoutId="activeCatIndicator" className="w-1 h-1 bg-blue-600 dark:bg-blue-500 rounded-full" />
+                      <motion.section layoutId="activeCatIndicator" className="w-1 h-1 bg-blue-600 dark:bg-blue-500 rounded-full" />
                     )}
                     {cat.name}
                   </span>
@@ -159,7 +159,7 @@ const ProductSidebar = ({
           <span className="w-1 h-3 bg-blue-600 dark:bg-blue-500 rounded-full"></span>
           Price Threshold Tiers
         </h3>
-        <div className="flex flex-col gap-2.5">
+        <section className="flex flex-col gap-2.5">
           {PRICE_BRACKETS.map((bracket) => {
             const isChecked = priceRange[0] === bracket.min && priceRange[1] === bracket.max;
             return (
@@ -185,7 +185,7 @@ const ProductSidebar = ({
               </label>
             );
           })}
-        </div>
+        </section>
       </section>
 
       {/* --- LOCATION FILTER (Chip / Button Grid Matrix) --- */}
@@ -194,7 +194,7 @@ const ProductSidebar = ({
           <span className="w-1 h-3 bg-blue-600 dark:bg-blue-500 rounded-full"></span>
           Location / District
         </h3>
-        <div className="flex flex-wrap gap-1.5">
+        <section className="flex flex-wrap gap-1.5">
           <button
             onClick={() => onLocationChange(null)}
             className={`px-3 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
@@ -221,7 +221,7 @@ const ProductSidebar = ({
               </button>
             );
           })}
-        </div>
+        </section>
       </section>
 
       {/* --- STORE / VENDOR FILTER (Chip / Button Grid Matrix) --- */}
@@ -230,7 +230,7 @@ const ProductSidebar = ({
           <span className="w-1 h-3 bg-blue-600 dark:bg-blue-500 rounded-full"></span>
           Vendor Matrix
         </h3>
-        <div className="flex flex-wrap gap-1.5">
+        <section className="flex flex-wrap gap-1.5">
           <button
             onClick={() => onStoreChange(null)}
             className={`px-3 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
@@ -257,7 +257,7 @@ const ProductSidebar = ({
               </button>
             );
           })}
-        </div>
+        </section>
       </section>
 
       {/* --- USER RATING FILTER --- */}
@@ -275,13 +275,13 @@ const ProductSidebar = ({
                   selectedRating === star ? "opacity-100" : "opacity-80"
                 }`}
               >
-                <div className="flex gap-0.5">
+                <section className="flex gap-0.5">
                   {[...Array(5)].map((_, i) => (
                     <span key={i} className={`text-xs ${i < star ? "text-amber-500" : "text-zinc-300 dark:text-white/5"}`}>
                       ★
                     </span>
                   ))}
-                </div>
+                </section>
                 <span className={`text-[10px] uppercase font-bold font-mono transition-colors ${
                   selectedRating === star ? "text-blue-600 dark:text-blue-400 font-extrabold" : "text-zinc-500 dark:text-gray-500 group-hover:text-zinc-900 dark:group-hover:text-gray-300"
                 }`}>
@@ -292,7 +292,7 @@ const ProductSidebar = ({
           ))}
         </ul>
       </section>
-    </div>
+    </section>
   );
 };
 

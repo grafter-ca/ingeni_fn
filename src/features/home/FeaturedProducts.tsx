@@ -19,14 +19,14 @@ const FeaturedProducts = () => {
   if (products.length === 0 && !isLoading) {
     return (
       <section className="px-6 py-28 border-b border-zinc-200 dark:border-white/5 bg-white dark:bg-[#050505] transition-colors">
-        <div className="max-w-7xl mx-auto text-center flex flex-col items-center">
-          <div className="bg-zinc-100 dark:bg-white/2 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-zinc-200 dark:border-white/5 shadow-inner">
+        <section className="max-w-7xl mx-auto text-center flex flex-col items-center">
+          <section className="bg-zinc-100 dark:bg-white/2 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-zinc-200 dark:border-white/5 shadow-inner">
             <PackageX className="text-blue-600 dark:text-blue-400" size={24} />
-          </div>
+          </section>
           <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 dark:text-gray-500">
             No featured units available in the matrix at the moment.
           </p>
-        </div>
+        </section>
       </section>
     );
   }
@@ -34,28 +34,28 @@ const FeaturedProducts = () => {
   return (
     <section className="px-4 md:px-8 py-6 border-b border-zinc-200 dark:border-white/5 bg-white dark:bg-[#050505] relative overflow-hidden transition-colors">
       {/* Subtle Background Glow */}
-      <div className="absolute top-1/3 right-10 w-125 h-75 bg-blue-600/5 dark:bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <section className="absolute top-1/3 right-10 w-125 h-75 bg-blue-600/5 dark:bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <section className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <motion.div
+        <motion.section
           className="flex items-end justify-between mb-6 flex-wrap gap-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 mb-3 backdrop-blur-md">
+          <section>
+            <section className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 mb-3 backdrop-blur-md">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
               <p className="text-[11px] font-semibold tracking-wide text-zinc-600 dark:text-gray-400">
                 Curated Array
               </p>
-            </div>
+            </section>
             <h2 className="font-bold text-2xl md:text-4xl text-zinc-900 dark:text-white tracking-tight">
               Featured Matrix
             </h2>
-          </div>
+          </section>
 
           <button
             onClick={() => navigate("/products")}
@@ -67,19 +67,19 @@ const FeaturedProducts = () => {
               className="transform group-hover:translate-x-1 transition-transform"
             />
           </button>
-        </motion.div>
+        </motion.section>
 
         {/* Product Grid / Skeletons */}
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+          <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
             {Array.from({ length: 10 }).map((_, i) => (
               <ProductCardSkeleton key={i} />
             ))}
-          </div>
+          </section>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+          <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
             {featured.map((product, i) => (
-              <motion.div
+              <motion.section
                 key={product.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -88,11 +88,11 @@ const FeaturedProducts = () => {
                 className="flex flex-col h-full"
               >
                 <ProductCard product={product} />
-              </motion.div>
+              </motion.section>
             ))}
-          </div>
+          </section>
         )}
-      </div>
+      </section>
     </section>
   );
 };

@@ -86,19 +86,19 @@ export default function ProductList({
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-gray-500">
+      <section className="flex flex-col items-center justify-center py-20 text-gray-500">
         <Package size={48} className="mb-4 opacity-20" />
         <p className="text-sm font-bold uppercase tracking-widest">
           No inventory assets found
         </p>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="space-y-3">
+    <section className="space-y-3">
       {toggleError && (
-        <div className="px-4 py-2.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-center justify-between gap-3">
+        <section className="px-4 py-2.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-center justify-between gap-3">
           <span>{toggleError}</span>
           <button
             type="button"
@@ -107,39 +107,39 @@ export default function ProductList({
           >
             Dismiss
           </button>
-        </div>
+        </section>
       )}
 
-      <div className="bg-[#0a0a0a] border border-white/5 rounded-3xl overflow-hidden shadow-2xl">
-        <div className="overflow-x-auto">
-          <div className="min-w-205">
+      <section className="bg-[#0a0a0a] border border-white/5 rounded-3xl overflow-hidden shadow-2xl">
+        <section className="overflow-x-auto">
+          <section className="min-w-205">
             {/* Table Header */}
-            <div className="grid grid-cols-12 p-5 border-b border-white/5 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 bg-white/2">
+            <section className="grid grid-cols-12 p-5 border-b border-white/5 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 bg-white/2">
               <span className="col-span-4">Product Details</span>
               <span className="col-span-2">Category</span>
               <span className="col-span-2">Price</span>
               <span className="col-span-1">Stock</span>
               <span className="col-span-1 text-center">Visible</span>
               <span className="col-span-2 text-right">Actions</span>
-            </div>
+            </section>
 
             {/* Table Body */}
-            <div className="divide-y divide-white/5">
+            <section className="sectionide-y sectionide-white/5">
               {products.map((product) => {
                 const isVisible = Boolean(product.isActive ?? true);
                 const isUpdating = Boolean(togglingIds[product.id]);
                 const previewImage = product.images?.[0];
 
                 return (
-                  <div
+                  <section
                     key={product.id}
                     className={`grid grid-cols-12 p-4 items-center hover:bg-white/3 transition-all group ${
                       !isVisible ? "opacity-65" : ""
                     }`}
                   >
                     {/* Product Column */}
-                    <div className="col-span-4 flex items-center gap-4 min-w-0 pr-3">
-                      <div className="w-12 h-12 rounded-2xl bg-white/5 overflow-hidden border border-white/10 shrink-0 flex items-center justify-center">
+                    <section className="col-span-4 flex items-center gap-4 min-w-0 pr-3">
+                      <section className="w-12 h-12 rounded-2xl bg-white/5 overflow-hidden border border-white/10 shrink-0 flex items-center justify-center">
                         {previewImage ? (
                           <img
                             src={previewImage}
@@ -149,9 +149,9 @@ export default function ProductList({
                         ) : (
                           <Package size={18} className="text-gray-600" />
                         )}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
+                      </section>
+                      <section className="min-w-0">
+                        <section className="flex items-center gap-2">
                           <p className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors truncate">
                             {product.title}
                           </p>
@@ -160,12 +160,12 @@ export default function ProductList({
                               Hidden
                             </span>
                           )}
-                        </div>
+                        </section>
                         <p className="text-[10px] font-medium text-gray-500 mt-0.5 tracking-wide truncate">
                           {product.vendor?.storeName || "Unknown Vendor"}
                         </p>
-                      </div>
-                    </div>
+                      </section>
+                    </section>
 
                     {/* Category */}
                     <span className="col-span-2 text-[11px] font-medium text-gray-400 bg-white/5 px-2.5 py-1 rounded-md w-fit max-w-full truncate">
@@ -179,7 +179,7 @@ export default function ProductList({
                     </span>
 
                     {/* Stock */}
-                    <div className="col-span-1">
+                    <section className="col-span-1">
                       <span
                         className={`text-[10px] font-bold px-2 py-1 rounded-lg whitespace-nowrap ${
                           product.stock > 10
@@ -189,10 +189,10 @@ export default function ProductList({
                       >
                         {product.stock}
                       </span>
-                    </div>
+                    </section>
 
                     {/* Visibility Toggle (isActive) */}
-                    <div className="col-span-1 flex justify-center">
+                    <section className="col-span-1 flex justify-center">
                       <button
                         type="button"
                         role="switch"
@@ -214,10 +214,10 @@ export default function ProductList({
                         {isVisible ? <Eye size={13} /> : <EyeOff size={13} />}
                         <span>{isVisible ? "On" : "Off"}</span>
                       </button>
-                    </div>
+                    </section>
 
                     {/* Actions */}
-                    <div className="col-span-2 flex justify-end gap-2 opacity-75 group-hover:opacity-100 transition-opacity shrink-0">
+                    <section className="col-span-2 flex justify-end gap-2 opacity-75 group-hover:opacity-100 transition-opacity shrink-0">
                       <button
                         type="button"
                         onClick={() => onEdit(product)}
@@ -234,14 +234,14 @@ export default function ProductList({
                       >
                         <Trash2 size={16} />
                       </button>
-                    </div>
-                  </div>
+                    </section>
+                  </section>
                 );
               })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </section>
+          </section>
+        </section>
+      </section>
+    </section>
   );
 }

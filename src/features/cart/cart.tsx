@@ -43,12 +43,12 @@ const Cart = () => {
       <article className="max-w-7xl mx-auto px-6 py-10">
         {/* Header */}
         <header className="flex items-center justify-between mb-8">
-          <div>
+          <section>
             <h1 className="font-bold text-3xl tracking-wide">Your Cart</h1>
             <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
               {totalItems} item{totalItems !== 1 ? "s" : ""}
             </p>
-          </div>
+          </section>
           <button
             onClick={handleClearCart}
             className="text-xs text-gray-500 uppercase tracking-widest hover:text-red-600 dark:hover:text-red-400 transition-colors flex items-center gap-1 font-semibold"

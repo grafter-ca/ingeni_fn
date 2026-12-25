@@ -66,8 +66,8 @@ export const EastAfricanPhoneInput: React.FC<EastAfricanPhoneInputProps> = ({
   };
 
   return (
-    <div className="relative w-full">
-      <div className="flex items-center w-full bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl h-11 focus-within:border-blue-500 transition-colors">
+    <section className="relative w-full">
+      <section className="flex items-center w-full bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl h-11 focus-within:border-blue-500 transition-colors">
         {/* Country Code Selector Button */}
         <button
           type="button"
@@ -87,11 +87,11 @@ export const EastAfricanPhoneInput: React.FC<EastAfricanPhoneInputProps> = ({
           placeholder={placeholder}
           className="w-full bg-transparent border-none outline-none text-zinc-900 dark:text-white text-sm px-3 placeholder:text-zinc-400 dark:placeholder:text-gray-600 font-mono"
         />
-      </div>
+      </section>
 
       {/* Dropdown List */}
       {isOpen && (
-        <div className="absolute top-12 left-0 z-50 w-60 bg-white dark:bg-[#0a0a0a] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden py-1">
+        <section className="absolute top-12 left-0 z-50 w-60 bg-white dark:bg-[#0a0a0a] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden py-1">
           {EAST_AFRICAN_COUNTRIES.map((country) => (
             <button
               key={country.code}
@@ -99,15 +99,15 @@ export const EastAfricanPhoneInput: React.FC<EastAfricanPhoneInputProps> = ({
               onClick={() => handleSelectCountry(country)}
               className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs text-left text-zinc-700 dark:text-gray-300 hover:bg-zinc-100 dark:hover:bg-white/[0.08] hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-2">
+              <section className="flex items-center gap-2">
                 <span className="text-base">{getFlagEmoji(country.code)}</span>
                 <span className="font-medium">{country.name}</span>
-              </div>
+              </section>
               <span className="font-mono text-zinc-500 dark:text-gray-400">{country.dialCode}</span>
             </button>
           ))}
-        </div>
+        </section>
       )}
-    </div>
+    </section>
   );
 };

@@ -96,11 +96,11 @@ export const ProductForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 font-poppins">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         {/* --- LEFT HAND COMPARTMENT: REGISTRY DETAILS --- */}
-        <div className="space-y-4">
-          <div>
+        <section className="space-y-4">
+          <section>
             <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-1.5">Product Title</label>
             <input
               type="text"
@@ -110,10 +110,10 @@ export const ProductForm = () => {
               onChange={(e) => updateFormData({ title: e.target.value })}
               required
             />
-          </div>
+          </section>
 
-          <div className="grid grid-cols-3 gap-3">
-            <div>
+          <section className="grid grid-cols-3 gap-3">
+            <section>
               <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-1.5">Price (RWF)</label>
               <input
                 type="number"
@@ -122,9 +122,9 @@ export const ProductForm = () => {
                 onChange={(e) => updateFormData({ price: Number(e.target.value) })}
                 required
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-1.5">Stock Level</label>
               <input
                 type="number"
@@ -133,9 +133,9 @@ export const ProductForm = () => {
                 onChange={(e) => updateFormData({ stock: Number(e.target.value) })}
                 required
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-1.5">Category</label>
               <select
                 className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:border-green-500 focus:bg-white rounded-xl outline-none transition-all text-sm text-gray-700 font-semibold cursor-pointer"
@@ -148,12 +148,12 @@ export const ProductForm = () => {
                   <option key={cat.id} value={cat.id}>{cat.name}</option>
                 ))}
               </select>
-            </div>
-          </div>
+            </section>
+          </section>
 
           {/* --- ADMIN ONLY STORE CHANGER DROPDOWN --- */}
           {user?.role === "admin" && (
-            <div>
+            <section>
               <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-1.5">Target Store Ownership Mapping</label>
               <select
                 className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:border-green-500 focus:bg-white rounded-xl outline-none transition-all text-sm text-gray-700 font-semibold cursor-pointer"
@@ -166,10 +166,10 @@ export const ProductForm = () => {
                   <option key={v.id} value={v.id}>{v.storeName}</option>
                 ))}
               </select>
-            </div>
+            </section>
           )}
 
-          <div>
+          <section>
             <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-1.5">Detailed Specs</label>
             <textarea
               className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:border-green-500 focus:bg-white rounded-xl outline-none transition-all text-sm text-gray-800 h-28 resize-none leading-relaxed"
@@ -177,14 +177,14 @@ export const ProductForm = () => {
               onChange={(e) => updateFormData({ description: e.target.value })}
               required
             />
-          </div>
-        </div>
+          </section>
+        </section>
 
         {/* --- RIGHT HAND COMPARTMENT: LIVE DIGITAL ASSET FRAME --- */}
-        <div className="space-y-4">
-          <div>
+        <section className="space-y-4">
+          <section>
             <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-1.5">Media Assets Manager</label>
-            <div className="relative group w-full border-2 border-dashed border-gray-200 rounded-xl p-6 bg-gray-50 text-center hover:bg-gray-100/50 transition-all cursor-pointer">
+            <section className="relative group w-full border-2 border-dashed border-gray-200 rounded-xl p-6 bg-gray-50 text-center hover:bg-gray-100/50 transition-all cursor-pointer">
               <input
                 type="file"
                 multiple
@@ -195,15 +195,15 @@ export const ProductForm = () => {
               />
               <Upload className="mx-auto text-gray-400 mb-2" size={24} />
               <p className="text-xs font-medium text-gray-600">Click or drag images to queue</p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div>
+          <section>
             <label className="text-xs font-semibold uppercase tracking-wider text-gray-400 block mb-2">Live Registered Matrix Preview</label>
-            <div className="flex flex-wrap gap-3 p-3 bg-white border border-gray-200 rounded-xl min-h-28">
+            <section className="flex flex-wrap gap-3 p-3 bg-white border border-gray-200 rounded-xl min-h-28">
               {previews.length > 0 ? (
                 previews.map((url, i) => (
-                  <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border border-gray-200 group">
+                  <section key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border border-gray-200 group">
                     <img src={url} className="w-full h-full object-cover" alt="asset preview" />
                     <button
                       type="button"
@@ -212,18 +212,18 @@ export const ProductForm = () => {
                     >
                       <X size={12} />
                     </button>
-                  </div>
+                  </section>
                 ))
               ) : (
-                <div className="flex items-center justify-center w-full text-xs text-gray-400 italic">No asset strings cached.</div>
+                <section className="flex items-center justify-center w-full text-xs text-gray-400 italic">No asset strings cached.</section>
               )}
-            </div>
-          </div>
-        </div>
-      </div>
+            </section>
+          </section>
+        </section>
+      </section>
 
       {/* --- REACTION CONTROL SYSTEM TRIGGER FOOTER --- */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+      <section className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
         <button
           type="button"
           disabled={isSubmitting}
@@ -244,7 +244,7 @@ export const ProductForm = () => {
           )}
           {isSubmitting ? "Saving changes..." : isEditing ? "Save Updates" : "Publish Listing"}
         </button>
-      </div>
+      </section>
     </form>
   );
 };

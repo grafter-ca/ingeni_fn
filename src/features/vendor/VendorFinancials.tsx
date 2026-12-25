@@ -425,14 +425,14 @@ export const VendorFinancials = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn font-mono">
+    <section className="space-y-8 animate-fadeIn font-mono">
       {/* Header Banner & Controls */}
-      <div className="p-8 rounded-3xl bg-linear-to-r from-emerald-950/40 via-[#0c0c0e] to-[#0c0c0e] border border-white/10 shadow-2xl flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] uppercase tracking-wider mb-4">
+      <section className="p-8 rounded-3xl bg-linear-to-r from-emerald-950/40 via-[#0c0c0e] to-[#0c0c0e] border border-white/10 shadow-2xl flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <section>
+          <section className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] uppercase tracking-wider mb-4">
             <DollarSign size={12} />
             <span>Financial Ledger &amp; Payouts</span>
-          </div>
+          </section>
           <h1 className="font-poppins font-bold text-2xl md:text-4xl text-white tracking-tight mb-2">
             Earnings &amp; MoMo Withdrawals
           </h1>
@@ -447,9 +447,9 @@ export const VendorFinancials = () => {
               </span>
             </p>
           )}
-        </div>
+        </section>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <section className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
@@ -468,189 +468,189 @@ export const VendorFinancials = () => {
             <Download size={14} />
             <span>Export CSV</span>
           </button>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Primary Financial Overview Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
           <span className="text-[10px] uppercase tracking-wider text-gray-400 block mb-1">
             Total Sales / Revenue
           </span>
-          <div className="font-poppins font-bold text-2xl text-white">
+          <section className="font-poppins font-bold text-2xl text-white">
             RWF {ledgerStats.totalRevenue.toLocaleString()}
-          </div>
+          </section>
           <span className="text-[10px] text-emerald-400 mt-2 inline-flex items-center gap-1">
             <ShieldCheck size={12} /> MoMo + Verified COD
           </span>
-        </div>
+        </section>
 
-        <div className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
+        <section className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
           <span className="text-[10px] uppercase tracking-wider text-gray-400 block mb-1">
             Platform Commission (8%)
           </span>
-          <div className="font-poppins font-bold text-2xl text-amber-400">
+          <section className="font-poppins font-bold text-2xl text-amber-400">
             RWF {ledgerStats.totalCommission.toLocaleString()}
-          </div>
+          </section>
           <span className="text-[10px] text-gray-500 mt-2 block">
             Paid &amp; delivered orders
           </span>
-        </div>
+        </section>
 
-        <div className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
+        <section className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
           <span className="text-[10px] uppercase tracking-wider text-gray-400 block mb-1">
             Returns / Adjustments
           </span>
-          <div className="font-poppins font-bold text-2xl text-rose-400">
+          <section className="font-poppins font-bold text-2xl text-rose-400">
             - RWF {ledgerStats.refundedDeductions.toLocaleString()}
-          </div>
+          </section>
           <span className="text-[10px] text-gray-500 mt-2 inline-flex items-center gap-1">
             <RotateCcw size={12} /> Refunded / Cancelled orders
           </span>
-        </div>
+        </section>
 
-        <div className="p-5 rounded-2xl bg-[#0c0c0e] border shadow-xl border-blue-500/30 bg-linear-to-br from-blue-950/20 to-[#0c0c0e]">
+        <section className="p-5 rounded-2xl bg-[#0c0c0e] border shadow-xl border-blue-500/30 bg-linear-to-br from-blue-950/20 to-[#0c0c0e]">
           <span className="text-[10px] uppercase tracking-wider text-blue-400 block mb-1">
             Available Net Balance
           </span>
-          <div className="font-poppins font-bold text-2xl text-emerald-400">
+          <section className="font-poppins font-bold text-2xl text-emerald-400">
             RWF {ledgerStats.netBalance.toLocaleString()}
-          </div>
+          </section>
           <span className="text-[10px] text-gray-400 mt-2 block">
             Approved payouts: RWF{' '}
             {ledgerStats.totalApprovedCashouts.toLocaleString()} • Pending: RWF{' '}
             {ledgerStats.totalPendingCashouts.toLocaleString()}
           </span>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Paid, Delivered & Returned Financial Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
-          <div className="flex items-center justify-between mb-2">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <section className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
+          <section className="flex items-center justify-between mb-2">
             <span className="text-[10px] uppercase tracking-wider text-gray-400">
               Success Paid Orders
             </span>
             <CheckCircle2 size={15} className="text-emerald-400" />
-          </div>
-          <div className="flex items-baseline justify-between gap-2">
+          </section>
+          <section className="flex items-baseline justify-between gap-2">
             <span className="font-poppins font-bold text-xl text-white">
               {ledgerStats.paidCount} orders
             </span>
             <span className="text-xs font-bold text-emerald-400">
               RWF {ledgerStats.paidAmount.toLocaleString()}
             </span>
-          </div>
+          </section>
           <p className="text-[10px] text-gray-500 mt-1.5">
             Unpaid / pending: {ledgerStats.unpaidCount} orders (RWF{' '}
             {ledgerStats.unpaidAmount.toLocaleString()})
           </p>
-        </div>
+        </section>
 
-        <div className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
-          <div className="flex items-center justify-between mb-2">
+        <section className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
+          <section className="flex items-center justify-between mb-2">
             <span className="text-[10px] uppercase tracking-wider text-gray-400">
               Delivered Orders
             </span>
             <Package size={15} className="text-blue-400" />
-          </div>
-          <div className="flex items-baseline justify-between gap-2">
+          </section>
+          <section className="flex items-baseline justify-between gap-2">
             <span className="font-poppins font-bold text-xl text-white">
               {ledgerStats.deliveredCount} orders
             </span>
             <span className="text-xs font-bold text-blue-400">
               RWF {ledgerStats.deliveredAmount.toLocaleString()}
             </span>
-          </div>
+          </section>
           <p className="text-[10px] text-gray-500 mt-1.5">
             Completed &amp; delivered to buyers
           </p>
-        </div>
+        </section>
 
-        <div className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
-          <div className="flex items-center justify-between mb-2">
+        <section className="p-5 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl">
+          <section className="flex items-center justify-between mb-2">
             <span className="text-[10px] uppercase tracking-wider text-gray-400">
               Returned Orders
             </span>
             <RotateCcw size={15} className="text-rose-400" />
-          </div>
-          <div className="flex items-baseline justify-between gap-2">
+          </section>
+          <section className="flex items-baseline justify-between gap-2">
             <span className="font-poppins font-bold text-xl text-white">
               {ledgerStats.returnedCount} orders
             </span>
             <span className="text-xs font-bold text-rose-400">
               RWF {ledgerStats.returnedAmount.toLocaleString()}
             </span>
-          </div>
+          </section>
           <p className="text-[10px] text-gray-500 mt-1.5">
             Returned or refund-flagged volume
           </p>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Payment Methods Financial Breakdown */}
-      <div className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
-        <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/10">
-          <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
+      <section className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
+        <section className="flex items-center gap-3 mb-5 pb-4 border-b border-white/10">
+          <section className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
             <CreditCard size={18} />
-          </div>
-          <div>
+          </section>
+          <section>
             <h2 className="font-poppins font-bold text-lg text-white">
               Financials by Payment Method
             </h2>
             <p className="text-[11px] text-gray-400">
               Gross volume, cleared payments, and order counts across each payment method.
             </p>
-          </div>
-        </div>
+          </section>
+        </section>
 
         {ledgerStats.paymentMethods.length === 0 ? (
           <p className="text-center py-6 text-xs text-gray-500">
             No orders in the selected period to break down by payment method.
           </p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {ledgerStats.paymentMethods.map((pm) => (
-              <div
+              <section
                 key={pm.method}
                 className="p-4 rounded-2xl bg-white/2 border border-white/10 space-y-2"
               >
-                <div className="flex items-center justify-between">
+                <section className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase text-white">
                     {pm.method}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-[10px]">
                     {pm.count} {pm.count === 1 ? 'order' : 'orders'}
                   </span>
-                </div>
-                <div className="font-poppins font-bold text-xl text-emerald-400">
+                </section>
+                <section className="font-poppins font-bold text-xl text-emerald-400">
                   RWF {pm.gross.toLocaleString()}
-                </div>
+                </section>
                 <p className="text-[11px] text-gray-400">
                   Paid: {pm.paidCount}/{pm.count} (RWF{' '}
                   {pm.paidAmount.toLocaleString()})
                 </p>
-              </div>
+              </section>
             ))}
-          </div>
+          </section>
         )}
-      </div>
+      </section>
 
       {/* Cashout Request Section & History */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1 rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl space-y-4">
-          <div className="flex items-center justify-between">
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <section className="lg:col-span-1 rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl space-y-4">
+          <section className="flex items-center justify-between">
             <h2 className="font-poppins font-bold text-lg text-white">Request Cashout</h2>
-            <div className="p-2 rounded-xl bg-blue-500/10 text-blue-400">
+            <section className="p-2 rounded-xl bg-blue-500/10 text-blue-400">
               <Smartphone size={16} />
-            </div>
-          </div>
+            </section>
+          </section>
           <p className="text-[11px] text-gray-400">
             Withdraw funds securely to your saved MTN/Airtel Mobile Money number or MoMo code.
           </p>
 
           <form onSubmit={handleCashoutSubmit} className="space-y-4 pt-2">
-            <div>
+            <section>
               <label className="block text-[11px] uppercase tracking-wider text-gray-400 mb-2">
                 Amount (RWF)
               </label>
@@ -661,9 +661,9 @@ export const VendorFinancials = () => {
                 placeholder="e.g. 50000"
                 className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="block text-[11px] uppercase tracking-wider text-gray-400 mb-2">
                 Payout MoMo Number / Code
               </label>
@@ -674,7 +674,7 @@ export const VendorFinancials = () => {
                 placeholder="+250... or MoMo code"
                 className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
             {feedback && (
               <p
@@ -697,22 +697,22 @@ export const VendorFinancials = () => {
               <span>{submitting ? 'Submitting Request...' : 'Send Cashout Request'}</span>
             </button>
           </form>
-        </div>
+        </section>
 
         {/* Request History Table */}
-        <div className="lg:col-span-2 rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
-          <div className="flex items-center justify-between mb-4">
-            <div>
+        <section className="lg:col-span-2 rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
+          <section className="flex items-center justify-between mb-4">
+            <section>
               <h2 className="font-poppins font-bold text-lg text-white">
                 Payout &amp; Ticket History
               </h2>
               <p className="text-[11px] text-gray-400">
                 Review status updates from platform administrators regarding your withdrawals.
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div className="overflow-x-auto">
+          <section className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-white/10 text-gray-500 text-[10px] uppercase tracking-wider">
@@ -722,7 +722,7 @@ export const VendorFinancials = () => {
                   <th className="py-3 px-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="sectionide-y sectionide-white/5">
                 {safeRequests.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="text-center py-12 text-gray-500">
@@ -781,27 +781,27 @@ export const VendorFinancials = () => {
                 )}
               </tbody>
             </table>
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
 
       {/* Order-Level Financial Breakdown */}
-      <div className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
-        <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/10">
-          <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+      <section className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
+        <section className="flex items-center gap-3 mb-5 pb-4 border-b border-white/10">
+          <section className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
             <Receipt size={18} />
-          </div>
-          <div>
+          </section>
+          <section>
             <h2 className="font-poppins font-bold text-lg text-white">
               Order-Level Financial Statement
             </h2>
             <p className="text-[11px] text-gray-400">
               Gross amount, commission, vendor net share, payment channel, and settlement status per order.
             </p>
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="overflow-x-auto">
+        <section className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-white/10 text-gray-500 text-[10px] uppercase tracking-wider">
@@ -812,7 +812,7 @@ export const VendorFinancials = () => {
                 <th className="py-3 px-4">Net Share</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="sectionide-y sectionide-white/5">
               {filteredOrders.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="text-center py-8 text-gray-500">
@@ -861,8 +861,8 @@ export const VendorFinancials = () => {
               )}
             </tbody>
           </table>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };

@@ -136,27 +136,27 @@ const Products = () => {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] font-sans text-zinc-900 dark:text-gray-100 relative selection:bg-blue-500/30 transition-colors">
+    <section className="min-h-screen bg-zinc-50 dark:bg-[#050505] font-sans text-zinc-900 dark:text-gray-100 relative selection:bg-blue-500/30 transition-colors">
 
       {/* --- MOBILE SIDEBAR DRAWER --- */}
       <AnimatePresence>
         {sidebarOpen && (
           <>
-            <motion.div
+            <motion.section
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSidebarOpen(false)}
               className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden"
             />
-            <motion.div
+            <motion.section
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="fixed top-0 left-0 bottom-0 w-[80%] max-w-[320px] bg-white dark:bg-[#050505] border-r border-zinc-200 dark:border-white/5 z-50 p-6 shadow-2xl md:hidden overflow-y-auto"
             >
-              <div className="flex items-center justify-between mb-8">
+              <section className="flex items-center justify-between mb-8">
                 <h2 className="text-sm font-black tracking-widest text-zinc-900 dark:text-white uppercase font-mono">Filters</h2>
                 <button
                   onClick={() => setSidebarOpen(false)}
@@ -164,7 +164,7 @@ const Products = () => {
                 >
                   <X size={18} />
                 </button>
-              </div>
+              </section>
               <ProductSidebar 
                 priceRange={priceRange} 
                 onPriceChange={setPriceRange} 
@@ -175,28 +175,28 @@ const Products = () => {
                 onRatingChange={setSelectedRating}
                 selectedRating={selectedRating}
               />
-            </motion.div>
+            </motion.section>
           </>
         )}
       </AnimatePresence>
 
       {/* Dynamic Filter Header Context */}
-      <div className="border-b border-zinc-200 dark:border-white/5 bg-white/80 dark:bg-[#050505]/80 backdrop-blur-md sticky top-0 z-30 transition-colors">
-        <div className="px-6 py-5 flex flex-wrap items-center justify-between gap-4 max-w-7xl mx-auto">
-          <div>
+      <section className="border-b border-zinc-200 dark:border-white/5 bg-white/80 dark:bg-[#050505]/80 backdrop-blur-md sticky top-0 z-30 transition-colors">
+        <section className="px-6 py-5 flex flex-wrap items-center justify-between gap-4 max-w-7xl mx-auto">
+          <section>
             <h1 className="font-black text-xl md:text-2xl text-zinc-900 dark:text-white tracking-tight uppercase font-mono bg-linear-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-gray-400 bg-clip-text">
               {currentCategoryName}
             </h1>
             <p className="text-zinc-500 dark:text-gray-500 text-[10px] mt-1 font-bold tracking-[0.2em] uppercase font-mono">
               {sorted.length} Units Available
             </p>
-          </div>
+          </section>
 
-          <div className="flex flex-wrap items-center gap-2 md:gap-3 w-full md:w-auto">
-            <div className="flex-1 md:w-64">
+          <section className="flex flex-wrap items-center gap-2 md:gap-3 w-full md:w-auto">
+            <section className="flex-1 md:w-64">
               <SearchBar />
-            </div>
-            <div className="flex gap-4">
+            </section>
+            <section className="flex gap-4">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
@@ -215,12 +215,12 @@ const Products = () => {
                 <SlidersHorizontal size={18} />
                 <span className="text-[10px] font-bold uppercase tracking-wider">Open Filters</span>
               </button>
-            </div>
-          </div>
-        </div>
-      </div>
+            </section>
+          </section>
+        </section>
+      </section>
 
-      <div className="max-w-7xl mx-auto flex items-start">
+      <section className="max-w-7xl mx-auto flex items-start">
         {/* --- DESKTOP SIDEBAR --- */}
         <aside className="hidden md:block w-70 shrink-0 border-r border-zinc-200 dark:border-white/5 px-6 py-12 sticky top-24 h-[calc(100vh-100px)] overflow-y-auto no-scrollbar">
           <ProductSidebar 
@@ -237,28 +237,28 @@ const Products = () => {
 
         <main className="flex-1 px-4 md:px-8 py-4 md:py-9">
           {error && (
-            <div className="bg-rose-500/10 border border-rose-500/20 rounded-2xl p-4 mb-8 text-rose-600 dark:text-rose-400 text-xs font-mono flex items-center gap-3">
+            <section className="bg-rose-500/10 border border-rose-500/20 rounded-2xl p-4 mb-8 text-rose-600 dark:text-rose-400 text-xs font-mono flex items-center gap-3">
               <X size={14} /> telemetry error: {error}
-            </div>
+            </section>
           )}
 
           {isLoading && page === 1 && filteredProducts.length === 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+            <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
               {Array.from({ length: 10 }).map((_, i) => (
                 <ProductCardSkeleton key={i} />
               ))}
-            </div>
+            </section>
           ) : (
             <>
               {sorted.length > 0 ? (
                 <>
                   <AnimatePresence mode="popLayout">
-                    <motion.div
+                    <motion.section
                       className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"
                       layout
                     >
                       {paginated.map((product, i) => (
-                        <motion.div
+                        <motion.section
                           key={product.id}
                           layout
                           initial={{ opacity: 0, scale: 0.95 }}
@@ -267,13 +267,13 @@ const Products = () => {
                           className="flex flex-col h-full"
                         >
                           <ProductCard product={product} priority={i < 4} />
-                        </motion.div>
+                        </motion.section>
                       ))}
-                    </motion.div>
+                    </motion.section>
                   </AnimatePresence>
 
                   {/* Load More Button Wrapper */}
-                  <div className="flex flex-col items-center justify-center mt-16 gap-4">
+                  <section className="flex flex-col items-center justify-center mt-16 gap-4">
                     {(hasMoreClientItems || isFetchingMore) && (
                       <motion.button
                         onClick={handleLoadMore}
@@ -289,13 +289,13 @@ const Products = () => {
                     <p className="text-zinc-500 dark:text-gray-600 text-[9px] font-bold tracking-widest uppercase font-mono">
                       {paginated.length} / {sorted.length} Units Manifested
                     </p>
-                  </div>
+                  </section>
                 </>
               ) : (
-                <div className="flex flex-col items-center justify-center py-4 md:py-12 text-center px-4">
-                  <div className="bg-zinc-100 dark:bg-white/2 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-zinc-200 dark:border-white/5 shadow-inner">
+                <section className="flex flex-col items-center justify-center py-4 md:py-12 text-center px-4">
+                  <section className="bg-zinc-100 dark:bg-white/2 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-zinc-200 dark:border-white/5 shadow-inner">
                     <PackageX className="text-blue-600 dark:text-blue-400" size={24} />
-                  </div>
+                  </section>
                   <h3 className="font-poppins font-semibold text-zinc-900 dark:text-white text-base">No matching products found</h3>
                   <p className="text-zinc-600 dark:text-gray-400 text-xs mt-1 max-w-sm mb-6">
                     {searchQuery 
@@ -315,13 +315,13 @@ const Products = () => {
                   >
                     Reset Grid Parameters
                   </button>
-                </div>
+                </section>
               )}
             </>
           )}
         </main>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };
 

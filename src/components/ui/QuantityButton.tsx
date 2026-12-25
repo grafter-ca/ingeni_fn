@@ -20,7 +20,7 @@ export const QuantityButton = ({
   const isMax = max !== undefined && quantity >= max;
 
   return (
-    <div className="flex items-center gap-3 bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 p-1.5 rounded-2xl shadow-sm transition-colors">
+    <section className="flex items-center gap-3 bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 p-1.5 rounded-2xl shadow-sm transition-colors">
       <button
         type="button"
         onClick={onDecrease}
@@ -52,7 +52,7 @@ export const QuantityButton = ({
       >
         <Plus size={16} />
       </button>
-    </div>
+    </section>
   );
 };
 

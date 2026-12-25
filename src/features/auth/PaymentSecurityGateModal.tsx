@@ -53,14 +53,14 @@ export function PaymentSecurityGateModal({
   if (!isOpen) return null;
 
   return (
-    <div
+    <section
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 dark:bg-slate-950/80 backdrop-blur-md transition-opacity duration-300"
       role="dialog"
       aria-modal="true"
       aria-labelledby="security-gate-title"
     >
       {/* Click outside backdrop to close */}
-      <div
+      <section
         className="absolute inset-0"
         onClick={() => {
           if (!isProcessing) onClose();
@@ -68,7 +68,7 @@ export function PaymentSecurityGateModal({
         aria-hidden="true"
       />
 
-      <div className="w-full max-w-md p-6 sm:p-8 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-3xl shadow-2xl relative z-10 animate-in fade-in zoom-in-95 duration-200 transition-colors">
+      <section className="w-full max-w-md p-6 sm:p-8 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-3xl shadow-2xl relative z-10 animate-in fade-in zoom-in-95 duration-200 transition-colors">
         {/* Close Button */}
         <button
           type="button"
@@ -93,7 +93,7 @@ export function PaymentSecurityGateModal({
         </button>
 
         {/* Security Shield Visual Anchor */}
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-500/10 border border-blue-500/20 mb-4">
+        <section className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-500/10 border border-blue-500/20 mb-4">
           <svg
             className="h-6 w-6 text-blue-600 dark:text-blue-500"
             fill="none"
@@ -107,7 +107,7 @@ export function PaymentSecurityGateModal({
               d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
             />
           </svg>
-        </div>
+        </section>
 
         <h3
           id="security-gate-title"
@@ -122,7 +122,7 @@ export function PaymentSecurityGateModal({
             : "You must be logged in to securely lock inventory allocations, claim multi-vendor cart profiles, and authorize node payments safely."}
         </p>
 
-        <div className="space-y-3">
+        <section className="space-y-3">
           {user ? (
             /* FLOW A: USER IS AUTHENTICATED -> TRIGGER RESOLUTION CALLBACK */
             <button
@@ -162,13 +162,13 @@ export function PaymentSecurityGateModal({
               >
                 Sign In to Existing Account
               </Link>
-              <div className="relative flex py-2 items-center">
-                <div className="grow border-t border-gray-200 dark:border-slate-800" />
+              <section className="relative flex py-2 items-center">
+                <section className="grow border-t border-gray-200 dark:border-slate-800" />
                 <span className="shrink mx-4 text-gray-400 dark:text-slate-500 text-xs uppercase tracking-widest font-medium">
                   or
                 </span>
-                <div className="grow border-t border-gray-200 dark:border-slate-800" />
-              </div>
+                <section className="grow border-t border-gray-200 dark:border-slate-800" />
+              </section>
               <Link
                 to={getAuthRedirectPath("register")}
                 onClick={onClose}
@@ -187,8 +187,8 @@ export function PaymentSecurityGateModal({
           >
             Cancel and Review Order
           </button>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 }

@@ -111,11 +111,11 @@ export const VendorProductModal = ({
   };
 
   return (
-    <div
+    <section
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn overflow-hidden"
       onClick={onClose}
     >
-      <div
+      <section
         className="w-full max-w-lg p-6 my-auto rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-2xl relative max-h-[90vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']"
         onClick={(e) => e.stopPropagation()}
       >
@@ -127,7 +127,7 @@ export const VendorProductModal = ({
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
+          <section>
             <label className="block font-mono text-[10px] uppercase text-gray-400 mb-1">Product Title</label>
             <input
               type="text"
@@ -137,10 +137,10 @@ export const VendorProductModal = ({
               onChange={(e) => setTitle(e.target.value)}
               className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 font-mono text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition"
             />
-          </div>
+          </section>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
+          <section className="grid grid-cols-2 gap-4">
+            <section>
               <label className="block font-mono text-[10px] uppercase text-gray-400 mb-1">Price (RWF)</label>
               <input
                 type="number"
@@ -151,8 +151,8 @@ export const VendorProductModal = ({
                 onChange={(e) => setPrice(e.target.value)}
                 className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 font-mono text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
-            <div>
+            </section>
+            <section>
               <label className="block font-mono text-[10px] uppercase text-gray-400 mb-1">Stock Units</label>
               <input
                 type="number"
@@ -162,10 +162,10 @@ export const VendorProductModal = ({
                 onChange={(e) => setStock(e.target.value)}
                 className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 font-mono text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div>
+          <section>
             <label className="block font-mono text-[10px] uppercase text-gray-400 mb-1">Category</label>
             <select
               required
@@ -181,15 +181,15 @@ export const VendorProductModal = ({
                   </option>
                 ))}
             </select>
-          </div>
+          </section>
 
           {/* Existing Images Display (for Edit mode if any remain) */}
           {existingImages.length > 0 && (
-            <div>
+            <section>
               <label className="block font-mono text-[10px] uppercase text-gray-400 mb-2">Existing Images</label>
-              <div className="flex flex-wrap gap-3">
+              <section className="flex flex-wrap gap-3">
                 {existingImages.map((url, idx) => (
-                  <div key={idx} className="relative w-20 h-20 rounded-xl overflow-hidden border border-white/10 group">
+                  <section key={idx} className="relative w-20 h-20 rounded-xl overflow-hidden border border-white/10 group">
                     <img src={url} alt="existing" className="w-full h-full object-cover" />
                     <button
                       type="button"
@@ -198,14 +198,14 @@ export const VendorProductModal = ({
                     >
                       Remove
                     </button>
-                  </div>
+                  </section>
                 ))}
-              </div>
-            </div>
+              </section>
+            </section>
           )}
 
           {/* Integrated ProductImageUploader for new file attachments */}
-          <div>
+          <section>
             <ProductImageUploader
               existingImages={existingImages}
               newFiles={imageFiles}
@@ -214,9 +214,9 @@ export const VendorProductModal = ({
                 setImageFiles(updatedNewFiles);
               }}
             />
-          </div>
+          </section>
 
-          <div>
+          <section>
             <label className="block font-mono text-[10px] uppercase text-gray-400 mb-1">Description</label>
             <textarea
               rows={3}
@@ -225,9 +225,9 @@ export const VendorProductModal = ({
               onChange={(e) => setDescription(e.target.value)}
               className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 font-mono text-xs text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition resize-none"
             />
-          </div>
+          </section>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <section className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
@@ -244,9 +244,9 @@ export const VendorProductModal = ({
               {isLoading && <Loader2 size={14} className="animate-spin" />}
               <span>{initialData ? "Update Product" : "Add Product"}</span>
             </button>
-          </div>
+          </section>
         </form>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };

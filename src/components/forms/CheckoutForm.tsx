@@ -54,7 +54,6 @@ type CheckoutFormProps = {
 };
 
 const MAX_PROOF_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
-const PLATFORM_MOMO_MERCHANT_CODE = "1005404";
 
 const getDefaultProvider = (method: PaymentMethod): string => {
   switch (method) {
@@ -346,9 +345,9 @@ export const CheckoutForm = ({
     <form
       id="checkout-form"
       onSubmit={handleSubmit}
-      className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl p-8 space-y-6 shadow-sm transition-colors duration-200"
+      className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl p-4 space-y-6 shadow-sm transition-colors duration-200"
     >
-      <div className="flex justify-between items-center">
+      <section className="block md:flex space-y-2 md:space-y-0 justify-between items-center">
         <h2 className="text-xl font-bold text-gray-900 dark:text-white">
           Delivery &amp; Payment
         </h2>
@@ -357,15 +356,15 @@ export const CheckoutForm = ({
           <Smartphone size={18} />
           Multi-Vendor Enabled
         </div>
-      </div>
+      </section>
 
       {error && (
-        <div className="bg-red-500/10 border text-center border-red-500/20 text-red-600 dark:text-red-400 p-4 rounded-xl text-sm">
+        <section className="bg-red-500/10 border text-center border-red-500/20 text-red-600 dark:text-red-400 p-4 rounded-xl text-sm">
           {error}
-        </div>
+        </section>
       )}
 
-      <div>
+      <section>
         <label className="block mb-2 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
           Email Address
         </label>
@@ -379,9 +378,9 @@ export const CheckoutForm = ({
           placeholder="john@example.com"
           className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 outline-none focus:border-blue-500 text-gray-900 dark:text-white transition-colors"
         />
-      </div>
+      </section>
 
-      <div>
+      <section>
         <label className="block mb-2 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
           Phone Number
         </label>
@@ -392,12 +391,12 @@ export const CheckoutForm = ({
           required
           disabled={loading}
           defaultValue={defaultValues.phoneNumber}
-          placeholder="+250 720 000 000"
+          placeholder="+250 7x0 000 000"
           className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 outline-none focus:border-blue-500 text-gray-900 dark:text-white transition-colors"
         />
-      </div>
+      </section>
 
-      <div>
+      <section>
         <label className="block mb-2 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
           Shipping Address / Location
         </label>
@@ -410,10 +409,10 @@ export const CheckoutForm = ({
           placeholder="Kigali, Nyarugenge, KN 4 Ave"
           className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 outline-none focus:border-blue-500 text-gray-900 dark:text-white transition-colors"
         />
-      </div>
+      </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section>
           <label className="block mb-2 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
             Payment Method
           </label>
@@ -433,9 +432,9 @@ export const CheckoutForm = ({
             <option value="CASH_ON_DELIVERY">Cash On Delivery</option>
             <option value="WORKFORCE_WALLET">Workforce Wallet</option>
           </select>
-        </div>
+        </section>
 
-        <div>
+        <section>
           <label className="block mb-2 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
             Provider
           </label>
@@ -464,72 +463,28 @@ export const CheckoutForm = ({
               <option value="WORKFORCE_WALLET">Wallet Balance</option>
             )}
           </select>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Conditional Mobile Money Instructions and Screenshot Upload Section */}
       {internalMethod === "MOBILE_MONEY" && (
-        <div className="p-4 rounded-2xl bg-gray-50 dark:bg-black border border-yellow-500/30 space-y-3 transition-colors">
-          <div className="text-sm font-semibold text-yellow-600 dark:text-yellow-400 flex items-center gap-2">
+        <section className="p-4 rounded-2xl bg-gray-50 dark:bg-black border border-yellow-500/30 space-y-3 transition-colors">
+          <section className="text-sm font-semibold text-yellow-600 dark:text-yellow-400 flex items-center gap-2">
             <Smartphone size={16} />
             Mobile Money Transfer Instructions
-          </div>
-          <div className="text-xs text-gray-600 dark:text-gray-300 space-y-1.5 bg-white dark:bg-white/5 p-3.5 rounded-xl border border-gray-200 dark:border-white/5 transition-colors">
-            <p>
-              Store Name:{" "}
-              <strong className="text-gray-900 dark:text-white">
-                INGET GROUP / Ingeni Store
-              </strong>
-            </p>
-            <p>
-              MoMo Account Name:{" "}
-              <strong className="text-gray-900 dark:text-white">
-                Caleb&apos;s Admin
-              </strong>
-            </p>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p>
-                Primary MoMo Code:{" "}
-                <strong className="text-yellow-600 dark:text-yellow-400 font-mono text-sm">
-                  {PLATFORM_MOMO_MERCHANT_CODE}
-                </strong>
-              </p>
-              <button
-                type="button"
-                onClick={() => void handleCopyValue(PLATFORM_MOMO_MERCHANT_CODE)}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-700 dark:text-yellow-300 font-mono text-[11px] font-semibold transition cursor-pointer"
-              >
-                {copiedCode === PLATFORM_MOMO_MERCHANT_CODE ? (
-                  <>
-                    <Check size={12} className="text-emerald-500" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy size={12} />
-                    Copy Code
-                  </>
-                )}
-              </button>
-            </div>
-            <p>
-              Amount to Transfer:{" "}
-              <strong className="text-gray-900 dark:text-white font-mono">
-                RF {Number(totalAmount || 0).toLocaleString()}
-              </strong>
-            </p>
-
+          </section>
+          <section className="text-xs text-gray-600 dark:text-gray-300 space-y-1.5 bg-white dark:bg-white/5 p-3.5 rounded-xl border border-gray-200 dark:border-white/5 transition-colors">
             {vendors.length > 0 && (
-              <div className="pt-2 mt-2 border-t border-gray-200 dark:border-white/10 space-y-1.5">
+              <section className="pt-2 mt-2 border-t border-gray-200 dark:border-white/10 space-y-1.5">
                 <p className="font-semibold text-gray-900 dark:text-white">
                   Vendor MoMo Code, Number &amp; Contact Phone(s):
                 </p>
                 {vendors.map((v) => (
-                  <div
+                  <section
                     key={v.id}
                     className="flex flex-wrap items-center justify-between gap-2 py-0.5"
                   >
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <section className="flex flex-wrap items-center gap-1.5">
                       <span className="font-medium text-gray-800 dark:text-gray-200">
                         {v.storeName}
                       </span>
@@ -558,10 +513,10 @@ export const CheckoutForm = ({
                           )}
                         </button>
                       ) : null}
-                    </div>
+                    </section>
 
                     {v.phone ? (
-                      <div className="inline-flex items-center gap-2">
+                      <section className="inline-flex items-center gap-2">
                         <a
                           href={`tel:${v.phone}`}
                           className="inline-flex items-center gap-1 font-mono text-blue-600 dark:text-blue-400 hover:underline"
@@ -581,19 +536,28 @@ export const CheckoutForm = ({
                             <Copy size={11} />
                           )}
                         </button>
-                      </div>
+                      </section>
                     ) : (
                       <span className="text-gray-400">Not provided</span>
                     )}
-                  </div>
+                  </section>
                 ))}
-              </div>
+                <p>
+              Amount to Transfer:{" "}
+              <strong className="text-gray-900 dark:text-white font-mono">
+                RWF {Number(totalAmount || 0).toLocaleString()}
+              </strong>
+            </p>
+              </section>
             )}
-          </div>
+          </section>
 
-          <div className="space-y-2">
-            <label className="block text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold md:flex items-center gap-2">
-              <Upload size={14} /> Upload Payment Screenshot Proof (Max 5MB)
+          <section className="space-y-2">
+            <label className="flex text-xs tracking-wider text-gray-500 dark:text-gray-400 font-semibold md:flex items-center gap-2">
+              <Upload size={18} /> 
+              <span className="text-gray-600 capitalize dark:text-gray-400 text-[10px] font-normal">
+              Upload Payment Screenshot Proof (Max 5MB)
+              </span>
             </label>
             <input
               ref={fileInputRef}
@@ -606,14 +570,14 @@ export const CheckoutForm = ({
             />
 
             {selectedProofFile && proofPreviewUrl && (
-              <div className="p-3 rounded-xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
+              <section className="p-3 rounded-xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-between gap-3">
+                <section className="flex items-center gap-3 min-w-0">
                   <img
                     src={proofPreviewUrl}
                     alt="Payment proof preview"
                     className="w-12 h-12 rounded-lg object-cover border border-gray-200 dark:border-white/10 shrink-0"
                   />
-                  <div className="min-w-0">
+                  <section className="min-w-0">
                     <p className="text-xs font-semibold text-gray-900 dark:text-white truncate">
                       {selectedProofFile.name}
                     </p>
@@ -621,10 +585,10 @@ export const CheckoutForm = ({
                       {(selectedProofFile.size / 1024).toFixed(1)} KB
                       {uploadedProofUrl ? " • Uploaded to Cloudinary" : ""}
                     </p>
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <section className="flex items-center gap-2 shrink-0">
                   {uploadedProofUrl && (
                     <CheckCircle2 size={16} className="text-emerald-500" />
                   )}
@@ -637,22 +601,22 @@ export const CheckoutForm = ({
                   >
                     <X size={15} />
                   </button>
-                </div>
-              </div>
+                </section>
+              </section>
             )}
-          </div>
-        </div>
+          </section>
+        </section>
       )}
 
-      <div>
+      <section>
         <label className="block mb-2 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
           Total Amount
         </label>
 
-        <div className="px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 font-mono text-lg font-bold text-blue-600 dark:text-blue-400 transition-colors">
-          RF {Number(totalAmount || 0).toLocaleString()}
-        </div>
-      </div>
+        <section className="px-4 py-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 font-mono text-lg font-bold text-blue-600 dark:text-blue-400 transition-colors">
+          RWF {Number(totalAmount || 0).toLocaleString()}
+        </section>
+      </section>
 
       <button
         type="submit"

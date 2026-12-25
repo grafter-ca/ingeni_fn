@@ -7,9 +7,9 @@ const Layout = () => {
   return (
     <main className="min-h-screen bg-gray-900 font-poppins flex flex-col">
       <Navbar />
-      <div className="flex-1">
+      <section className="flex-1">
         <Outlet />
-      </div>
+      </section>
       <Footer />
 
       {/* Global Cookie Consent Banner */}

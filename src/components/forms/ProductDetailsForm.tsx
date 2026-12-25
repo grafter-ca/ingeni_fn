@@ -16,8 +16,8 @@ export const ProductDetailsForm = () => {
   const labelClass = "text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1";
 
   return (
-    <div className="space-y-5">
-      <div className="space-y-1.5">
+    <section className="space-y-5">
+      <section className="space-y-1.5">
         <label className={labelClass}>Product Title</label>
         <input
           value={formData.title}
@@ -26,10 +26,10 @@ export const ProductDetailsForm = () => {
           placeholder="e.g. Industrial Grade Power Unit"
           required
         />
-      </div>
+      </section>
 
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-1.5">
+      <section className="grid grid-cols-2 gap-4">
+        <section className="space-y-1.5">
           <label className={labelClass}>Price (RWF)</label>
           <input
             type="number"
@@ -38,8 +38,8 @@ export const ProductDetailsForm = () => {
             className={inputClass}
             required
           />
-        </div>
-        <div className="space-y-1.5">
+        </section>
+        <section className="space-y-1.5">
           <label className={labelClass}>Stock Level</label>
           <input
             type="number"
@@ -48,10 +48,10 @@ export const ProductDetailsForm = () => {
             className={inputClass}
             required
           />
-        </div>
-      </div>
+        </section>
+      </section>
 
-      <div className="space-y-1.5">
+      <section className="space-y-1.5">
         <label className={labelClass}>Category</label>
         <select
           value={formData.categoryId}
@@ -67,9 +67,9 @@ export const ProductDetailsForm = () => {
             </option>
           ))}
         </select>
-      </div>
+      </section>
 
-      <div className="space-y-1.5">
+      <section className="space-y-1.5">
   <label className={labelClass}>Physical Location</label>
   <input
     value={formData.location || ""}
@@ -77,9 +77,9 @@ export const ProductDetailsForm = () => {
     className={inputClass}
     placeholder="e.g. Warehouse A, Kigali Branch"
   />
-</div>
+</section>
 
-      <div className="space-y-1.5">
+      <section className="space-y-1.5">
         <label className={labelClass}>Description</label>
         <textarea
           value={formData.description}
@@ -87,13 +87,13 @@ export const ProductDetailsForm = () => {
           className={`${inputClass} h-24 resize-none`}
           placeholder="Technical specifications and details..."
         />
-      </div>
+      </section>
 
       <ProductImageUploader
         existingImages={formData.images}
         newFiles={formData.imageFiles || []}
         onUpdate={(existing, newFiles) => updateFormData({ images: existing, imageFiles: newFiles })}
       />
-    </div>
+    </section>
   );
 };

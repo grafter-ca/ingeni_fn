@@ -38,7 +38,7 @@ const AdminSideBar = ({ opened, handleToggleMenu }: NavProps) => {
       `}
     >
       {/* Sidebar Header */}
-      <div className="mb-8 flex justify-between items-center px-2">
+      <section className="mb-8 flex justify-between items-center px-2">
         <NavLink to="/admin" className="group">
           <h1 className="text-xl font-black tracking-tighter bg-linear-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent uppercase font-mono">
             Admin HQ
@@ -52,7 +52,7 @@ const AdminSideBar = ({ opened, handleToggleMenu }: NavProps) => {
         >
           <X size={20} />
         </button>
-      </div>
+      </section>
 
       {/* Main Navigation Track */}
       <nav className="flex-1 space-y-2">
@@ -78,9 +78,9 @@ const AdminSideBar = ({ opened, handleToggleMenu }: NavProps) => {
           )}
         </NavLink>
 
-        <div className="pt-4 pb-2 px-4">
+        <section className="pt-4 pb-2 px-4">
           <p className="text-[9px] font-black tracking-[0.2em] text-gray-600 uppercase font-mono">Management</p>
-        </div>
+        </section>
 
         <ul className="space-y-2">
           {adminLinks.map((al, index) => (
@@ -112,9 +112,9 @@ const AdminSideBar = ({ opened, handleToggleMenu }: NavProps) => {
       
       <Logout />
       {/* System Integrity Footer */}
-      <div className="pt-4 mt-4 border-t border-white/5 px-2 text-gray-600 text-[9px] font-mono uppercase tracking-widest">
+      <section className="pt-4 mt-4 border-t border-white/5 px-2 text-gray-600 text-[9px] font-mono uppercase tracking-widest">
         Root Privilege Node
-      </div>
+      </section>
     </aside>
   );
 };
@@ -137,14 +137,14 @@ export default function AdminLayout() {
 
       {/* Mobile Glassmorphic Overlay */}
       {opened && (
-        <div
+        <section
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden transition-all duration-300"
           onClick={handleToggleMenu}
         />
       )}
 
       {/* Main Content Node Container (Offset padding layout balance: pl-64) */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-60">
+      <section className="flex-1 flex flex-col min-w-0 lg:pl-60">
         
         {/* Mobile Header: Visible ONLY on mobile targets */}
         <header className="h-16 flex items-center justify-between px-6 bg-[#050505]/80 backdrop-blur-md border-b border-white/5 lg:hidden shrink-0 sticky top-0 z-30">
@@ -161,11 +161,11 @@ export default function AdminLayout() {
 
         {/* Dynamic Page Content Stream */}
         <main className="flex-1 p-5 md:p-8 lg:p-10">
-          <div className="max-w-7xl mx-auto">
+          <section className="max-w-7xl mx-auto">
             <Outlet />
-          </div>
+          </section>
         </main>
-      </div>
+      </section>
     </section>
   );
 }

@@ -31,8 +31,8 @@ export const AuthPromptModal: React.FC<AuthPromptModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl border border-gray-100 dark:border-gray-800 relative">
+    <section className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fadeIn">
+      <section className="bg-white dark:bg-gray-900 rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl border border-gray-100 dark:border-gray-800 relative">
         {/* Close Button */}
         <button 
           onClick={onClose}
@@ -42,10 +42,10 @@ export const AuthPromptModal: React.FC<AuthPromptModalProps> = ({
         </button>
 
         {/* Modal Content */}
-        <div className="text-center space-y-4">
-          <div className="w-16 h-16 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+        <section className="text-center space-y-4">
+          <section className="w-16 h-16 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
             ✨
-          </div>
+          </section>
           
           <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
             Enjoying what you see?
@@ -55,7 +55,7 @@ export const AuthPromptModal: React.FC<AuthPromptModalProps> = ({
             Sign in or create an account to save items to your wishlist, track orders, and unlock exclusive local vendor perks.
           </p>
 
-          <div className="pt-4 space-y-3">
+          <section className="pt-4 space-y-3">
             <button
               onClick={() => {
                 onClose();
@@ -72,9 +72,9 @@ export const AuthPromptModal: React.FC<AuthPromptModalProps> = ({
             >
               Continue Browsing
             </button>
-          </div>
-        </div>
-      </div>
-    </div>
+          </section>
+        </section>
+      </section>
+    </section>
   );
 };

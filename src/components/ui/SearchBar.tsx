@@ -5,7 +5,7 @@ const SearchBar = () => {
   const { inputValue, handleSearch, handleClear } = useSearch();
 
   return (
-    <div className="relative flex items-center w-full max-w-md">
+    <section className="relative flex items-center w-full max-w-md">
       <Search
         size={16}
         className="absolute left-3 text-zinc-400 dark:text-gray-400 pointer-events-none"
@@ -25,7 +25,7 @@ const SearchBar = () => {
           <X size={14} />
         </button>
       )}
-    </div>
+    </section>
   );
 };
 

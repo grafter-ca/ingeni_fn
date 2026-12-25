@@ -38,9 +38,9 @@ export const ProfilePage = () => {
 
   if (!user) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center font-mono text-gray-400 bg-[#050505]">
+      <section className="min-h-[70vh] flex items-center justify-center font-mono text-gray-400 bg-[#050505]">
         Access Denied. Please authenticate your session.
-      </div>
+      </section>
     );
   }
 
@@ -100,23 +100,23 @@ export const ProfilePage = () => {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-[#050505] text-white font-poppins pt-6 pb-28 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto space-y-8">
+      <section className="min-h-screen bg-[#050505] text-white font-poppins pt-6 pb-28 px-4 sm:px-6 lg:px-8">
+        <section className="max-w-4xl mx-auto space-y-8">
           
           {/* Header Section */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#0c0c0e] border border-white/10 p-6 rounded-3xl backdrop-blur-xl shadow-2xl">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-2xl font-bold uppercase overflow-hidden shadow-lg shrink-0 border border-white/10">
+          <section className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#0c0c0e] border border-white/10 p-6 rounded-3xl backdrop-blur-xl shadow-2xl">
+            <section className="flex items-center gap-4">
+              <section className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-2xl font-bold uppercase overflow-hidden shadow-lg shrink-0 border border-white/10">
                 {user.image ? (
                   <img src={user.image} alt={user.name} className="w-full h-full object-cover" />
                 ) : (
                   user.name.charAt(0)
                 )}
-              </div>
-              <div>
+              </section>
+              <section>
                 <h1 className="text-lg font-bold font-mono tracking-tight text-white">{user.name}</h1>
                 <p className="text-xs font-mono text-gray-400">{user.email}</p>
-                <div className="flex items-center gap-2 mt-2">
+                <section className="flex items-center gap-2 mt-2">
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border ${
                     user.role === 'admin' 
                       ? 'bg-amber-500/10 border-amber-500/20 text-amber-400' 
@@ -126,9 +126,9 @@ export const ProfilePage = () => {
                   }`}>
                     Role: {user.role || "user"}
                   </span>
-                </div>
-              </div>
-            </div>
+                </section>
+              </section>
+            </section>
 
             <button
               onClick={() => setIsEditing(!isEditing)}
@@ -137,11 +137,11 @@ export const ProfilePage = () => {
               {isEditing ? <X size={15} /> : <Edit3 size={15} />}
               <span>{isEditing ? "Abort Edit" : "Configure Profile"}</span>
             </button>
-          </div>
+          </section>
 
           {/* Feedback Alert Matrix */}
           {feedback && (
-            <motion.div
+            <motion.section
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               className={`p-4 rounded-2xl border flex items-center justify-between text-xs font-mono ${
@@ -150,18 +150,18 @@ export const ProfilePage = () => {
                   : "bg-rose-500/10 border-rose-500/20 text-rose-400"
               }`}
             >
-              <div className="flex items-center gap-3">
+              <section className="flex items-center gap-3">
                 {feedback.type === "success" ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
                 <span>{feedback.message}</span>
-              </div>
+              </section>
               <button onClick={() => setFeedback(null)} className="opacity-60 hover:opacity-100 transition cursor-pointer">
                 <X size={14} />
               </button>
-            </motion.div>
+            </motion.section>
           )}
 
           {/* Profile Details / Edit Form */}
-          <div className="bg-[#0c0c0e] border border-white/10 p-6 sm:p-8 rounded-3xl shadow-2xl">
+          <section className="bg-[#0c0c0e] border border-white/10 p-6 sm:p-8 rounded-3xl shadow-2xl">
             <h2 className="text-sm font-bold font-mono uppercase tracking-widest text-gray-300 mb-6 flex items-center gap-2">
               <User size={16} className="text-blue-500" />
               <span>Core Identity Matrix</span>
@@ -169,8 +169,8 @@ export const ProfilePage = () => {
 
             {isEditing ? (
               <form onSubmit={handleUpdateProfile} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <section>
                     <label className="block text-xs font-mono text-gray-400 mb-1">Full Name</label>
                     <input
                       type="text"
@@ -179,8 +179,8 @@ export const ProfilePage = () => {
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-blue-500 transition-colors"
                       required
                     />
-                  </div>
-                  <div>
+                  </section>
+                  <section>
                     <label className="block text-xs font-mono text-gray-400 mb-1">Email Address</label>
                     <input
                       type="email"
@@ -189,19 +189,19 @@ export const ProfilePage = () => {
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-blue-500 transition-colors"
                       required
                     />
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <section>
                     <label className="block text-xs font-mono text-gray-400 mb-1">Phone Number</label>
                     <EastAfricanPhoneInput
                       value={phone}
                       onChange={(val) => setPhone(val)}
                       placeholder="780000000"
                     />
-                  </div>
-                  <div>
+                  </section>
+                  <section>
                     <label className="block text-xs font-mono text-gray-400 mb-1">Location / Zone</label>
                     <input
                       type="text"
@@ -210,10 +210,10 @@ export const ProfilePage = () => {
                       onChange={(e) => setLocation(e.target.value)}
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-blue-500 transition-colors"
                     />
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="flex justify-end gap-3 pt-4">
+                <section className="flex justify-end gap-3 pt-4">
                   <Button
                     label="Cancel"
                     variant="outline"
@@ -224,13 +224,13 @@ export const ProfilePage = () => {
                     disabled={loading}
                     label={
                       loading ? (
-                        <div className="flex items-center justify-center gap-2">
+                        <section className="flex items-center justify-center gap-2">
                           <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                           </svg>
                           <span>Saving...</span>
-                        </div>
+                        </section>
                       ) : (
                         "Commit Updates"
                       )
@@ -238,74 +238,74 @@ export const ProfilePage = () => {
                     type="submit" 
                     className="w-auto px-6"
                   />
-                </div>
+                </section>
               </form>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono">
-                <div className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-3">
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono">
+                <section className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-3">
                   <User size={18} className="text-blue-400 shrink-0" />
-                  <div className="overflow-hidden">
+                  <section className="overflow-hidden">
                     <span className="text-[10px] text-gray-500 uppercase block">Node Identifier</span>
                     <p className="text-xs text-white truncate">{user.name}</p>
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-3">
+                <section className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-3">
                   <User size={18} className="text-indigo-400 shrink-0" />
-                  <div className="overflow-hidden">
+                  <section className="overflow-hidden">
                     <span className="text-[10px] text-gray-500 uppercase block">Communication Channel</span>
                     <p className="text-xs text-white truncate">{user.email}</p>
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-3">
+                <section className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-3">
                   <Phone size={18} className="text-emerald-400 shrink-0" />
-                  <div className="overflow-hidden">
+                  <section className="overflow-hidden">
                     <span className="text-[10px] text-gray-500 uppercase block">Phone Number</span>
                     <p className="text-xs text-white truncate">{user.phone || "Not configured"}</p>
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-3">
+                <section className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-3">
                   <MapPin size={18} className="text-rose-400 shrink-0" />
-                  <div className="overflow-hidden">
+                  <section className="overflow-hidden">
                     <span className="text-[10px] text-gray-500 uppercase block">Location / Zone</span>
                     <p className="text-xs text-white truncate">{user.location || "Not specified"}</p>
-                  </div>
-                </div>
-              </div>
+                  </section>
+                </section>
+              </section>
             )}
-          </div>
+          </section>
 
           {/* Vendor Section - Visible only if user is a vendor or admin */}
           {(user.role === "vendor" || user.role === "admin") && (
-            <div className="bg-[#0c0c0e] border border-purple-500/20 p-6 sm:p-8 rounded-3xl shadow-2xl">
+            <section className="bg-[#0c0c0e] border border-purple-500/20 p-6 sm:p-8 rounded-3xl shadow-2xl">
               <h2 className="text-sm font-bold font-mono uppercase tracking-widest text-purple-400 mb-6 flex items-center gap-2">
                 <Store size={16} />
                 <span>Vendor Storefront Management Matrix</span>
               </h2>
-              <div className="bg-purple-500/5 border border-purple-500/10 p-5 rounded-2xl space-y-3 font-mono">
-                <div className="flex items-center justify-between">
+              <section className="bg-purple-500/5 border border-purple-500/10 p-5 rounded-2xl space-y-3 font-mono">
+                <section className="flex items-center justify-between">
                   <span className="text-xs text-gray-400">Store Status:</span>
                   <span className="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full text-[10px]">Active Node</span>
-                </div>
+                </section>
                 <p className="text-[11px] text-gray-400 pt-2 border-t border-white/5 leading-relaxed">
                   Authorized merchant privileges active. You have full system permissions to manage inventory channels, list marketplace products, and inspect local fulfillment pipelines.
                 </p>
-              </div>
-            </div>
+              </section>
+            </section>
           )}
 
           {/* Vendor Provisioning Section - Visible only if user role is standard 'user' */}
           {user.role === "user" && (
-            <div className="bg-[#0c0c0e] border border-white/10 p-6 sm:p-8 rounded-3xl shadow-2xl">
+            <section className="bg-[#0c0c0e] border border-white/10 p-6 sm:p-8 rounded-3xl shadow-2xl">
               <h2 className="text-sm font-bold font-mono uppercase tracking-widest text-gray-300 mb-6 flex items-center gap-2">
                 <Store size={16} className="text-blue-500" />
                 <span>Vendor Storefront Provisioning</span>
               </h2>
               <form onSubmit={handleCreateVendorNode} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <section>
                     <label className="block text-xs font-mono text-gray-400 mb-1">Store Name</label>
                     <input
                       type="text"
@@ -315,8 +315,8 @@ export const ProfilePage = () => {
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-blue-500 transition-colors"
                       required
                     />
-                  </div>
-                  <div>
+                  </section>
+                  <section>
                     <label className="block text-xs font-mono text-gray-400 mb-1">Store Slug</label>
                     <input
                       type="text"
@@ -326,24 +326,24 @@ export const ProfilePage = () => {
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-blue-500 transition-colors"
                       required
                     />
-                  </div>
-                </div>
-                <div className="flex justify-end pt-2">
+                  </section>
+                </section>
+                <section className="flex justify-end pt-2">
                   <Button 
                     disabled={creatingVendor}
                     label={creatingVendor ? "Provisioning..." : "Initialize Vendor Node"} 
                     type="submit" 
                     className="w-auto px-6"
                   />
-                </div>
+                </section>
               </form>
-            </div>
+            </section>
           )}
 
           {/* Admin Section (Only for Admin Role) */}
           {user.role === "admin" && (
-            <div className="bg-[#0c0c0e] border border-amber-500/20 p-6 sm:p-8 rounded-3xl shadow-2xl">
-              <div className="flex items-center justify-between mb-6">
+            <section className="bg-[#0c0c0e] border border-amber-500/20 p-6 sm:p-8 rounded-3xl shadow-2xl">
+              <section className="flex items-center justify-between mb-6">
                 <h2 className="text-sm font-bold font-mono uppercase tracking-widest text-amber-400 flex items-center gap-2">
                   <Shield size={16} />
                   <span>Admin Console: User Node Oversight</span>
@@ -356,14 +356,14 @@ export const ProfilePage = () => {
                   <RefreshCw size={12} className={loadingAdminUsers ? "animate-spin" : ""} />
                   <span>{loadingAdminUsers ? "Querying..." : "Refresh Nodes"}</span>
                 </button>
-              </div>
+              </section>
 
               {loadingAdminUsers && adminUsers.length === 0 ? (
-                <div className="py-12 flex items-center justify-center font-mono text-xs text-gray-500">
+                <section className="py-12 flex items-center justify-center font-mono text-xs text-gray-500">
                   Loading network user ledger...
-                </div>
+                </section>
               ) : adminUsers.length > 0 ? (
-                <div className="overflow-x-auto">
+                <section className="overflow-x-auto">
                   <table className="w-full text-left font-mono text-xs">
                     <thead>
                       <tr className="border-b border-white/10 text-gray-500">
@@ -373,7 +373,7 @@ export const ProfilePage = () => {
                         <th className="pb-3 px-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="sectionide-y sectionide-white/5">
                       {adminUsers.map((u: any) => (
                         <tr key={u.id || u._id} className="hover:bg-white/5 transition">
                           <td className="py-3.5 px-3 text-white font-bold">{u.name}</td>
@@ -404,17 +404,17 @@ export const ProfilePage = () => {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </section>
               ) : (
                 <p className="text-xs font-mono text-gray-500 py-8 text-center">
                   No active network nodes detected.
                 </p>
               )}
-            </div>
+            </section>
           )}
 
-        </div>
-      </div>
+        </section>
+      </section>
     </>
   );
 };

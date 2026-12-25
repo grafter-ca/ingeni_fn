@@ -132,18 +132,18 @@ export const ProductForm = ({
       onSubmit={handleSubmit}
       className="bg-[#0a0a0a] border border-white/10 p-6 md:p-8 rounded-3xl w-full max-w-lg mx-auto shadow-2xl flex flex-col max-h-[90vh]"
     >
-      <div className="shrink-0 mb-6 flex justify-between items-start gap-4">
-        <div>
+      <section className="shrink-0 mb-6 flex justify-between items-start gap-4">
+        <section>
           <h2 className="text-2xl font-black text-white uppercase tracking-tighter">
             {isEditing ? "Modify" : "New"} Asset
           </h2>
           <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em]">
             Deploy to live catalog
           </p>
-        </div>
+        </section>
 
-        <div className="flex items-start gap-3">
-          <div className="bg-white/5 border border-white/10 p-3 rounded-xl min-w-45">
+        <section className="flex items-start gap-3">
+          <section className="bg-white/5 border border-white/10 p-3 rounded-xl min-w-45">
             <p className="text-[9px] text-gray-400 uppercase tracking-widest">
               Vendor
             </p>
@@ -154,7 +154,7 @@ export const ProductForm = ({
               {cleanEntityId(formData.vendorId || vendorId) ||
                 "No vendor assigned"}
             </p>
-          </div>
+          </section>
           <button
             type="button"
             onClick={onClose}
@@ -163,19 +163,19 @@ export const ProductForm = ({
           >
             <X size={20} className="text-gray-400 hover:text-white" />
           </button>
-        </div>
-      </div>
+        </section>
+      </section>
 
-      <div className="flex-1 overflow-y-auto pr-2 -mr-2 space-y-5 subtle-scroll">
+      <section className="flex-1 overflow-y-auto pr-2 -mr-2 space-y-5 subtle-scroll">
         {error && (
-          <div className="text-rose-400 bg-rose-500/10 p-4 rounded-xl text-xs border border-rose-500/20">
+          <section className="text-rose-400 bg-rose-500/10 p-4 rounded-xl text-xs border border-rose-500/20">
             {error}
-          </div>
+          </section>
         )}
         <ProductDetailsForm />
-      </div>
+      </section>
 
-      <div className="shrink-0 mt-6 pt-4 border-t border-white/10">
+      <section className="shrink-0 mt-6 pt-4 border-t border-white/10">
         <button
           type="submit"
           disabled={isLoading}
@@ -189,7 +189,7 @@ export const ProductForm = ({
             "Publish to Catalog"
           )}
         </button>
-      </div>
+      </section>
     </form>
   );
 };

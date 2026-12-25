@@ -63,8 +63,8 @@ export const ProductTable = () => {
   };
 
   return (
-    <div className="space-y-4 font-poppins">
-      <div className="overflow-x-auto bg-white rounded-xl border border-gray-200 shadow-sm">
+    <section className="space-y-4 font-poppins">
+      <section className="overflow-x-auto bg-white rounded-xl border border-gray-200 shadow-sm">
         <table className="w-full text-left border-collapse">
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr className="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -77,21 +77,21 @@ export const ProductTable = () => {
               <th className="p-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-sm">
+          <tbody className="sectionide-y sectionide-gray-100 text-sm">
             {currentItems.length > 0 ? (
               currentItems.map((product) => (
                 <tr key={product.id} className="hover:bg-gray-50/40 transition-colors">
                   <td className="p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-gray-100 border border-gray-100 overflow-hidden shrink-0">
+                    <section className="flex items-center gap-3">
+                      <section className="w-10 h-10 rounded-lg bg-gray-100 border border-gray-100 overflow-hidden shrink-0">
                         <img 
                           src={product.images?.[0] || "https://via.placeholder.com/40"} 
                           alt={product.title}
                           className="w-full h-full object-cover"
                         />
-                      </div>
+                      </section>
                       <span className="font-semibold text-gray-800 line-clamp-1">{product.title}</span>
-                    </div>
+                    </section>
                   </td>
 
                   {user?.role === "admin" && (
@@ -131,7 +131,7 @@ export const ProductTable = () => {
                       } disabled:opacity-50`}
                     >
                       {loadingActionId === product.id ? (
-                        <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                        <section className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
                       ) : product.isActive ? (
                         <CheckCircle size={12} />
                       ) : (
@@ -142,7 +142,7 @@ export const ProductTable = () => {
                   </td>
 
                   <td className="p-4 text-right">
-                    <div className="flex justify-end gap-1.5">
+                    <section className="flex justify-end gap-1.5">
                       <button 
                         onClick={() => setEditingProduct(product)}
                         className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
@@ -157,7 +157,7 @@ export const ProductTable = () => {
                       >
                         <Trash2 size={16} />
                       </button>
-                    </div>
+                    </section>
                   </td>
                 </tr>
               ))
@@ -170,11 +170,11 @@ export const ProductTable = () => {
             )}
           </tbody>
         </table>
-      </div>
+      </section>
 
       {/* --- Pagination Controls System --- */}
       {totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2 py-2">
+        <section className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2 py-2">
           <p className="text-xs text-gray-400 font-medium">
             Showing <span className="font-bold text-gray-700">{(currentPage - 1) * itemsPerPage + 1}</span> to{" "}
             <span className="font-bold text-gray-700">
@@ -183,7 +183,7 @@ export const ProductTable = () => {
             of <span className="font-bold text-gray-700">{visibleProducts.length}</span> registry assets
           </p>
 
-          <div className="flex items-center gap-2">
+          <section className="flex items-center gap-2">
             <button
               onClick={() => setCurrentPage(currentPage - 1)}
               disabled={currentPage === 1}
@@ -191,7 +191,7 @@ export const ProductTable = () => {
             >
               <ChevronLeft size={16} />
             </button>
-            <div className="flex items-center gap-1">
+            <section className="flex items-center gap-1">
               {[...Array(totalPages)].map((_, i) => (
                 <button
                   key={i + 1}
@@ -205,7 +205,7 @@ export const ProductTable = () => {
                   {i + 1}
                 </button>
               ))}
-            </div>
+            </section>
             <button
               onClick={() => setCurrentPage(currentPage + 1)}
               disabled={currentPage === totalPages}
@@ -213,9 +213,9 @@ export const ProductTable = () => {
             >
               <ChevronRight size={16} />
             </button>
-          </div>
-        </div>
+          </section>
+        </section>
       )}
-    </div>
+    </section>
   );
 };
