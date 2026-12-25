@@ -324,21 +324,21 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
 
   if (isAuthLoading || loading) {
     return (
-      <div className="bg-white dark:bg-[#0a0a0a] border border-zinc-200 dark:border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center min-h-56 gap-2 shadow-sm">
+      <section className="bg-white dark:bg-[#0a0a0a] border border-zinc-200 dark:border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center min-h-56 gap-2 shadow-sm">
         <Loader2 className="w-6 h-6 animate-spin text-blue-500" />
         <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">
           Loading engagement metrics...
         </span>
-      </div>
+      </section>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-white dark:bg-[#0a0a0a] border border-red-500/20 rounded-2xl p-5 space-y-3 shadow-sm">
-        <div className="text-red-500 text-xs font-medium">
+      <section className="bg-white dark:bg-[#0a0a0a] border border-red-500/20 rounded-2xl p-5 space-y-3 shadow-sm">
+        <section className="text-red-500 text-xs font-medium">
           Failed to load traffic analytics: {error}
-        </div>
+        </section>
         <button
           type="button"
           onClick={() => void loadStats()}
@@ -347,23 +347,23 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
           <RefreshCw size={13} />
           Retry
         </button>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-[#0a0a0a] border border-zinc-200 dark:border-white/5 rounded-2xl p-4 sm:p-5 shadow-sm space-y-6">
+    <section className="bg-white dark:bg-[#0a0a0a] border border-zinc-200 dark:border-white/5 rounded-2xl p-4 sm:p-5 shadow-sm space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between gap-2">
-        <div>
+      <section className="flex items-center justify-between gap-2">
+        <section>
           <h4 className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             Traffic &amp; Conversion
           </h4>
           <h3 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white mt-0.5">
             {vendorName ? `${vendorName} Engagement` : 'Store Interactions'}
           </h3>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
+        </section>
+        <section className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => void loadStats()}
@@ -372,40 +372,40 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
           >
             <RefreshCw size={14} />
           </button>
-          <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+          <section className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
             <BarChart3 size={16} />
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
 
       {/* Total Metric Overview */}
-      <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-[#121212] border border-zinc-100 dark:border-white/5 flex items-baseline justify-between gap-3">
-        <div className="space-y-0.5 pr-2">
+      <section className="p-3.5 rounded-xl bg-zinc-50 dark:bg-[#121212] border border-zinc-100 dark:border-white/5 flex items-baseline justify-between gap-3">
+        <section className="space-y-0.5 pr-2">
           <span className="text-[10px] uppercase text-zinc-400 block">
             Total Interactions
           </span>
           <span className="text-xs text-zinc-600 dark:text-zinc-300">
             Customer interactions tracked from database records
           </span>
-        </div>
+        </section>
         <span className="text-xl font-mono font-bold text-zinc-900 dark:text-white shrink-0">
           {totalClicks.toLocaleString()}
         </span>
-      </div>
+      </section>
 
       {/* Recharts Breakdown Chart */}
-      <div className="space-y-3 pt-1">
-        <div className="flex justify-between items-center text-xs">
+      <section className="space-y-3 pt-1">
+        <section className="flex justify-between items-center text-xs">
           <span className="font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider text-[10px]">
             Product &amp; Reference Breakdown
           </span>
-        </div>
+        </section>
 
-        <div className="h-48 sm:h-52 w-full bg-zinc-50/50 dark:bg-[#121212]/50 border border-zinc-100 dark:border-white/5 rounded-2xl p-2 sm:p-3">
+        <section className="h-48 sm:h-52 w-full bg-zinc-50/50 dark:bg-[#121212]/50 border border-zinc-100 dark:border-white/5 rounded-2xl p-2 sm:p-3">
           {chartData.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-xs font-mono text-zinc-500">
+            <section className="h-full flex items-center justify-center text-xs font-mono text-zinc-500">
               No interaction records yet for this scope.
-            </div>
+            </section>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
@@ -431,19 +431,19 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
                     if (active && payload && payload.length) {
                       const data = payload[0].payload;
                       return (
-                        <div className="bg-zinc-900 border border-white/10 rounded-xl p-3 text-xs shadow-xl space-y-1.5 text-white max-w-xs">
+                        <section className="bg-zinc-900 border border-white/10 rounded-xl p-3 text-xs shadow-xl space-y-1.5 text-white max-w-xs">
                           <p className="font-bold text-sm text-zinc-100 border-b border-white/10 pb-1">
                             {data.fullLabel}
                           </p>
-                          <div className="flex gap-3 text-[11px] text-zinc-300">
+                          <section className="flex gap-3 text-[11px] text-zinc-300">
                             <span className="text-emerald-400">
                               WhatsApp: <b>{data.whatsapp}</b>
                             </span>
                             <span className="text-blue-400">
                               Calls: <b>{data.call}</b>
                             </span>
-                          </div>
-                        </div>
+                          </section>
+                        </section>
                       );
                     }
                     return null;
@@ -458,51 +458,51 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
               </BarChart>
             </ResponsiveContainer>
           )}
-        </div>
+        </section>
 
         {/* Detailed Cards for Each Breakdown Source */}
         {chartData.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {chartData.map((item) => (
-              <div
+              <section
                 key={item.fullLabel}
                 className="p-3.5 rounded-xl border border-zinc-200 dark:border-white/5 bg-zinc-50 dark:bg-[#121212] space-y-2"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5 overflow-hidden pr-2">
-                    <div
+                <section className="flex items-center justify-between gap-2">
+                  <section className="flex items-center gap-2.5 overflow-hidden pr-2">
+                    <section
                       className="w-7 h-7 rounded-lg flex items-center justify-center text-white font-semibold text-xs shadow-sm shrink-0"
                       style={{ backgroundColor: item.color }}
                     >
                       <Store size={14} />
-                    </div>
+                    </section>
                     <span className="text-xs font-bold text-zinc-900 dark:text-white truncate">
                       {item.fullLabel}
                     </span>
-                  </div>
+                  </section>
                   <span className="text-xs font-black text-zinc-700 dark:text-zinc-300 shrink-0">
                     {item.clicks} clicks
                   </span>
-                </div>
-                <div className="flex gap-3 text-[11px] text-zinc-500 dark:text-zinc-400 pl-9">
+                </section>
+                <section className="flex gap-3 text-[11px] text-zinc-500 dark:text-zinc-400 pl-9">
                   <span className="text-emerald-600 dark:text-emerald-400">
                     WhatsApp: {item.whatsapp}
                   </span>
                   <span className="text-blue-600 dark:text-blue-400">
                     Calls: {item.call}
                   </span>
-                </div>
-              </div>
+                </section>
+              </section>
             ))}
-          </div>
+          </section>
         )}
-      </div>
+      </section>
 
       <hr className="border-zinc-100 dark:border-white/5" />
 
       {/* Action Type Proportion Bar */}
-      <div className="space-y-2">
-        <div className="flex justify-between text-[11px] text-zinc-500">
+      <section className="space-y-2">
+        <section className="flex justify-between text-[11px] text-zinc-500">
           <span className="flex items-center gap-1.5 text-emerald-500 font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             WhatsApp ({whatsappPercent}%)
@@ -511,39 +511,39 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
             Calls ({callPercent}%)
             <span className="w-2 h-2 rounded-full bg-blue-500" />
           </span>
-        </div>
-        <div className="w-full h-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden flex">
-          <div
+        </section>
+        <section className="w-full h-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden flex">
+          <section
             className="bg-emerald-500 transition-all duration-500"
             style={{ width: `${whatsappPercent}%` }}
           />
-          <div
+          <section
             className="bg-blue-500 transition-all duration-500"
             style={{ width: `${callPercent}%` }}
           />
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Action Breakdown Grid (Clickable Cards to Open Modal) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         <button
           type="button"
           onClick={() => openModalFor('whatsapp')}
           className="flex items-center justify-between p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 cursor-pointer hover:bg-emerald-500/10 transition-colors group text-left"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <section className="flex items-center gap-3">
+            <section className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
               <MessageCircle size={16} />
-            </div>
-            <div>
+            </section>
+            <section>
               <span className="text-[10px] uppercase text-emerald-600 dark:text-emerald-400 block group-hover:underline font-semibold">
                 WhatsApp Clicks
               </span>
               <span className="text-sm font-bold text-zinc-900 dark:text-white">
                 {whatsappCount} total
               </span>
-            </div>
-          </div>
+            </section>
+          </section>
           <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
             View details →
           </span>
@@ -554,42 +554,42 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
           onClick={() => openModalFor('call')}
           className="flex items-center justify-between p-3.5 rounded-xl border border-blue-500/20 bg-blue-500/5 cursor-pointer hover:bg-blue-500/10 transition-colors group text-left"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <section className="flex items-center gap-3">
+            <section className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
               <Phone size={16} />
-            </div>
-            <div>
+            </section>
+            <section>
               <span className="text-[10px] uppercase text-blue-600 dark:text-blue-400 block group-hover:underline font-semibold">
                 Call Clicks
               </span>
               <span className="text-sm font-bold text-zinc-900 dark:text-white">
                 {callCount} total
               </span>
-            </div>
-          </div>
+            </section>
+          </section>
           <span className="text-xs text-blue-600 dark:text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
             View details →
           </span>
         </button>
-      </div>
+      </section>
 
       {/* Real Database Records Modal */}
       {isModalOpen && (
-        <div
+        <section
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
         >
-          <div
+          <section
             className="fixed inset-0"
             onClick={() => setIsModalOpen(false)}
           />
 
-          <div className="relative z-10 bg-white dark:bg-[#121212] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
+          <section className="relative z-10 bg-white dark:bg-[#121212] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-white/5">
-              <div className="flex items-center gap-2.5">
-                <div
+            <section className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-white/5">
+              <section className="flex items-center gap-2.5">
+                <section
                   className={`w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 ${
                     modalType === 'whatsapp' ? 'bg-emerald-500' : 'bg-blue-500'
                   }`}
@@ -599,8 +599,8 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
                   ) : (
                     <Phone size={16} />
                   )}
-                </div>
-                <div>
+                </section>
+                <section>
                   <h3 className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
                     {modalType === 'whatsapp'
                       ? 'WhatsApp Click Audit Log'
@@ -612,8 +612,8 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
                       {modalTotalClicks} total click(s)
                     </span>
                   </p>
-                </div>
-              </div>
+                </section>
+              </section>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
@@ -622,11 +622,11 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
               >
                 <X size={16} />
               </button>
-            </div>
+            </section>
 
             {/* Modal Search */}
-            <div className="px-4 sm:px-5 pt-3.5">
-              <div className="relative">
+            <section className="px-4 sm:px-5 pt-3.5">
+              <section className="relative">
                 <Search
                   size={14}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
@@ -638,15 +638,15 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
                   placeholder="Filter by productId, vendorId, date, or id..."
                   className="w-full bg-zinc-50 dark:bg-[#1a1a1a] border border-zinc-200 dark:border-white/10 rounded-xl py-2 pl-9 pr-3 text-xs text-zinc-900 dark:text-white outline-none focus:border-blue-500/40"
                 />
-              </div>
-            </div>
+              </section>
+            </section>
 
             {/* Modal Content */}
-            <div className="p-4 sm:p-5 max-h-[58vh] overflow-y-auto space-y-3">
+            <section className="p-4 sm:p-5 max-h-[58vh] overflow-y-auto space-y-3">
               {modalFilteredStats.length === 0 ? (
-                <div className="text-center py-10 text-xs text-zinc-400">
+                <section className="text-center py-10 text-xs text-zinc-400">
                   No tracking log records match your current filter.
-                </div>
+                </section>
               ) : (
                 modalFilteredStats.map((stat) => {
                   const productLabel = resolveProductLabel(stat.productId);
@@ -654,13 +654,13 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
                   const formattedTimestamp = formatClickTimestamp(stat.createdAt);
 
                   return (
-                    <div
+                    <section
                       key={stat.id}
                       className="p-3.5 rounded-xl bg-zinc-50 dark:bg-[#1a1a1a] border border-zinc-200 dark:border-white/5 space-y-2.5"
                     >
                       {/* Product Clicked */}
-                      <div className="flex items-start justify-between gap-2 text-xs">
-                        <div className="min-w-0">
+                      <section className="flex items-start justify-between gap-2 text-xs">
+                        <section className="min-w-0">
                           <span className="font-bold text-zinc-900 dark:text-white flex items-center gap-1.5">
                             <Package
                               size={13}
@@ -677,7 +677,7 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
                               productId: {stat.productId}
                             </p>
                           )}
-                        </div>
+                        </section>
 
                         <span
                           className={`text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
@@ -688,10 +688,10 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
                         >
                           {stat.count} {stat.count === 1 ? 'click' : 'clicks'}
                         </span>
-                      </div>
+                      </section>
 
                       {/* Date Clicked & Vendor Info */}
-                      <div className="text-[11px] text-zinc-600 dark:text-zinc-300 space-y-1.5 pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
+                      <section className="text-[11px] text-zinc-600 dark:text-zinc-300 space-y-1.5 pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
                         <p className="flex items-center gap-1.5">
                           <Calendar
                             size={12}
@@ -733,15 +733,15 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
                           · <b>id:</b>{' '}
                           <span className="font-mono">{stat.id}</span>
                         </p>
-                      </div>
-                    </div>
+                      </section>
+                    </section>
                   );
                 })
               )}
-            </div>
+            </section>
 
             {/* Modal Footer */}
-            <div className="px-5 py-3.5 bg-zinc-50 dark:bg-[#181818] border-t border-zinc-100 dark:border-white/5 flex justify-end">
+            <section className="px-5 py-3.5 bg-zinc-50 dark:bg-[#181818] border-t border-zinc-100 dark:border-white/5 flex justify-end">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
@@ -749,10 +749,10 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({
               >
                 Close Window
               </button>
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
       )}
-    </div>
+    </section>
   );
 };

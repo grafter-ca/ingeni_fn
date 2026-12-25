@@ -84,12 +84,12 @@ const UserActionModal = ({ user, mode, onClose, refresh }: ModalProps) => {
   };
 
   return (
-    <div className="fixed inset-0 z-150 flex items-center justify-center p-4 bg-black/95 backdrop-blur-md animate-in fade-in zoom-in-95 duration-300">
-      <div className="bg-[#0a0a0a] border border-white/10 w-full max-w-lg rounded-[2.5rem] overflow-hidden shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)]">
+    <section className="fixed inset-0 z-150 flex items-center justify-center p-4 bg-black/95 backdrop-blur-md animate-in fade-in zoom-in-95 duration-300">
+      <section className="bg-[#0a0a0a] border border-white/10 w-full max-w-lg rounded-[2.5rem] overflow-hidden shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)]">
         
         {/* Header Section */}
-        <div className="p-8 border-b border-white/5 flex justify-between items-center bg-white/5">
-          <div>
+        <section className="p-8 border-b border-white/5 flex justify-between items-center bg-white/5">
+          <section>
             <h2 className="text-xl font-bold uppercase tracking-widest text-white">
               {mode === 'view' && "User Intelligence"}
               {mode === 'edit' && "Modify Identity"}
@@ -100,40 +100,40 @@ const UserActionModal = ({ user, mode, onClose, refresh }: ModalProps) => {
             <p className="text-[10px] text-gray-500 uppercase font-black tracking-[0.2em] mt-1">
               UUID: {user.id.slice(0, 18)}...
             </p>
-          </div>
+          </section>
           <button onClick={onClose} className="p-3 hover:bg-white/5 rounded-full transition-colors text-gray-500 hover:text-white cursor-pointer">
             <X size={20} />
           </button>
-        </div>
+        </section>
 
-        <div className="p-8 space-y-6">
+        <section className="p-8 space-y-6">
           {mode !== "delete" && mode !== "ban" && mode !== "activate" ? (
-            <div className="space-y-4">
+            <section className="space-y-4">
               {/* Profile Card */}
-              <div className="flex items-center gap-6 p-5 bg-white/[0.02] rounded-3xl border border-white/5 shadow-inner">
+              <section className="flex items-center gap-6 p-5 bg-white/[0.02] rounded-3xl border border-white/5 shadow-inner">
                 <img src={user.image} className="w-20 h-20 rounded-2xl border border-white/10 object-cover" alt="" />
-                <div>
+                <section>
                   <p className="text-[9px] text-blue-500 font-black uppercase tracking-[0.2em]">Live Node Status</p>
                   <p className="text-white font-bold text-lg leading-tight">{user.name}</p>
-                  <div className="flex items-center gap-2 text-green-500 text-[10px] font-black uppercase tracking-widest mt-1">
+                  <section className="flex items-center gap-2 text-green-500 text-[10px] font-black uppercase tracking-widest mt-1">
                     <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" /> Connected
-                  </div>
-                </div>
-              </div>
+                  </section>
+                </section>
+              </section>
 
               {/* Inputs */}
-              <div className="space-y-4">
-                <div className="space-y-2">
+              <section className="space-y-4">
+                <section className="space-y-2">
                   <label className="text-[10px] font-black uppercase text-gray-600 tracking-widest ml-2">Email Address</label>
                   <input 
                     disabled
                     value={editData.email}
                     className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 px-6 text-gray-500 text-sm font-mono cursor-not-allowed"
                   />
-                </div>
+                </section>
 
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
+                <section className="grid grid-cols-2 gap-4">
+                  <section className="space-y-2">
                     <label className="text-[10px] font-black uppercase text-gray-600 tracking-widest ml-2">Access Level</label>
                     <select 
                       disabled={mode === 'view'}
@@ -144,61 +144,61 @@ const UserActionModal = ({ user, mode, onClose, refresh }: ModalProps) => {
                       <option value="user">Standard User</option>
                       <option value="admin">System Admin</option>
                     </select>
-                  </div>
-                  <div className="space-y-2">
+                  </section>
+                  <section className="space-y-2">
                     <label className="text-[10px] font-black uppercase text-gray-600 tracking-widest ml-2">Registration</label>
-                    <div className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 px-6 text-gray-400 text-xs font-mono">
+                    <section className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 px-6 text-gray-400 text-xs font-mono">
                       {new Date(user.createdAt).toLocaleDateString()}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                    </section>
+                  </section>
+                </section>
+              </section>
+            </section>
           ) : mode === "ban" ? (
             /* Ban UI */
-            <div className="py-6 text-center space-y-6">
-               <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto border bg-orange-500/10 border-orange-500/20">
+            <section className="py-6 text-center space-y-6">
+               <section className="w-20 h-20 rounded-full flex items-center justify-center mx-auto border bg-orange-500/10 border-orange-500/20">
                 <ShieldAlert className="text-orange-500" size={32} />
-              </div>
-              <div className="space-y-2">
+              </section>
+              <section className="space-y-2">
                 <h3 className="text-white font-bold text-lg uppercase tracking-tight">Restrict Account Access</h3>
                 <p className="text-gray-500 text-xs px-10 leading-relaxed">
                   Banning this account will terminate active sessions and prevent <span className="text-white font-bold">{user.email}</span> from logging in.
                 </p>
-              </div>
-            </div>
+              </section>
+            </section>
           ) : mode === "activate" ? (
             /* Activate UI */
-            <div className="py-6 text-center space-y-6">
-               <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto border bg-emerald-500/10 border-emerald-500/20">
+            <section className="py-6 text-center space-y-6">
+               <section className="w-20 h-20 rounded-full flex items-center justify-center mx-auto border bg-emerald-500/10 border-emerald-500/20">
                 <ShieldCheck className="text-emerald-500" size={32} />
-              </div>
-              <div className="space-y-2">
+              </section>
+              <section className="space-y-2">
                 <h3 className="text-white font-bold text-lg uppercase tracking-tight">Restore Account Access</h3>
                 <p className="text-gray-500 text-xs px-10 leading-relaxed">
                   Restoring this account will lift restrictions and allow <span className="text-white font-bold">{user.email}</span> to authenticate immediately.
                 </p>
-              </div>
-            </div>
+              </section>
+            </section>
           ) : (
             /* Delete UI */
-            <div className="py-6 text-center space-y-6">
-              <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto border border-red-500/20">
+            <section className="py-6 text-center space-y-6">
+              <section className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto border border-red-500/20">
                 <AlertTriangle className="text-red-500" size={32} />
-              </div>
-              <div className="space-y-2">
+              </section>
+              <section className="space-y-2">
                 <h3 className="font-bold text-lg uppercase tracking-tight text-red-500">Atomic Purge Warning</h3>
                 <p className="text-gray-500 text-xs px-10 leading-relaxed">
                   You are about to delete <span className="text-white font-bold underline decoration-red-500/50">{user.email}</span>. 
                   This will erase all telemetry, history, and records. This action is **irreversible**.
                 </p>
-              </div>
-            </div>
+              </section>
+            </section>
           )}
-        </div>
+        </section>
 
         {/* Footer Actions */}
-        <div className="p-8 pt-0 flex gap-4">
+        <section className="p-8 pt-0 flex gap-4">
           <button 
             onClick={onClose}
             className="flex-1 py-4 bg-[#111] hover:bg-[#1a1a1a] border border-white/5 rounded-2xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white transition-all cursor-pointer"
@@ -246,9 +246,9 @@ const UserActionModal = ({ user, mode, onClose, refresh }: ModalProps) => {
               {loading ? "Purging..." : "Confirm Purge"}
             </button>
           )}
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };
 

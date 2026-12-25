@@ -346,61 +346,61 @@ export default function AdminVendorRequests() {
   const resolvedQueriesCount = safeQueries.filter((q) => q.status === "RESOLVED").length;
 
   return (
-    <div className="p-6 max-w-7xl mx-auto min-h-screen text-zinc-100 font-poppins">
+    <section className="p-6 max-w-7xl mx-auto min-h-screen text-zinc-100 font-poppins">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
-        <div>
+      <section className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
+        <section>
           <h1 className="text-3xl font-extrabold text-zinc-100 flex items-center gap-3 tracking-tight">
             <Store className="text-emerald-500" size={32} /> Vendor Onboarding & Queries
           </h1>
           <p className="text-zinc-400 text-sm mt-1">
             Review merchant partnership applications, dispatch email updates, and manage support requests.
           </p>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Stats Overview Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <div className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-xl flex items-center justify-between">
-          <div>
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <section className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-xl flex items-center justify-between">
+          <section>
             <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block mb-1">
               Pending Onboarding
             </span>
-            <div className="text-2xl font-bold text-white">{pendingOnboardingCount}</div>
-          </div>
-          <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <section className="text-2xl font-bold text-white">{pendingOnboardingCount}</section>
+          </section>
+          <section className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             <Building size={20} />
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-xl flex items-center justify-between">
-          <div>
+        <section className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-xl flex items-center justify-between">
+          <section>
             <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block mb-1">
               Active Inquiries / Cashouts
             </span>
-            <div className="text-2xl font-bold text-amber-400">{activeQueriesCount}</div>
-          </div>
-          <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            <section className="text-2xl font-bold text-amber-400">{activeQueriesCount}</section>
+          </section>
+          <section className="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Clock size={20} />
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-xl flex items-center justify-between">
-          <div>
+        <section className="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-xl flex items-center justify-between">
+          <section>
             <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block mb-1">
               Resolved Tickets
             </span>
-            <div className="text-2xl font-bold text-blue-400">{resolvedQueriesCount}</div>
-          </div>
-          <div className="p-3 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+            <section className="text-2xl font-bold text-blue-400">{resolvedQueriesCount}</section>
+          </section>
+          <section className="p-3 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
             <CheckCircle2 size={20} />
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
 
       {/* Tabs Switcher & Search Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
-        <div className="flex gap-3">
+      <section className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
+        <section className="flex gap-3">
           <button
             onClick={() => setActiveTab("onboarding")}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
@@ -421,10 +421,10 @@ export default function AdminVendorRequests() {
           >
             Support & Cashouts ({safeQueries.length})
           </button>
-        </div>
+        </section>
 
-        <div className="flex items-center gap-3">
-          <div className="relative">
+        <section className="flex items-center gap-3">
+          <section className="relative">
             <Search
               size={16}
               className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"
@@ -436,7 +436,7 @@ export default function AdminVendorRequests() {
               onChange={(e) => setSearchTerm(e.target.value)}
               className="bg-zinc-900 border border-zinc-800 rounded-xl pl-10 pr-4 py-2 text-xs text-zinc-100 focus:outline-none focus:border-emerald-500 w-full sm:w-72 transition"
             />
-          </div>
+          </section>
 
           {activeTab === "inquiries" && (
             <select
@@ -451,39 +451,39 @@ export default function AdminVendorRequests() {
               <option value="REJECTED">Rejected</option>
             </select>
           )}
-        </div>
-      </div>
+        </section>
+      </section>
 
       {error && (
-        <div className="p-4 mb-6 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-center gap-2">
+        <section className="p-4 mb-6 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-center gap-2">
           <ShieldAlert size={18} /> {error}
-        </div>
+        </section>
       )}
 
       {/* Content Area */}
       {isLoading ? (
-        <div className="p-20 flex flex-col items-center justify-center text-zinc-500 gap-3">
+        <section className="p-20 flex flex-col items-center justify-center text-zinc-500 gap-3">
           <Loader2 className="animate-spin text-emerald-500" size={36} />
           <p className="text-sm font-medium text-zinc-400">Loading requests queue...</p>
-        </div>
+        </section>
       ) : activeTab === "onboarding" ? (
         filteredOnboarding.length === 0 ? (
-          <div className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-16 text-center text-zinc-500">
+          <section className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-16 text-center text-zinc-500">
             <CheckCircle2 className="mx-auto text-emerald-500 mb-3" size={48} />
             <p className="text-sm font-medium text-zinc-300">
               No matching vendor onboarding applications found.
             </p>
-          </div>
+          </section>
         ) : (
-          <div className="grid md:grid-cols-2 gap-6">
+          <section className="grid md:grid-cols-2 gap-6">
             {filteredOnboarding.map((req) => (
-              <div
+              <section
                 key={req.id}
                 className="bg-zinc-900/60 border border-zinc-800 rounded-3xl p-6 flex flex-col justify-between shadow-sm"
               >
-                <div className="space-y-4">
-                  <div className="flex justify-between items-start">
-                    <div>
+                <section className="space-y-4">
+                  <section className="flex justify-between items-start">
+                    <section>
                       <h3 className="font-bold text-lg text-zinc-100 flex items-center gap-2">
                         <User size={16} className="text-emerald-500" />{" "}
                         {req.user?.name || "Unnamed User"}
@@ -491,25 +491,25 @@ export default function AdminVendorRequests() {
                       <p className="text-xs text-zinc-400 flex items-center gap-1.5 mt-0.5">
                         <Mail size={12} /> {req.user?.email || "No email provided"}
                       </p>
-                    </div>
+                    </section>
                     {req.submittedAt && (
                       <span className="text-[10px] font-mono text-zinc-500 flex items-center gap-1 bg-zinc-800/80 px-2.5 py-1 rounded-full border border-zinc-700">
                         <Calendar size={10} /> {new Date(req.submittedAt).toLocaleDateString()}
                       </span>
                     )}
-                  </div>
+                  </section>
 
-                  <div className="bg-zinc-950/50 border border-zinc-800/80 p-4 rounded-2xl">
+                  <section className="bg-zinc-950/50 border border-zinc-800/80 p-4 rounded-2xl">
                     <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">
                       Business Concept / Pitch:
                     </p>
                     <p className="text-sm text-zinc-300 leading-relaxed italic">
                       "{req.businessDescription || req.description || "No pitch provided"}"
                     </p>
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="flex gap-3 mt-6 pt-4 border-t border-zinc-800/80">
+                <section className="flex gap-3 mt-6 pt-4 border-t border-zinc-800/80">
                   <button
                     disabled={submittingActionId === req.id}
                     onClick={() => handleOpenApproveModal(req)}
@@ -524,31 +524,31 @@ export default function AdminVendorRequests() {
                   >
                     <XCircle size={14} /> Reject
                   </button>
-                </div>
-              </div>
+                </section>
+              </section>
             ))}
-          </div>
+          </section>
         )
       ) : filteredQueries.length === 0 ? (
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-16 text-center text-zinc-500">
+        <section className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-16 text-center text-zinc-500">
           <MessageSquare className="mx-auto text-zinc-600 mb-3" size={48} />
           <p className="text-sm font-medium text-zinc-300">
             No active vendor support queries or cashout requests matched.
           </p>
-        </div>
+        </section>
       ) : (
-        <div className="space-y-4">
+        <section className="space-y-4">
           {filteredQueries.map((query) => {
             const sender = getSenderContact(query);
             const emailStatus = query.emailNotification;
 
             return (
-              <div
+              <section
                 key={query.id}
                 className="bg-zinc-900/60 border border-zinc-800 rounded-3xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-sm"
               >
-                <div className="space-y-2.5 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
+                <section className="space-y-2.5 flex-1">
+                  <section className="flex items-center gap-2 flex-wrap">
                     <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20">
                       {query.type}
                     </span>
@@ -605,12 +605,12 @@ export default function AdminVendorRequests() {
                         )}
                       </span>
                     )}
-                  </div>
+                  </section>
 
                   <p className="text-sm text-zinc-200 font-medium">{query.message}</p>
 
                   {/* Full Sender Contact Details */}
-                  <div className="p-3 rounded-2xl bg-zinc-950/70 border border-zinc-800/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-400">
+                  <section className="p-3 rounded-2xl bg-zinc-950/70 border border-zinc-800/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-400">
                     {sender.storeName && (
                       <span className="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
                         <Store size={13} /> {sender.storeName}
@@ -646,22 +646,22 @@ export default function AdminVendorRequests() {
                         <Hash size={12} /> Ref: {query.id}
                       </span>
                     )}
-                  </div>
+                  </section>
 
                   {query.adminNotes && (
-                    <div className="mt-2 p-3.5 bg-emerald-950/20 border border-emerald-500/20 rounded-2xl flex items-start gap-2.5">
+                    <section className="mt-2 p-3.5 bg-emerald-950/20 border border-emerald-500/20 rounded-2xl flex items-start gap-2.5">
                       <CheckCircle size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                      <div>
+                      <section>
                         <p className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
                           Admin Response Reference:
                         </p>
                         <p className="text-xs text-zinc-300 mt-0.5">{query.adminNotes}</p>
-                      </div>
-                    </div>
+                      </section>
+                    </section>
                   )}
-                </div>
+                </section>
 
-                <div className="flex items-center gap-3 shrink-0">
+                <section className="flex items-center gap-3 shrink-0">
                   <button
                     disabled={submittingActionId === query.id}
                     onClick={() => {
@@ -681,20 +681,20 @@ export default function AdminVendorRequests() {
                   >
                     <Trash2 size={16} />
                   </button>
-                </div>
-              </div>
+                </section>
+              </section>
             );
           })}
-        </div>
+        </section>
       )}
 
       {/* Store Provisioning Modal */}
       {selectedRequest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="absolute inset-0" onClick={() => setSelectedRequest(null)} />
+        <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+          <section className="absolute inset-0" onClick={() => setSelectedRequest(null)} />
 
-          <div className="relative w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-3xl shadow-2xl flex flex-col z-10 text-zinc-100 overflow-hidden">
-            <div className="p-6 border-b border-zinc-800 bg-zinc-900/90 flex justify-between items-center">
+          <section className="relative w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-3xl shadow-2xl flex flex-col z-10 text-zinc-100 overflow-hidden">
+            <section className="p-6 border-b border-zinc-800 bg-zinc-900/90 flex justify-between items-center">
               <h3 className="font-bold text-lg text-zinc-100 flex items-center gap-2">
                 <Building size={18} className="text-emerald-500" /> Provision Vendor Storefront
               </h3>
@@ -704,10 +704,10 @@ export default function AdminVendorRequests() {
               >
                 ✕
               </button>
-            </div>
+            </section>
 
             <form onSubmit={handleApproveOnboarding} className="p-6 space-y-4">
-              <div>
+              <section>
                 <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">
                   Store Name
                 </label>
@@ -718,9 +718,9 @@ export default function AdminVendorRequests() {
                   onChange={(e) => setFormData({ ...formData, storeName: e.target.value })}
                   className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-emerald-500"
                 />
-              </div>
+              </section>
 
-              <div>
+              <section>
                 <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">
                   Business Description
                 </label>
@@ -730,10 +730,10 @@ export default function AdminVendorRequests() {
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-sm text-zinc-100 focus:outline-none focus:border-emerald-500 resize-none"
                 />
-              </div>
+              </section>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <section className="grid grid-cols-2 gap-4">
+                <section>
                   <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">
                     Physical Address
                   </label>
@@ -744,8 +744,8 @@ export default function AdminVendorRequests() {
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                     className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-emerald-500"
                   />
-                </div>
-                <div>
+                </section>
+                <section>
                   <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">
                     Contact Phone
                   </label>
@@ -756,10 +756,10 @@ export default function AdminVendorRequests() {
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-emerald-500"
                   />
-                </div>
-              </div>
+                </section>
+              </section>
 
-              <div className="pt-4 border-t border-zinc-800 flex justify-end gap-3">
+              <section className="pt-4 border-t border-zinc-800 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(null)}
@@ -773,20 +773,20 @@ export default function AdminVendorRequests() {
                 >
                   Authorize & Create Store
                 </button>
-              </div>
+              </section>
             </form>
-          </div>
-        </div>
+          </section>
+        </section>
       )}
 
       {/* Response / Resolution Modal */}
       {respondingQuery && (() => {
         const modalSender = getSenderContact(respondingQuery);
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-            <div className="absolute inset-0" onClick={() => setRespondingQuery(null)} />
-            <div className="relative w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-3xl shadow-2xl z-15 text-zinc-100 overflow-hidden">
-              <div className="p-6 border-b border-zinc-800 flex justify-between items-center bg-zinc-900/90">
+          <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+            <section className="absolute inset-0" onClick={() => setRespondingQuery(null)} />
+            <section className="relative w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-3xl shadow-2xl z-15 text-zinc-100 overflow-hidden">
+              <section className="p-6 border-b border-zinc-800 flex justify-between items-center bg-zinc-900/90">
                 <h3 className="font-bold text-lg text-zinc-100">Respond to Vendor Inquiry</h3>
                 <button
                   onClick={() => setRespondingQuery(null)}
@@ -794,10 +794,10 @@ export default function AdminVendorRequests() {
                 >
                   ✕
                 </button>
-              </div>
+              </section>
               <form onSubmit={handleSendReply} className="p-6 space-y-4">
-                <div className="bg-zinc-950 p-4 rounded-2xl border border-zinc-800 text-xs text-zinc-300 space-y-2">
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-zinc-400 pb-2 border-b border-zinc-800/80">
+                <section className="bg-zinc-950 p-4 rounded-2xl border border-zinc-800 text-xs text-zinc-300 space-y-2">
+                  <section className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-zinc-400 pb-2 border-b border-zinc-800/80">
                     {modalSender.storeName && (
                       <strong className="text-emerald-400">{modalSender.storeName}</strong>
                     )}
@@ -808,13 +808,13 @@ export default function AdminVendorRequests() {
                     {modalSender.phone && (
                       <span className="text-amber-300 font-mono">{modalSender.phone}</span>
                     )}
-                  </div>
+                  </section>
                   <p className="font-bold text-zinc-400 uppercase tracking-wider mb-1">
                     Original Vendor Message:
                   </p>
                   <p className="italic">"{respondingQuery.message}"</p>
-                </div>
-                <div>
+                </section>
+                <section>
                   <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">
                     Action Status
                   </label>
@@ -828,8 +828,8 @@ export default function AdminVendorRequests() {
                     <option value="RESOLVED">Resolved / Payout Dispatched</option>
                     <option value="REJECTED">Reject Request</option>
                   </select>
-                </div>
-                <div>
+                </section>
+                <section>
                   <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">
                     Admin Response / Transfer Reference Note
                   </label>
@@ -841,8 +841,8 @@ export default function AdminVendorRequests() {
                     onChange={(e) => setAdminReplyNotes(e.target.value)}
                     className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-sm text-zinc-100 focus:outline-none focus:border-emerald-500 resize-none"
                   />
-                </div>
-                <div className="pt-4 border-t border-zinc-800 flex justify-end gap-3">
+                </section>
+                <section className="pt-4 border-t border-zinc-800 flex justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => setRespondingQuery(null)}
@@ -856,12 +856,12 @@ export default function AdminVendorRequests() {
                   >
                     Send Response & Update
                   </button>
-                </div>
+                </section>
               </form>
-            </div>
-          </div>
+            </section>
+          </section>
         );
       })()}
-    </div>
+    </section>
   );
 }

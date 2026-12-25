@@ -8,7 +8,7 @@ export default function GlobalSearch() {
   const { products, searchQuery, setSearchQuery, isLoading, fetchProducts, fetchCategories } = useProductStore();
   const [isOpen, setIsOpen] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
-  const searchRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLOptionElement>(null);
   const navigate = useNavigate();
 
   // Initial fetch if products are not loaded yet
@@ -46,8 +46,8 @@ export default function GlobalSearch() {
   };
 
   return (
-    <div ref={searchRef} className="relative w-full max-w-md">
-      <div className="relative flex items-center">
+    <section ref={searchRef} className="relative w-full max-w-md">
+      <section className="relative flex items-center">
         <Search className="absolute left-3.5 text-zinc-400 dark:text-zinc-500" size={16} />
         <input
           type="text"
@@ -69,16 +69,16 @@ export default function GlobalSearch() {
         {isSearching && searchQuery.trim() && (
           <Loader2 size={16} className="absolute right-3.5 animate-spin text-blue-500" />
         )}
-      </div>
+      </section>
 
       {/* Live Search Results Dropdown */}
       {isOpen && searchQuery.trim() && (
-        <div className="absolute top-full mt-2 w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden z-50 backdrop-blur-md transition-colors">
+        <section className="absolute top-full mt-2 w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden z-50 backdrop-blur-md transition-colors">
           {filteredSuggestions.length > 0 ? (
-            <div className="p-2 space-y-1">
+            <section className="p-2 space-y-1">
               <p className="px-3 py-1.5 text-[10px] text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">Products</p>
               {filteredSuggestions.map((product) => (
-                <div
+                <section
                   key={product.id}
                   onClick={() => {
                     setIsOpen(false);
@@ -86,21 +86,21 @@ export default function GlobalSearch() {
                   }}
                   className="flex items-center gap-3 p-2.5 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 rounded-xl transition cursor-pointer group"
                 >
-                  <div className="h-10 w-10 bg-zinc-100 dark:bg-zinc-950 rounded-lg overflow-hidden shrink-0 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center">
+                  <section className="h-10 w-10 bg-zinc-100 dark:bg-zinc-950 rounded-lg overflow-hidden shrink-0 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center">
                     {product.images?.[0] ? (
                       <img src={product.images[0]} alt={product.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform" />
                     ) : (
                       <Package size={16} className="text-zinc-400 dark:text-zinc-600" />
                     )}
-                  </div>
-                  <div className="flex-1 min-w-0">
+                  </section>
+                  <section className="flex-1 min-w-0">
                     <h4 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{product.title}</h4>
                     <p className="text-[10px] text-zinc-500 dark:text-zinc-400">{product.location || "Rwandan Marketplace"}</p>
-                  </div>
+                  </section>
                   <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
                     RWF {Number(product.price).toLocaleString()}
                   </span>
-                </div>
+                </section>
               ))}
               <button
                 onClick={() => {
@@ -111,14 +111,14 @@ export default function GlobalSearch() {
               >
                 View all results for "{searchQuery}"
               </button>
-            </div>
+            </section>
           ) : (
-            <div className="p-6 text-center text-zinc-500 text-xs">
+            <section className="p-6 text-center text-zinc-500 text-xs">
               No products found matching "{searchQuery}"
-            </div>
+            </section>
           )}
-        </div>
+        </section>
       )}
-    </div>
+    </section>
   );
 }

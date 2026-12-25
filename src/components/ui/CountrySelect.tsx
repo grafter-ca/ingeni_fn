@@ -18,7 +18,7 @@ const CountrySelect = ({ value, onChange, label = "Country", error }: CountrySel
   const selected = options.find((o) => o.value === value) ?? null;
 
   return (
-    <div className="flex flex-col gap-1 w-full mb-4">
+    <section className="flex flex-col gap-1 w-full mb-4">
 
       {label && (
         <label className="font-poppins text-sm font-medium text-white capitalize tracking-widest">
@@ -60,7 +60,7 @@ const CountrySelect = ({ value, onChange, label = "Country", error }: CountrySel
         <p className="font-poppins text-xs text-red-500">{error}</p>
       )}
 
-    </div>
+    </section>
   );
 };
 

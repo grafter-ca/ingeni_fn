@@ -26,7 +26,7 @@ export const UserProfile = ({
   const { handleClearCart } = useCartActions();
 
   const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLOptionElement>(null);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -48,29 +48,26 @@ export const UserProfile = ({
   };
 
   return (
-    <div className={`relative ${className}`} ref={dropdownRef}>
-      {/* Trigger Button / Avatar */}
+    <section className={`relative ${className}`} ref={dropdownRef}>
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex items-center gap-2.5 py-1 px-2.5 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-300 dark:border-white/10 hover:border-blue-500/40 transition-all cursor-pointer group"
         aria-label="User menu"
       >
-        <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-xs font-bold shadow-inner uppercase overflow-hidden shrink-0">
+        <section className="w-7 h-7 rounded-full bg-linear-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-xs font-bold shadow-inner uppercase overflow-hidden shrink-0">
           {user.image ? (
             <img src={user.image} alt={user.name} className="w-full h-full object-cover" />
           ) : (
             user.name.charAt(0)
           )}
-        </div>
+        </section>
         <span className="text-zinc-700 dark:text-gray-300 text-xs font-mono group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">
           {user.name.split(" ")[0]}
         </span>
       </button>
-
-      {/* Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.section
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -80,31 +77,31 @@ export const UserProfile = ({
             }`}
           >
             {/* User Info Header */}
-            <div className="px-4 pb-3 border-b border-zinc-100 dark:border-white/5 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-sm font-bold uppercase overflow-hidden shrink-0 shadow-md">
+            <section className="px-4 pb-3 border-b border-zinc-100 dark:border-white/5 flex items-center gap-3">
+              <section className="w-10 h-10 rounded-full bg-linear-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-sm font-bold uppercase overflow-hidden shrink-0 shadow-md">
                 {user.image ? (
                   <img src={user.image} alt={user.name} className="w-full h-full object-cover" />
                 ) : (
                   user.name.charAt(0)
                 )}
-              </div>
-              <div className="overflow-hidden">
+              </section>
+              <section className="overflow-hidden">
                 <p className="text-xs font-bold text-zinc-900 dark:text-white truncate font-mono">{user.name}</p>
                 <p className="text-[11px] text-zinc-500 dark:text-gray-400 truncate font-mono">{user.email}</p>
-              </div>
-            </div>
+              </section>
+            </section>
 
             {/* Navigation Options */}
-            <div className="py-2 px-2 flex flex-col gap-1">
+            <section className="py-2 px-2 flex flex-col gap-1">
               <Link
                 to="/profile"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-zinc-700 dark:text-gray-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors"
               >
-                <div className="flex items-center gap-2.5">
+                <section className="flex items-center gap-2.5">
                   <User size={15} className="text-blue-500 dark:text-blue-400" />
                   <span>Account Matrix</span>
-                </div>
+                </section>
                 <ChevronRight size={14} className="text-zinc-400 dark:text-gray-600" />
               </Link>
 
@@ -114,17 +111,17 @@ export const UserProfile = ({
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-zinc-700 dark:text-gray-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <section className="flex items-center gap-2.5">
                     <Shield size={15} className="text-amber-500 dark:text-amber-400" />
                     <span>Admin Console</span>
-                  </div>
+                  </section>
                   <ChevronRight size={14} className="text-zinc-400 dark:text-gray-600" />
                 </Link>
               )}
-            </div>
+            </section>
 
             {/* Logout Action */}
-            <div className="pt-2 mt-1 border-t border-zinc-100 dark:border-white/5 px-2">
+            <section className="pt-2 mt-1 border-t border-zinc-100 dark:border-white/5 px-2">
               <button
                 onClick={handleLogout}
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-mono text-rose-500 dark:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
@@ -132,10 +129,10 @@ export const UserProfile = ({
                 <LogOut size={15} />
                 <span>Logout</span>
               </button>
-            </div>
-          </motion.div>
+            </section>
+          </motion.section>
         )}
       </AnimatePresence>
-    </div>
+    </section>
   );
 };

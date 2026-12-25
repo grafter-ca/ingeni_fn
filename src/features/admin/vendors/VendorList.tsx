@@ -91,10 +91,10 @@ export const VendorList = memo(() => {
   };
 
   return (
-    <div className="space-y-6">
+    <section className="space-y-6">
       {/* Search and Filters Toolbar */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-[#0a0a0a] border border-white/10 p-4 rounded-3xl shadow-xl">
-        <div className="relative w-full md:w-96">
+      <section className="flex flex-col md:flex-row items-center justify-between gap-4 bg-[#0a0a0a] border border-white/10 p-4 rounded-3xl shadow-xl">
+        <section className="relative w-full md:w-96">
           <Search
             className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
             size={16}
@@ -106,10 +106,10 @@ export const VendorList = memo(() => {
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-black/50 border border-white/10 rounded-2xl pl-11 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
           />
-        </div>
+        </section>
 
-        <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-          <div className="flex items-center gap-1.5 bg-black/50 border border-white/10 px-3 py-1.5 rounded-2xl">
+        <section className="flex items-center gap-3 w-full md:w-auto justify-end">
+          <section className="flex items-center gap-1.5 bg-black/50 border border-white/10 px-3 py-1.5 rounded-2xl">
             <SlidersHorizontal size={14} className="text-gray-400" />
             <select
               value={statusFilter}
@@ -126,7 +126,7 @@ export const VendorList = memo(() => {
                 Inactive Only
               </option>
             </select>
-          </div>
+          </section>
 
           {(searchQuery || statusFilter !== "all") && (
             <button
@@ -137,24 +137,24 @@ export const VendorList = memo(() => {
               Reset Filters
             </button>
           )}
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Directory Table Container */}
-      <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden shadow-xl">
+      <section className="bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden shadow-xl">
         {isLoading && displayVendors.length === 0 ? (
-          <div className="p-16 text-center text-gray-500 text-xs font-mono animate-pulse">
+          <section className="p-16 text-center text-gray-500 text-xs font-mono animate-pulse">
             Synchronizing merchant records ledger...
-          </div>
+          </section>
         ) : displayVendors.length === 0 ? (
-          <div className="p-16 text-center text-gray-500 space-y-2">
+          <section className="p-16 text-center text-gray-500 space-y-2">
             <Store size={36} className="mx-auto text-gray-600" />
             <p className="text-sm font-medium">
               No merchant records match your filter parameters.
             </p>
-          </div>
+          </section>
         ) : (
-          <div className="overflow-x-auto">
+          <section className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-gray-400 bg-white/1">
@@ -165,7 +165,7 @@ export const VendorList = memo(() => {
                   <th className="p-4 pr-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-xs font-medium">
+              <tbody className="sectionide-y sectionide-white/5 text-xs font-medium">
                 {displayVendors.map((vendor: any) => {
                   const isBusy = busyVendorId === vendor.id;
                   const ownerName =
@@ -182,11 +182,11 @@ export const VendorList = memo(() => {
                       className="hover:bg-white/2 transition-colors group"
                     >
                       <td className="p-4 pl-6">
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold shrink-0">
+                        <section className="flex items-center gap-3">
+                          <section className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold shrink-0">
                             {vendor.storeName?.charAt(0)?.toUpperCase() || "S"}
-                          </div>
-                          <div>
+                          </section>
+                          <section>
                             <button
                               type="button"
                               disabled={isBusy}
@@ -200,19 +200,19 @@ export const VendorList = memo(() => {
                                 vendor.businessDescription ||
                                 "No overview profile details provided."}
                             </p>
-                          </div>
-                        </div>
+                          </section>
+                        </section>
                       </td>
 
                       <td className="p-4 text-gray-300">{ownerName}</td>
 
                       <td className="p-4 text-gray-400 font-mono text-[11px]">
-                        <div>{contactEmail}</div>
-                        <div className="text-gray-500">{contactPhone}</div>
+                        <section>{contactEmail}</section>
+                        <section className="text-gray-500">{contactPhone}</section>
                         {momoCode && (
-                          <div className="text-emerald-400 mt-0.5">
+                          <section className="text-emerald-400 mt-0.5">
                             MoMo: {momoCode}
-                          </div>
+                          </section>
                         )}
                       </td>
 
@@ -234,7 +234,7 @@ export const VendorList = memo(() => {
                       </td>
 
                       <td className="p-4 pr-6 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
+                        <section className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             disabled={isBusy}
@@ -276,17 +276,17 @@ export const VendorList = memo(() => {
                           >
                             <Trash2 size={14} />
                           </button>
-                        </div>
+                        </section>
                       </td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
-          </div>
+          </section>
         )}
-      </div>
-    </div>
+      </section>
+    </section>
   );
 });
 

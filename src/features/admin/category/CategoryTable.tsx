@@ -30,7 +30,7 @@ function CategoryTable({
   };
 
   return (
-    <div className="overflow-x-auto rounded-3xl border border-white/5 bg-[#0a0a0a]">
+    <section className="overflow-x-auto rounded-3xl border border-white/5 bg-[#0a0a0a]">
       <table className="w-full text-left border-collapse min-w-160">
         <thead>
           <tr className="border-b border-white/5 text-gray-500 text-xs uppercase tracking-wider bg-white/2">
@@ -41,7 +41,7 @@ function CategoryTable({
             <th className="p-4 pr-6 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-white/5">
+        <tbody className="sectionide-y sectionide-white/5">
           {categories.length === 0 ? (
             <tr>
               <td colSpan={5} className="p-8 text-center text-gray-500 text-sm">
@@ -70,11 +70,11 @@ function CategoryTable({
                   </td>
 
                   <td className="p-4">
-                    <div className="font-semibold text-white">{cat.name}</div>
+                    <section className="font-semibold text-white">{cat.name}</section>
                     {cat.slug && (
-                      <div className="text-xs font-mono text-gray-500">
+                      <section className="text-xs font-mono text-gray-500">
                         /{cat.slug}
-                      </div>
+                      </section>
                     )}
                   </td>
 
@@ -84,7 +84,7 @@ function CategoryTable({
                         Under: {parentLabel}
                       </span>
                     ) : childrenNames.length > 0 ? (
-                      <div className="flex flex-wrap gap-1.5">
+                      <section className="flex flex-wrap gap-1.5">
                         {childrenNames.map((childName) => (
                           <span
                             key={childName}
@@ -93,7 +93,7 @@ function CategoryTable({
                             {childName}
                           </span>
                         ))}
-                      </div>
+                      </section>
                     ) : (
                       <span className="text-gray-500">Top-Level</span>
                     )}
@@ -104,7 +104,7 @@ function CategoryTable({
                   </td>
 
                   <td className="p-4 pr-6 text-right">
-                    <div className="inline-flex justify-end gap-2">
+                    <section className="inline-flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -129,7 +129,7 @@ function CategoryTable({
                       >
                         <Trash2 size={16} />
                       </button>
-                    </div>
+                    </section>
                   </td>
                 </tr>
               );
@@ -137,7 +137,7 @@ function CategoryTable({
           )}
         </tbody>
       </table>
-    </div>
+    </section>
   );
 }
 

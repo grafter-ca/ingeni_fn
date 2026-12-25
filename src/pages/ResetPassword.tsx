@@ -6,7 +6,7 @@ import { ArrowLeft, CheckCircle2, Eye, EyeOff } from "lucide-react";
 
 const IngeniLogo: React.FC = () => (
   <Link to="/" className="flex flex-col items-center gap-2.5 select-none group">
-    <div className="w-20 h-20 rounded-full overflow-hidden bg-white dark:bg-white/4 border border-zinc-200 dark:border-white/10 p-1 shadow-md">
+    <section className="w-20 h-20 rounded-full overflow-hidden bg-white dark:bg-white/4 border border-zinc-200 dark:border-white/10 p-1 shadow-md">
       <img
         src="/ingeni-logo-2.png"
         alt="Ingeni Market Logo"
@@ -14,15 +14,15 @@ const IngeniLogo: React.FC = () => (
         height="44"
         className="w-full h-full object-contain"
       />
-    </div>
-    <div className="text-left">
+    </section>
+    <section className="text-left">
       <span className="block text-lg font-extrabold tracking-widest uppercase font-mono text-zinc-900 dark:text-white leading-none">
         Ingeni Market
       </span>
       <span className="block text-[10px] font-mono uppercase tracking-widest text-zinc-500 dark:text-gray-400 mt-1">
         Set New Password
       </span>
-    </div>
+    </section>
   </Link>
 );
 
@@ -79,7 +79,7 @@ const ResetPassword: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors">
+    <section className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors">
       <header className="w-full max-w-md mb-4 mx-auto">
         <button
           type="button"
@@ -90,8 +90,8 @@ const ResetPassword: React.FC = () => {
         </button>
       </header>
 
-      <div className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 md:p-8 flex flex-col gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
-        <div className="flex flex-col items-center text-center gap-2.5 pb-1">
+      <section className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 md:p-8 flex flex-col gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
+        <section className="flex flex-col items-center text-center gap-2.5 pb-1">
           <IngeniLogo />
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white mt-1">
             Reset Password
@@ -99,13 +99,13 @@ const ResetPassword: React.FC = () => {
           <p className="text-xs text-zinc-500 dark:text-gray-400 max-w-xs">
             Choose a strong new password for your Ingeni Market account.
           </p>
-        </div>
+        </section>
 
         {success ? (
-          <div className="flex flex-col items-center text-center gap-4 py-2">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+          <section className="flex flex-col items-center text-center gap-4 py-2">
+            <section className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
               <CheckCircle2 size={28} />
-            </div>
+            </section>
             <p className="text-sm text-zinc-600 dark:text-gray-300">
               Your password has been updated. You can now sign in with your new
               password.
@@ -117,18 +117,18 @@ const ResetPassword: React.FC = () => {
             >
               Proceed to Sign In
             </button>
-          </div>
+          </section>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-            <div className="space-y-1.5">
+            <section className="space-y-1.5">
               <label
                 htmlFor="new-password"
                 className="block text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1"
               >
                 New Password
               </label>
-              <div className="relative flex items-center">
-                <div className="w-full [&_input]:pr-10">
+              <section className="relative flex items-center">
+                <section className="w-full [&_input]:pr-10">
                   <Input
                     label=""
                     type={showPassword ? "text" : "password"}
@@ -139,7 +139,7 @@ const ResetPassword: React.FC = () => {
                       if (localError) setLocalError(null);
                     }}
                   />
-                </div>
+                </section>
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
@@ -148,18 +148,18 @@ const ResetPassword: React.FC = () => {
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
-              </div>
-            </div>
+              </section>
+            </section>
 
-            <div className="space-y-1.5">
+            <section className="space-y-1.5">
               <label
                 htmlFor="confirm-new-password"
                 className="block text-zinc-700 dark:text-gray-200 font-medium text-xs ml-1"
               >
                 Confirm New Password
               </label>
-              <div className="relative flex items-center">
-                <div className="w-full [&_input]:pr-10">
+              <section className="relative flex items-center">
+                <section className="w-full [&_input]:pr-10">
                   <Input
                     label=""
                     type={showConfirmPassword ? "text" : "password"}
@@ -170,7 +170,7 @@ const ResetPassword: React.FC = () => {
                       if (localError) setLocalError(null);
                     }}
                   />
-                </div>
+                </section>
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword((prev) => !prev)}
@@ -187,18 +187,18 @@ const ResetPassword: React.FC = () => {
                     <Eye size={16} />
                   )}
                 </button>
-              </div>
-            </div>
+              </section>
+            </section>
 
             {localError && (
-              <div
+              <section
                 role="alert"
                 className="bg-red-500/10 border border-red-500/20 p-3.5 rounded-xl"
               >
                 <p className="text-red-600 dark:text-red-400 text-xs text-center font-medium">
                   {localError}
                 </p>
-              </div>
+              </section>
             )}
 
             <button
@@ -222,10 +222,10 @@ const ResetPassword: React.FC = () => {
             </Link>
           </p>
         </footer>
-      </div>
+      </section>
 
-      <div className="max-w-md w-full mx-auto hidden md:block" />
-    </div>
+      <section className="max-w-md w-full mx-auto hidden md:block" />
+    </section>
   );
 };
 

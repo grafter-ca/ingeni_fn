@@ -7,7 +7,7 @@ import CallToAction from "../features/home/CallToAction";
 
 const Home = () => {
   return (
-    <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:bg-[#050505] dark:text-white font-poppins transition-colors">
+    <section className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:bg-[#050505] dark:text-white font-poppins transition-colors">
       {/* ── 1. Hero ── */}
       <Hero />
       {/* ── 2. Category Showcase ── */}
@@ -18,7 +18,7 @@ const Home = () => {
       <HowItWorks />
       {/* ── 5. Call To Action ── */}
       <CallToAction />
-    </div>
+    </section>
   );
 };
 

@@ -40,12 +40,12 @@ export const ProductImageUploader = ({
   };
 
   return (
-    <div className="space-y-3">
+    <section className="space-y-3">
       <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">
         Product Gallery
       </label>
 
-      <div className="relative border-2 border-dashed border-white/10 rounded-xl p-6 flex flex-col items-center justify-center hover:border-blue-500/50 transition-colors bg-black/20">
+      <section className="relative border-2 border-dashed border-white/10 rounded-xl p-6 flex flex-col items-center justify-center hover:border-blue-500/50 transition-colors bg-black/20">
         {isUploading ? (
           <Loader2 className="animate-spin text-blue-500" />
         ) : (
@@ -65,11 +65,11 @@ export const ProductImageUploader = ({
             />
           </>
         )}
-      </div>
+      </section>
 
-      <div className="flex flex-wrap gap-3">
+      <section className="flex flex-wrap gap-3">
         {previews.map(({ url }, index) => (
-          <div
+          <section
             key={index}
             className="relative w-20 h-20 rounded-xl overflow-hidden border border-white/10 group"
           >
@@ -86,9 +86,9 @@ export const ProductImageUploader = ({
             >
               <X size={16} className="text-white" />
             </button>
-          </div>
+          </section>
         ))}
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };

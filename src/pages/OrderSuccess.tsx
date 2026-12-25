@@ -174,7 +174,7 @@ const OrderSuccess = () => {
     : [];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-white flex items-center justify-center px-4 sm:px-6 py-12 font-poppins transition-colors duration-200">
+    <section className="min-h-screen bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-white flex items-center justify-center px-4 sm:px-6 py-12 font-poppins transition-colors duration-200">
       {/* Printable Receipt Styles */}
       <style>{`
         @media print {
@@ -202,17 +202,17 @@ const OrderSuccess = () => {
         }
       `}</style>
 
-      <div
+      <section
         id="printable-receipt"
         className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
       >
         {/* Left/Main Column: Status, Verification, and Next Steps */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl transition-all flex flex-col justify-between">
-          <div>
+        <section className="lg:col-span-7 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl transition-all flex flex-col justify-between">
+          <section>
             {/* Top Header Card / Status Section */}
-            <div className="text-center pb-6 border-b border-gray-100 dark:border-white/5">
-              <div className="mb-4 flex justify-center">
-                <div
+            <section className="text-center pb-6 border-b border-gray-100 dark:border-white/5">
+              <section className="mb-4 flex justify-center">
+                <section
                   className={`p-4 rounded-full border ${
                     isPaid
                       ? "bg-green-500/10 border-green-500/20 text-green-500"
@@ -224,18 +224,18 @@ const OrderSuccess = () => {
                   ) : (
                     <CreditCard size={48} className="animate-bounce" />
                   )}
-                </div>
-              </div>
+                </section>
+              </section>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-2">
+              <section className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider mb-2">
                 <ShieldCheck size={14} /> Official IngeniStore Transaction
-              </div>
+              </section>
 
               <h1 className="text-2xl font-black uppercase tracking-wide mb-1">
                 {isPaid ? "Order Confirmed!" : "Payment Pending Review"}
               </h1>
 
-              <div className="mt-2 flex flex-col items-center justify-center gap-1.5">
+              <section className="mt-2 flex flex-col items-center justify-center gap-1.5">
                 <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
                   Order Number: {currentOrder?.orderNumber || orderNumber}
                 </p>
@@ -258,11 +258,11 @@ const OrderSuccess = () => {
                     </span>
                   )}
                 </button>
-              </div>
-            </div>
+              </section>
+            </section>
 
             {/* Payment Verification Banner */}
-            <div
+            <section
               className={`my-5 p-4 rounded-2xl border text-xs flex items-start gap-3 text-left shadow-2xs ${
                 isPaid
                   ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-800 dark:text-emerald-300"
@@ -280,7 +280,7 @@ const OrderSuccess = () => {
                   className="shrink-0 text-amber-600 dark:text-amber-400 mt-0.5"
                 />
               )}
-              <div className="space-y-0.5">
+              <section className="space-y-0.5">
                 <strong className="block uppercase tracking-wider font-bold">
                   Payment State: {paymentStatus}
                 </strong>
@@ -289,19 +289,19 @@ const OrderSuccess = () => {
                     ? "Funds verified. Fulfillment center is preparing your items."
                     : "Please upload your payment proof below or contact support to complete verification."}
                 </p>
-              </div>
-            </div>
+              </section>
+            </section>
 
             {/* Order Summary Breakdown when matched */}
             {currentOrder && (
-              <div className="mb-5 bg-gray-50 dark:bg-white/2 border border-gray-100 dark:border-white/5 rounded-2xl p-4 text-left space-y-2.5 text-xs">
-                <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-gray-400 font-bold">
+              <section className="mb-5 bg-gray-50 dark:bg-white/2 border border-gray-100 dark:border-white/5 rounded-2xl p-4 text-left space-y-2.5 text-xs">
+                <section className="flex items-center justify-between text-[11px] uppercase tracking-wider text-gray-400 font-bold">
                   <span>Order Summary</span>
                   <span>{currentOrder.paymentMethod || "MOBILE_MONEY"}</span>
-                </div>
+                </section>
 
                 {orderItems.length > 0 && (
-                  <div className="space-y-1.5 border-y border-gray-200/70 dark:border-white/5 py-2.5">
+                  <section className="space-y-1.5 border-y border-gray-200/70 dark:border-white/5 py-2.5">
                     {orderItems.map((item: any, idx: number) => {
                       const title =
                         item?.product?.title ||
@@ -313,7 +313,7 @@ const OrderSuccess = () => {
                         item?.priceAtPurchase ?? item?.product?.price ?? 0,
                       );
                       return (
-                        <div
+                        <section
                           key={item?.id || `${title}-${idx}`}
                           className="flex items-center justify-between gap-2 text-gray-700 dark:text-gray-300"
                         >
@@ -323,13 +323,13 @@ const OrderSuccess = () => {
                           <span className="font-mono font-semibold shrink-0">
                             RF {(unitPrice * qty).toLocaleString()}
                           </span>
-                        </div>
+                        </section>
                       );
                     })}
-                  </div>
+                  </section>
                 )}
 
-                <div className="flex items-center justify-between font-bold text-sm text-gray-900 dark:text-white pt-0.5">
+                <section className="flex items-center justify-between font-bold text-sm text-gray-900 dark:text-white pt-0.5">
                   <span>Total Amount</span>
                   <span className="font-mono text-blue-600 dark:text-blue-400">
                     RF{" "}
@@ -337,17 +337,17 @@ const OrderSuccess = () => {
                       (currentOrder as any).totalAmount || 0,
                     ).toLocaleString()}
                   </span>
-                </div>
-              </div>
+                </section>
+              </section>
             )}
 
             {/* Conditional Payment Proof Upload Component */}
             {!isPaid && currentOrder && (
-              <div className="no-print my-6">
-                <div className="p-4 bg-gray-50 dark:bg-white/2 border border-gray-100 dark:border-white/5 rounded-2xl">
-                  <div className="flex items-center gap-2 mb-3 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <section className="no-print my-6">
+                <section className="p-4 bg-gray-50 dark:bg-white/2 border border-gray-100 dark:border-white/5 rounded-2xl">
+                  <section className="flex items-center gap-2 mb-3 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                     <UploadCloud size={16} /> Submit Proof of Payment
-                  </div>
+                  </section>
                   <PaymentProofUpload
                     orderId={currentOrder.id}
                     orderNumber={currentOrder.orderNumber}
@@ -355,20 +355,20 @@ const OrderSuccess = () => {
                       void fetchOrderById(currentOrder.id);
                     }}
                   />
-                </div>
-              </div>
+                </section>
+              </section>
             )}
 
             {/* Status Timeline / Next Steps */}
-            <div className="bg-gray-50 dark:bg-white/2 border border-gray-100 dark:border-white/5 rounded-2xl p-5 text-left">
+            <section className="bg-gray-50 dark:bg-white/2 border border-gray-100 dark:border-white/5 rounded-2xl p-5 text-left">
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3">
                 Fulfillment Workflow &amp; Next Steps
               </h3>
               <ul className="space-y-3">
                 <li className="flex gap-3 items-start">
-                  <div className="p-1.5 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
+                  <section className="p-1.5 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
                     <Package size={15} />
-                  </div>
+                  </section>
                   <span className="text-xs text-gray-700 dark:text-gray-300">
                     {isPaid
                       ? "Items queued for secure packaging and courier handover."
@@ -376,21 +376,21 @@ const OrderSuccess = () => {
                   </span>
                 </li>
                 <li className="flex gap-3 items-start">
-                  <div className="p-1.5 rounded-lg bg-gray-200 dark:bg-white/10 text-gray-500 dark:text-gray-400 shrink-0 mt-0.5">
+                  <section className="p-1.5 rounded-lg bg-gray-200 dark:bg-white/10 text-gray-500 dark:text-gray-400 shrink-0 mt-0.5">
                     <Clock size={15} />
-                  </div>
+                  </section>
                   <span className="text-xs text-gray-500 dark:text-gray-400">
                     Tracking links and SMS updates will dispatch once transit
                     begins.
                   </span>
                 </li>
               </ul>
-            </div>
-          </div>
+            </section>
+          </section>
 
           {/* Action Buttons inside Left Card (Hidden on Print) */}
-          <div className="no-print mt-6 pt-6 border-t border-gray-100 dark:border-white/5 space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <section className="no-print mt-6 pt-6 border-t border-gray-100 dark:border-white/5 space-y-3">
+            <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Link
                 to="/my-orders"
                 className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-xl font-bold uppercase transition-all text-xs tracking-wider shadow-lg shadow-blue-600/20 cursor-pointer"
@@ -404,35 +404,35 @@ const OrderSuccess = () => {
               >
                 <Printer size={15} /> Print Receipt
               </button>
-            </div>
+            </section>
 
-            <div className="text-center pt-1">
+            <section className="text-center pt-1">
               <Link
                 to="/products"
                 className="inline-flex items-center gap-1.5 text-gray-500 hover:text-gray-900 dark:hover:text-white transition-all text-xs uppercase font-bold tracking-wider"
               >
                 Continue Shopping <ArrowRight size={13} />
               </Link>
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
 
         {/* Right Column: Support & Help Section */}
-        <div className="lg:col-span-5 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl transition-all flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <div className="flex items-center gap-3 pb-4 border-b border-gray-100 dark:border-white/5">
-              <div className="p-3 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-500 shrink-0">
+        <section className="lg:col-span-5 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl transition-all flex flex-col justify-between space-y-6">
+          <section className="space-y-4">
+            <section className="flex items-center gap-3 pb-4 border-b border-gray-100 dark:border-white/5">
+              <section className="p-3 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-500 shrink-0">
                 <Headset size={22} />
-              </div>
-              <div>
+              </section>
+              <section>
                 <h3 className="font-bold text-gray-900 dark:text-white text-sm">
                   Need Assistance?
                 </h3>
                 <p className="text-[11px] text-gray-500 dark:text-gray-400">
                   Handling payment verifications &amp; fulfillment queries 24/7.
                 </p>
-              </div>
-            </div>
+              </section>
+            </section>
 
             <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
               If your payment proof upload fails or order status hasn&apos;t
@@ -443,9 +443,9 @@ const OrderSuccess = () => {
               </span>
               .
             </p>
-          </div>
+          </section>
 
-          <div className="no-print space-y-2.5">
+          <section className="no-print space-y-2.5">
             <a
               href={`tel:${supportTeam.phone}`}
               className="p-3 rounded-2xl bg-gray-50 dark:bg-white/5 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 transition flex items-center gap-3 border border-gray-200 dark:border-white/10 group text-xs font-medium shadow-2xs"
@@ -454,14 +454,14 @@ const OrderSuccess = () => {
                 size={16}
                 className="text-blue-600 dark:text-blue-400 group-hover:text-white transition shrink-0"
               />
-              <div className="overflow-hidden">
+              <section className="overflow-hidden">
                 <p className="text-gray-400 text-[9px] uppercase font-bold group-hover:text-white/80">
                   Call Support
                 </p>
                 <p className="font-semibold text-gray-800 dark:text-gray-200 group-hover:text-white truncate">
                   {supportTeam.phone}
                 </p>
-              </div>
+              </section>
             </a>
 
             <a
@@ -472,14 +472,14 @@ const OrderSuccess = () => {
                 size={16}
                 className="text-blue-600 dark:text-blue-400 group-hover:text-white transition shrink-0"
               />
-              <div className="overflow-hidden">
+              <section className="overflow-hidden">
                 <p className="text-gray-400 text-[9px] uppercase font-bold group-hover:text-white/80">
                   Email Desk
                 </p>
                 <p className="font-semibold text-gray-800 dark:text-gray-200 group-hover:text-white truncate">
                   {supportTeam.email}
                 </p>
-              </div>
+              </section>
             </a>
 
             <a
@@ -492,19 +492,19 @@ const OrderSuccess = () => {
                 size={16}
                 className="text-emerald-600 dark:text-emerald-400 group-hover:text-white transition shrink-0"
               />
-              <div className="overflow-hidden">
+              <section className="overflow-hidden">
                 <p className="text-gray-400 text-[9px] uppercase font-bold group-hover:text-white/80">
                   WhatsApp
                 </p>
                 <p className="font-semibold text-gray-800 dark:text-gray-200 group-hover:text-white truncate">
                   Instant Live Chat
                 </p>
-              </div>
+              </section>
             </a>
-          </div>
-        </div>
-      </div>
-    </div>
+          </section>
+        </section>
+      </section>
+    </section>
   );
 };
 

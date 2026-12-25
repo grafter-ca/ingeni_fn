@@ -125,7 +125,7 @@ const CheckoutPage = () => {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#050505] font-poppins flex flex-col items-center justify-center text-gray-900 dark:text-white transition-colors duration-200">
+      <section className="min-h-screen bg-gray-50 dark:bg-[#050505] font-poppins flex flex-col items-center justify-center text-gray-900 dark:text-white transition-colors duration-200">
         <h2 className="text-2xl font-bold mb-4">Your cart is empty</h2>
         <Link
           to="/products"
@@ -133,7 +133,7 @@ const CheckoutPage = () => {
         >
           Continue Shopping
         </Link>
-      </div>
+      </section>
     );
   }
 
@@ -240,25 +240,25 @@ const CheckoutPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-white py-10 px-6 font-poppins transition-colors duration-200">
-      <div className="max-w-6xl mx-auto">
+    <section className="min-h-screen bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-white py-10 px-6 font-poppins transition-colors duration-200">
+      <section className="max-w-6xl mx-auto">
         {/* SUPPORT SECTION */}
-        <div className="mb-8 p-6 rounded-3xl bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-blue-500/25 flex flex-col md:flex-row justify-between gap-4 shadow-sm">
-          <div className="flex items-center gap-4">
-            <div className="p-3 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-500">
+        <section className="mb-8 p-6 rounded-3xl bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-blue-500/25 flex flex-col md:flex-row justify-between gap-4 shadow-sm">
+          <section className="flex items-center gap-4">
+            <section className="p-3 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-500">
               <Headset size={24} />
-            </div>
-            <div>
+            </section>
+            <section>
               <h2 className="font-bold text-blue-600 dark:text-blue-400">
                 Need Help?
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">
                 Contact our support team anytime.
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div className="flex gap-3">
+          <section className="flex gap-3">
             <a
               href={`tel:${supportTeam.phone}`}
               className="px-4 py-2 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white transition flex items-center gap-2 text-sm font-medium"
@@ -274,13 +274,13 @@ const CheckoutPage = () => {
               <MessageCircle size={16} />
               Email
             </a>
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="grid lg:grid-cols-12 gap-10">
+        <section className="grid lg:grid-cols-12 gap-10">
           {/* LEFT: Checkout Form & Payment Methods selector */}
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-3 mb-6">
+          <section className="lg:col-span-7">
+            <section className="flex items-center gap-3 mb-6">
               <button
                 type="button"
                 onClick={() => navigate(-1)}
@@ -293,7 +293,7 @@ const CheckoutPage = () => {
               <h1 className="text-2xl font-black uppercase tracking-wide">
                 Checkout ({totalItems} items)
               </h1>
-            </div>
+            </section>
 
             <CheckoutForm
               onSubmit={handlePlaceOrder}
@@ -312,12 +312,12 @@ const CheckoutPage = () => {
               }}
             />
 
-            <div className="mt-8 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl p-6 shadow-sm">
+            <section className="mt-8 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl p-6 shadow-sm">
               <h3 className="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4 font-semibold">
                 Select Payment Method
               </h3>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
                   {
                     id: "MOBILE_MONEY" as PaymentMethod,
@@ -356,11 +356,11 @@ const CheckoutPage = () => {
                     </span>
                   </button>
                 ))}
-              </div>
+              </section>
 
               {selectedPayment === "MOBILE_MONEY" && (
-                <div className="mt-5 p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-500/20 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                <section className="mt-5 p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-500/20 space-y-3">
+                  <section className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
                       <Smartphone size={14} />
                       Mobile Money (MoMo) Payment Details
@@ -369,7 +369,7 @@ const CheckoutPage = () => {
                       MTN MoMo &amp; Airtel Money • RWF{" "}
                       {grandTotal.toLocaleString()}
                     </span>
-                  </div>
+                  </section>
 
                   <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
                     Pay via the vendor&apos;s MoMo merchant code or registered
@@ -378,13 +378,13 @@ const CheckoutPage = () => {
                     proof in the form above:
                   </p>
 
-                  <div className="space-y-2.5 pt-1">
+                  <section className="space-y-2.5 pt-1">
                     {cartVendors.map((vendor) => (
-                      <div
+                      <section
                         key={vendor.id}
                         className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs bg-white/95 dark:bg-black/40 p-3.5 rounded-xl border border-gray-200/80 dark:border-white/10"
                       >
-                        <div className="space-y-0.5">
+                        <section className="space-y-0.5">
                           <span className="font-bold text-gray-900 dark:text-white block">
                             {vendor.storeName}
                           </span>
@@ -405,9 +405,9 @@ const CheckoutPage = () => {
                                   ? `Registered MoMo Number: ${vendor.phone}`
                                   : "No direct MoMo credentials listed — contact support"}
                           </span>
-                        </div>
+                        </section>
 
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <section className="flex flex-wrap items-center gap-2 shrink-0">
                           {vendor.momoCode && (
                             <button
                               type="button"
@@ -433,7 +433,7 @@ const CheckoutPage = () => {
                           )}
 
                           {vendor.phone ? (
-                            <div className="flex items-center gap-1.5">
+                            <section className="flex items-center gap-1.5">
                               <a
                                 href={`tel:${vendor.phone}`}
                                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/5 font-mono font-bold text-blue-600 dark:text-blue-400 hover:underline text-[11px]"
@@ -462,7 +462,7 @@ const CheckoutPage = () => {
                                   </>
                                 )}
                               </button>
-                            </div>
+                            </section>
                           ) : (
                             !vendor.momoCode && (
                               <a
@@ -473,12 +473,12 @@ const CheckoutPage = () => {
                               </a>
                             )
                           )}
-                        </div>
-                      </div>
+                        </section>
+                      </section>
                     ))}
-                  </div>
+                  </section>
 
-                  <div className="pt-1 flex items-start gap-2 text-[11px] text-gray-500 dark:text-gray-400">
+                  <section className="pt-1 flex items-start gap-2 text-[11px] text-gray-500 dark:text-gray-400">
                     <ShieldCheck
                       size={14}
                       className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"
@@ -487,13 +487,13 @@ const CheckoutPage = () => {
                       Keep your MoMo transaction ID or SMS receipt handy until
                       your order payment status is verified.
                     </span>
-                  </div>
-                </div>
+                  </section>
+                </section>
               )}
 
               {selectedPayment === "CREDIT_CARD" && (
-                <div className="mt-5 p-4 rounded-2xl bg-gray-50 dark:bg-white/3 border border-gray-200 dark:border-white/10 space-y-2 text-xs">
-                  <div className="flex items-center justify-between">
+                <section className="mt-5 p-4 rounded-2xl bg-gray-50 dark:bg-white/3 border border-gray-200 dark:border-white/10 space-y-2 text-xs">
+                  <section className="flex items-center justify-between">
                     <span className="font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 flex items-center gap-1.5">
                       <CreditCard size={14} className="text-blue-500" />
                       Card Payment Information
@@ -501,18 +501,18 @@ const CheckoutPage = () => {
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-white/10 text-gray-700 dark:text-gray-300">
                       3D Secure • RWF {grandTotal.toLocaleString()}
                     </span>
-                  </div>
+                  </section>
                   <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                     Supports Visa and Mastercard. Ensure international/online
                     card transactions and 3D Secure / OTP prompts are enabled on
                     your issuing bank card.
                   </p>
-                </div>
+                </section>
               )}
 
               {selectedPayment === "CASH_ON_DELIVERY" && (
-                <div className="mt-5 p-4 rounded-2xl bg-gray-50 dark:bg-white/3 border border-gray-200 dark:border-white/10 space-y-2 text-xs">
-                  <div className="flex items-center justify-between">
+                <section className="mt-5 p-4 rounded-2xl bg-gray-50 dark:bg-white/3 border border-gray-200 dark:border-white/10 space-y-2 text-xs">
+                  <section className="flex items-center justify-between">
                     <span className="font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 flex items-center gap-1.5">
                       <Banknote size={14} className="text-emerald-500" />
                       Cash on Delivery (COD) Details
@@ -520,7 +520,7 @@ const CheckoutPage = () => {
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                       Pay Upon Handover • RWF {grandTotal.toLocaleString()}
                     </span>
-                  </div>
+                  </section>
                   <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                     Settle{" "}
                     <strong className="text-gray-900 dark:text-white">
@@ -530,12 +530,12 @@ const CheckoutPage = () => {
                     delivery address. Keep your phone reachable for dispatch
                     coordination.
                   </p>
-                </div>
+                </section>
               )}
 
               {selectedPayment === "WORKFORCE_WALLET" && (
-                <div className="mt-5 p-4 rounded-2xl bg-gray-50 dark:bg-white/3 border border-gray-200 dark:border-white/10 space-y-2 text-xs">
-                  <div className="flex items-center justify-between">
+                <section className="mt-5 p-4 rounded-2xl bg-gray-50 dark:bg-white/3 border border-gray-200 dark:border-white/10 space-y-2 text-xs">
+                  <section className="flex items-center justify-between">
                     <span className="font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 flex items-center gap-1.5">
                       <Wallet size={14} className="text-blue-500" />
                       Workforce Wallet Settlement
@@ -543,7 +543,7 @@ const CheckoutPage = () => {
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300">
                       Instant Wallet Debit • RWF {grandTotal.toLocaleString()}
                     </span>
-                  </div>
+                  </section>
                   <p className="text-gray-600 dark:text-gray-400 leading-relaxed flex items-start gap-1.5">
                     <Info
                       size={14}
@@ -559,19 +559,19 @@ const CheckoutPage = () => {
                       before confirming.
                     </span>
                   </p>
-                </div>
+                </section>
               )}
-            </div>
-          </div>
+            </section>
+          </section>
 
           {/* RIGHT: Order Summary */}
-          <div className="lg:col-span-5">
-            <div className="sticky top-24 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl p-8 shadow-sm">
+          <section className="lg:col-span-5">
+            <section className="sticky top-24 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl p-8 shadow-sm">
               <h2 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">
                 Order Summary
               </h2>
 
-              <div className="space-y-4 max-h-96 overflow-y-auto pr-2">
+              <section className="space-y-4 max-h-96 overflow-y-auto pr-2">
                 {items.map((item: any) => {
                   const resolvedVendorId = getItemVendorId(item);
                   const itemVendor: any = vendors.find(
@@ -586,14 +586,14 @@ const CheckoutPage = () => {
                   const lineTotal = Number(item.price || 0) * item.quantity;
 
                   return (
-                    <div key={item.id} className="flex gap-4 items-center">
+                    <section key={item.id} className="flex gap-4 items-center">
                       <img
                         src={item.image}
                         alt={item.name}
                         className="w-16 h-16 rounded-xl object-cover border border-gray-200 dark:border-white/10"
                       />
 
-                      <div className="flex-1">
+                      <section className="flex-1">
                         <h3 className="font-medium text-sm text-gray-900 dark:text-white line-clamp-1">
                           {item.name}
                         </h3>
@@ -602,18 +602,18 @@ const CheckoutPage = () => {
                           {vendorMomoCode ? ` • MoMo: ${vendorMomoCode}` : ""}
                           {vendorPhone ? ` • Tel: ${vendorPhone}` : ""}
                         </p>
-                      </div>
+                      </section>
 
-                      <div className="font-semibold text-sm text-gray-900 dark:text-white">
-                        RF {lineTotal.toLocaleString()}
-                      </div>
-                    </div>
+                      <section className="font-semibold text-sm text-gray-900 dark:text-white">
+                        RWF {lineTotal.toLocaleString()}
+                      </section>
+                    </section>
                   );
                 })}
-              </div>
+              </section>
 
               {/* Conditional Shipping Information Banner */}
-              <div
+              <section
                 className={`mt-6 p-3.5 rounded-2xl border text-xs flex items-start gap-3 ${
                   qualifiesForFreeShipping
                     ? "bg-emerald-50/70 dark:bg-emerald-950/20 border-emerald-200/80 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-300"
@@ -631,58 +631,58 @@ const CheckoutPage = () => {
                     className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"
                   />
                 )}
-                <div className="space-y-0.5">
+                <section className="space-y-0.5">
                   <p className="font-bold uppercase tracking-wider text-[11px]">
                     {qualifiesForFreeShipping
                       ? "Free Shipping Applied"
-                      : `Shipping Required — RF ${shipping.toLocaleString()}`}
+                      : `Shipping Required — RWF ${shipping.toLocaleString()}`}
                   </p>
                   <p className="text-[11px] opacity-90 leading-relaxed">
                     {!hasShippableItems
                       ? "No shipping fee applies to the items in your cart."
                       : qualifiesForFreeShipping
-                        ? `Your order exceeds RF ${FREE_SHIPPING_THRESHOLD.toLocaleString()} and qualifies for free delivery.`
-                        : `Standard delivery fee applies. Add RF ${amountNeededForFreeShipping.toLocaleString()} more to unlock free shipping.`}
+                        ? `Your order exceeds RWF ${FREE_SHIPPING_THRESHOLD.toLocaleString()} and qualifies for free delivery.`
+                        : `Standard delivery fee applies. Add RWF ${amountNeededForFreeShipping.toLocaleString()} more to unlock free shipping.`}
                   </p>
-                </div>
-              </div>
+                </section>
+              </section>
 
-              <div className="border-t border-gray-200 dark:border-white/5 mt-6 pt-6 space-y-3">
-                <div className="flex justify-between text-sm text-gray-500 dark:text-gray-400">
+              <section className="border-t border-gray-200 dark:border-white/5 mt-6 pt-6 space-y-3">
+                <section className="flex justify-between text-sm text-gray-500 dark:text-gray-400">
                   <span>Subtotal</span>
                   <span className="text-gray-900 dark:text-white font-medium">
-                    RF {total.toLocaleString()}
+                    RWF {total.toLocaleString()}
                   </span>
-                </div>
+                </section>
 
-                <div className="flex justify-between text-sm text-gray-500 dark:text-gray-400">
+                <section className="flex justify-between text-sm text-gray-500 dark:text-gray-400">
                   <span>Tax (18%)</span>
                   <span className="text-gray-900 dark:text-white font-medium">
-                    RF {tax.toLocaleString()}
+                    RWF {tax.toLocaleString()}
                   </span>
-                </div>
+                </section>
 
-                <div className="flex justify-between items-center text-sm text-gray-500 dark:text-gray-400">
+                <section className="flex justify-between items-center text-sm text-gray-500 dark:text-gray-400">
                   <span>Shipping &amp; Delivery</span>
                   {shipping === 0 ? (
                     <span className="inline-flex items-center gap-1.5 font-bold text-emerald-600 dark:text-emerald-400">
                       <span className="text-[10px] uppercase px-2 py-0.5 rounded-full bg-emerald-500/15">
                         Free Shipping
                       </span>
-                      RF 0
+                      RWF 0
                     </span>
                   ) : (
                     <span className="text-gray-900 dark:text-white font-medium">
-                      RF {shipping.toLocaleString()}
+                      RWF {shipping.toLocaleString()}
                     </span>
                   )}
-                </div>
+                </section>
 
-                <div className="flex justify-between text-lg font-bold border-t border-gray-200 dark:border-white/5 pt-4 text-blue-600 dark:text-blue-400">
+                <section className="flex justify-between text-lg font-bold border-t border-gray-200 dark:border-white/5 pt-4 text-blue-600 dark:text-blue-400">
                   <span>Total</span>
-                  <span>RF {grandTotal.toLocaleString()}</span>
-                </div>
-              </div>
+                  <span>RWF {grandTotal.toLocaleString()}</span>
+                </section>
+              </section>
 
               {/* Security modal for unauthenticated users */}
               {!user && showPaymentGate && (
@@ -710,11 +710,11 @@ const CheckoutPage = () => {
               >
                 {loading ? "Processing..." : "Complete Purchase"}
               </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </section>
+          </section>
+        </section>
+      </section>
+    </section>
   );
 };
 

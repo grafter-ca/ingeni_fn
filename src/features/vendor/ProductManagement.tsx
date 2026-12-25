@@ -220,71 +220,71 @@ export const ProductManagement = () => {
     isEditing?.vendor?.storeName || vendorDisplayName || "Active Merchant";
 
   return (
-    <div className="space-y-6 animate-fadeIn">
+    <section className="space-y-6 animate-fadeIn">
       {/* Vendor Info Banner Card using VendorStore stats */}
-      <div className="p-5 rounded-3xl bg-linear-to-r from-blue-950/40 via-[#0c0c0e] to-[#0c0c0e] border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+      <section className="p-5 rounded-3xl bg-linear-to-r from-blue-950/40 via-[#0c0c0e] to-[#0c0c0e] border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+        <section className="flex items-center gap-4">
+          <section className="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
             <Store size={22} />
-          </div>
-          <div>
-            <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+          </section>
+          <section>
+            <section className="flex items-center gap-2 mb-0.5 flex-wrap">
               <span className="font-poppins font-bold text-white text-lg tracking-wide">
                 {vendorDisplayName}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-[10px] font-mono text-blue-400 uppercase flex items-center gap-1">
                 <ShieldCheck size={10} /> Active Vendor
               </span>
-            </div>
+            </section>
             <p className="font-mono text-xs text-gray-400 flex items-center gap-1.5 mt-0.5">
               <User size={12} className="text-blue-400" /> Account ID:{" "}
               <span className="text-gray-300">
                 {vendorId || "Session Active"}
               </span>
             </p>
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="flex items-center gap-6 sm:border-l sm:border-white/10 sm:pl-6">
-          <div className="font-mono text-right">
+        <section className="flex items-center gap-6 sm:border-l sm:border-white/10 sm:pl-6">
+          <section className="font-mono text-right">
             <p className="text-[10px] uppercase text-gray-500">Catalog Count</p>
             <p className="text-sm font-bold text-white">
               {stats?.productCount ?? displayedProducts.length}
             </p>
-          </div>
-          <div className="font-mono text-right">
+          </section>
+          <section className="font-mono text-right">
             <p className="text-[10px] uppercase text-gray-500">Active Orders</p>
             <p className="text-sm font-bold text-blue-400">
               {stats?.activeOrders ?? 0}
             </p>
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
 
       {/* Header & Add Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <section>
+          <section className="flex items-center gap-2 mb-1">
             <Package size={14} className="text-blue-400" />
             <span className="text-[11px] font-mono uppercase tracking-widest text-blue-400">
               Inventory Management
             </span>
-          </div>
+          </section>
           <h1 className="font-poppins font-bold text-2xl md:text-3xl text-white tracking-tight">
             Products &amp; Inventory
           </h1>
-        </div>
+        </section>
         <Button
           label="Add New Product"
           icon={Plus}
           onClick={handleOpenCreateModal}
           className="bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs py-3 px-5 rounded-xl transition shadow-lg shadow-blue-600/25 cursor-pointer"
         />
-      </div>
+      </section>
 
       {/* Search, Category Filter & Page Size Toolbar */}
-      <div className="p-4 rounded-2xl bg-[#0c0c0e] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-lg">
-        <div className="relative w-full md:max-w-md">
+      <section className="p-4 rounded-2xl bg-[#0c0c0e] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-lg">
+        <section className="relative w-full md:max-w-md">
           <Search
             size={16}
             className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500"
@@ -296,9 +296,9 @@ export const ProductManagement = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-blue-500/50 transition placeholder:text-gray-500"
           />
-        </div>
+        </section>
 
-        <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+        <section className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
           <select
             value={selectedCategoryFilter}
             onChange={(e) => setSelectedCategoryFilter(e.target.value)}
@@ -350,24 +350,24 @@ export const ProductManagement = () => {
               Reset
             </button>
           )}
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {isLoading ? (
-          <div className="col-span-full py-16 text-center font-mono text-xs text-gray-500 bg-[#0c0c0e] rounded-3xl border border-white/10 flex items-center justify-center gap-2">
+          <section className="col-span-full py-16 text-center font-mono text-xs text-gray-500 bg-[#0c0c0e] rounded-3xl border border-white/10 flex items-center justify-center gap-2">
             <Loader2 size={16} className="animate-spin text-blue-400" />{" "}
             Synchronizing inventory catalog...
-          </div>
+          </section>
         ) : paginatedProducts.length === 0 ? (
-          <div className="col-span-full py-16 text-center font-mono text-xs text-gray-500 bg-[#0c0c0e] rounded-3xl border border-white/10 space-y-2">
+          <section className="col-span-full py-16 text-center font-mono text-xs text-gray-500 bg-[#0c0c0e] rounded-3xl border border-white/10 space-y-2">
             <p>
               {hasFilters
                 ? "No products match your current search or category filter."
                 : 'No products found in your catalog. Click "Add New Product" to publish items.'}
             </p>
-          </div>
+          </section>
         ) : (
           paginatedProducts.map((product: any) => {
             const imageUrl =
@@ -382,18 +382,18 @@ export const ProductManagement = () => {
             const stockVal = Number(product.stock ?? 10);
 
             return (
-              <div
+              <section
                 key={product.id}
                 className="rounded-3xl bg-[#0c0c0e] border border-white/10 hover:border-white/20 overflow-hidden flex flex-col justify-between shadow-xl group transition"
               >
-                <div>
-                  <div className="h-48 w-full bg-[#121215] relative overflow-hidden">
+                <section>
+                  <section className="h-48 w-full bg-[#121215] relative overflow-hidden">
                     <img
                       src={imageUrl}
                       alt={product.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     />
-                    <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                    <section className="absolute top-3 right-3 flex items-center gap-1.5">
                       {imageCount > 1 && (
                         <span className="px-2 py-0.5 rounded-lg bg-black/70 backdrop-blur-md text-[9px] font-mono text-blue-300 border border-white/10">
                           +{imageCount - 1} more
@@ -410,15 +410,15 @@ export const ProductManagement = () => {
                       >
                         Stock: {stockVal} {product.unit || ""}
                       </span>
-                    </div>
+                    </section>
                     {product.location && (
                       <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[10px] font-mono text-blue-300 border border-white/10 flex items-center gap-1">
                         <MapPin size={10} /> {product.location}
                       </span>
                     )}
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 mb-1">
+                  </section>
+                  <section className="p-5">
+                    <section className="flex items-center justify-between gap-2 mb-1">
                       <h3 className="font-poppins font-bold text-base text-white line-clamp-1">
                         {product.title}
                       </h3>
@@ -427,8 +427,8 @@ export const ProductManagement = () => {
                           {product.brand}
                         </span>
                       )}
-                    </div>
-                    <div className="flex items-center gap-2 mb-2 font-mono text-xs">
+                    </section>
+                    <section className="flex items-center gap-2 mb-2 font-mono text-xs">
                       <span className="text-blue-400 font-bold">
                         RWF {Number(product.price || 0).toLocaleString()}
                       </span>
@@ -437,7 +437,7 @@ export const ProductManagement = () => {
                           RWF {Number(product.compareAtPrice).toLocaleString()}
                         </span>
                       )}
-                    </div>
+                    </section>
                     {product.sku && (
                       <p className="font-mono text-[10px] text-gray-500 mb-1.5">
                         SKU: {product.sku}
@@ -446,14 +446,14 @@ export const ProductManagement = () => {
                     <p className="font-mono text-[11px] text-gray-400 line-clamp-2">
                       {product.description || "No description provided."}
                     </p>
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="p-5 pt-3 flex items-center justify-between border-t border-white/5 mt-2">
+                <section className="p-5 pt-3 flex items-center justify-between border-t border-white/5 mt-2">
                   <span className="font-mono text-[10px] text-gray-500 uppercase truncate max-w-35">
                     ID: {product.id}
                   </span>
-                  <div className="flex items-center gap-2">
+                  <section className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => handleOpenEditModal(product)}
@@ -470,16 +470,16 @@ export const ProductManagement = () => {
                     >
                       <Trash2 size={14} />
                     </button>
-                  </div>
-                </div>
-              </div>
+                  </section>
+                </section>
+              </section>
             );
           })
         )}
-      </div>
+      </section>
 
       {/* Pagination Bar */}
-      <div className="px-5 py-4 rounded-2xl bg-[#0c0c0e] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+      <section className="px-5 py-4 rounded-2xl bg-[#0c0c0e] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
         <p className="text-gray-400">
           Showing <span className="text-white font-bold">{startItem}</span>–
           <span className="text-white font-bold">{endItem}</span> of{" "}
@@ -487,7 +487,7 @@ export const ProductManagement = () => {
           {totalItems === 1 ? "item" : "items"}
         </p>
 
-        <div className="flex items-center gap-1.5">
+        <section className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setCurrentPage(1)}
@@ -509,7 +509,7 @@ export const ProductManagement = () => {
             <span className="hidden sm:inline">Prev</span>
           </button>
 
-          <div className="flex items-center gap-1 mx-1">
+          <section className="flex items-center gap-1 mx-1">
             {pageNumbers.map((page, idx) =>
               page === "..." ? (
                 <span
@@ -535,7 +535,7 @@ export const ProductManagement = () => {
                 </button>
               ),
             )}
-          </div>
+          </section>
 
           <button
             type="button"
@@ -557,12 +557,12 @@ export const ProductManagement = () => {
           >
             <ChevronsRight size={14} />
           </button>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* --- REUSABLE PRODUCT FORM MODAL --- */}
       {isFormOpen && (
-        <div
+        <section
           role="dialog"
           aria-modal="true"
           onClick={() => {
@@ -571,7 +571,7 @@ export const ProductManagement = () => {
           }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
         >
-          <div
+          <section
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-2xl max-h-[90vh] overflow-y-auto"
           >
@@ -582,10 +582,10 @@ export const ProductManagement = () => {
               vendorName={resolvedFormVendorName}
               onClose={handleCloseForm}
             />
-          </div>
-        </div>
+          </section>
+        </section>
       )}
-    </div>
+    </section>
   );
 };
 

@@ -237,23 +237,23 @@ export const VendorOrdersView = () => {
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn">
+    <section className="space-y-6 animate-fadeIn">
       {/* Page Header */}
-      <div className="flex flex-col gap-4 pb-6 border-b border-white/10">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
+      <section className="flex flex-col gap-4 pb-6 border-b border-white/10">
+        <section>
+          <section className="flex items-center gap-2 mb-1">
             <ShoppingCart size={14} className="text-blue-400" />
             <span className="text-[11px] font-mono uppercase tracking-widest text-blue-400">
               Ingeni Market · Order Fulfillment &amp; Store Ledger
             </span>
-          </div>
+          </section>
           <h1 className="font-poppins font-bold text-2xl md:text-3xl text-white tracking-tight">
             Customer Orders
           </h1>
-        </div>
+        </section>
 
         {/* Status Filter Pills */}
-        <div className="flex items-center flex-wrap gap-1.5 bg-[#0c0c0e] p-1.5 rounded-2xl border border-white/10 overflow-x-auto">
+        <section className="flex items-center flex-wrap gap-1.5 bg-[#0c0c0e] p-1.5 rounded-2xl border border-white/10 overflow-x-auto">
           {[
             "all",
             "PENDING",
@@ -276,11 +276,11 @@ export const VendorOrdersView = () => {
               {status}
             </button>
           ))}
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Payment Method Volume & Amount Summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {paymentMethodStats.map((stat) => {
           const active = paymentMethodFilter === stat.method;
           return (
@@ -299,7 +299,7 @@ export const VendorOrdersView = () => {
                   : "bg-[#0c0c0e] border-white/10 hover:bg-white/2"
               }`}
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
+              <section className="flex items-center justify-between gap-2 mb-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase text-gray-200">
                   {getMethodIcon(stat.method)}
                   {stat.label}
@@ -307,23 +307,23 @@ export const VendorOrdersView = () => {
                 <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-gray-300 border border-white/10">
                   {stat.orderVolume} {stat.orderVolume === 1 ? "order" : "orders"}
                 </span>
-              </div>
-              <div className="font-poppins font-bold text-lg text-white">
+              </section>
+              <section className="font-poppins font-bold text-lg text-white">
                 RWF {stat.totalAmount.toLocaleString()}
-              </div>
-              <div className="font-mono text-[10px] text-gray-400 mt-0.5">
+              </section>
+              <section className="font-mono text-[10px] text-gray-400 mt-0.5">
                 Paid: <span className="text-emerald-400">{stat.paidVolume}</span>{" "}
                 (RWF {stat.paidAmount.toLocaleString()})
-              </div>
+              </section>
             </button>
           );
         })}
-      </div>
+      </section>
 
       {/* Search, Payment Method Filter & Stats info */}
-      <div className="p-4 rounded-2xl bg-[#0c0c0e] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-2xl">
-          <div className="relative flex-1">
+      <section className="p-4 rounded-2xl bg-[#0c0c0e] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+        <section className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-2xl">
+          <section className="relative flex-1">
             <Search
               size={16}
               className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500"
@@ -338,7 +338,7 @@ export const VendorOrdersView = () => {
               }}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/3 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-blue-500/50 transition placeholder:text-gray-500"
             />
-          </div>
+          </section>
 
           <select
             value={paymentMethodFilter}
@@ -357,9 +357,9 @@ export const VendorOrdersView = () => {
               </option>
             ))}
           </select>
-        </div>
+        </section>
 
-        <div className="font-mono text-xs text-gray-400 shrink-0">
+        <section className="font-mono text-xs text-gray-400 shrink-0">
           Showing{" "}
           <span className="text-white font-bold">
             {filteredOrdersList.length > 0 ? startIndex + 1 : 0}
@@ -373,12 +373,12 @@ export const VendorOrdersView = () => {
             {filteredOrdersList.length}
           </span>{" "}
           orders
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Orders Table Container */}
-      <div className="rounded-3xl bg-[#0c0c0e] border border-white/10 overflow-hidden shadow-xl">
-        <div className="overflow-x-auto">
+      <section className="rounded-3xl bg-[#0c0c0e] border border-white/10 overflow-hidden shadow-xl">
+        <section className="overflow-x-auto">
           <table className="w-full text-left border-collapse font-mono text-xs">
             <thead>
               <tr className="border-b border-white/10 text-gray-500 text-[10px] uppercase tracking-wider bg-white/1">
@@ -391,40 +391,40 @@ export const VendorOrdersView = () => {
                 <th className="py-4 px-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="sectionide-y sectionide-white/5">
               {loading ? (
                 Array.from({ length: 5 }).map((_, index) => (
                   <tr key={`skeleton-${index}`} className="animate-pulse">
                     <td className="py-4 px-6">
-                      <div className="h-4 w-20 bg-white/10 rounded mb-1.5" />
-                      <div className="h-3 w-14 bg-white/5 rounded" />
+                      <section className="h-4 w-20 bg-white/10 rounded mb-1.5" />
+                      <section className="h-3 w-14 bg-white/5 rounded" />
                     </td>
                     <td className="py-4 px-6">
-                      <div className="h-4 w-36 bg-white/10 rounded mb-1.5" />
-                      <div className="h-3 w-24 bg-white/5 rounded" />
+                      <section className="h-4 w-36 bg-white/10 rounded mb-1.5" />
+                      <section className="h-3 w-24 bg-white/5 rounded" />
                     </td>
                     <td className="py-4 px-6">
-                      <div className="h-6 w-24 bg-white/10 rounded-full" />
+                      <section className="h-6 w-24 bg-white/10 rounded-full" />
                     </td>
                     <td className="py-4 px-6">
-                      <div className="h-4 w-20 bg-white/10 rounded mb-1" />
-                      <div className="h-3 w-12 bg-white/5 rounded" />
+                      <section className="h-4 w-20 bg-white/10 rounded mb-1" />
+                      <section className="h-3 w-12 bg-white/5 rounded" />
                     </td>
                     <td className="py-4 px-6">
-                      <div className="h-4 w-16 bg-white/10 rounded mb-1" />
-                      <div className="h-3 w-10 bg-white/5 rounded" />
+                      <section className="h-4 w-16 bg-white/10 rounded mb-1" />
+                      <section className="h-3 w-10 bg-white/5 rounded" />
                     </td>
                     <td className="py-4 px-6">
-                      <div className="space-y-2">
-                        <div className="h-6 w-24 bg-white/10 rounded-full" />
-                        <div className="h-6 w-28 bg-white/5 rounded-lg" />
-                      </div>
+                      <section className="space-y-2">
+                        <section className="h-6 w-24 bg-white/10 rounded-full" />
+                        <section className="h-6 w-28 bg-white/5 rounded-lg" />
+                      </section>
                     </td>
                     <td className="py-4 px-6 text-right">
-                      <div className="flex items-center justify-end space-x-1.5">
-                        <div className="h-8 w-8 bg-white/10 rounded-xl" />
-                        <div className="h-8 w-8 bg-white/10 rounded-xl" />
-                      </div>
+                      <section className="flex items-center justify-end space-x-1.5">
+                        <section className="h-8 w-8 bg-white/10 rounded-xl" />
+                        <section className="h-8 w-8 bg-white/10 rounded-xl" />
+                      </section>
                     </td>
                   </tr>
                 ))
@@ -472,16 +472,16 @@ export const VendorOrdersView = () => {
                         <span className="text-gray-200 font-bold block">
                           {customerEmail}
                         </span>
-                        <div className="flex items-center gap-2 mt-1.5 pt-1.5 border-t border-white/5 text-[10px]">
+                        <section className="flex items-center gap-2 mt-1.5 pt-1.5 border-t border-white/5 text-[10px]">
                           <span className="text-blue-400 font-semibold">
                             Location : {order.shippingAddress || "N/A"}
                           </span>
-                        </div>
+                        </section>
                       </td>
 
                       {/* Payment Method, Status Badge & Toggle Dropdown */}
                       <td className="py-4 px-6">
-                        <div className="flex flex-col gap-1.5 items-start">
+                        <section className="flex flex-col gap-1.5 items-start">
                           <span className="text-[10px] text-gray-300 font-semibold">
                             {getPaymentMethodLabel(order.paymentMethod)} · RWF{" "}
                             {total.toLocaleString()}
@@ -539,47 +539,47 @@ export const VendorOrdersView = () => {
                               REFUNDED
                             </option>
                           </select>
-                        </div>
+                        </section>
                       </td>
 
                       {/* Net Earnings */}
                       <td className="py-4 px-6">
                         {isReady ? (
-                          <div className="space-y-0.5">
+                          <section className="space-y-0.5">
                             <span className="text-emerald-400 font-bold">
                               RWF {netEarnings.toLocaleString()}
                             </span>
                             <span className="text-[9px] text-emerald-500/80 font-bold uppercase tracking-wider block">
                               ✓ Ready
                             </span>
-                          </div>
+                          </section>
                         ) : (
-                          <div className="space-y-0.5">
+                          <section className="space-y-0.5">
                             <span className="text-gray-400 font-bold">
                               RWF {netEarnings.toLocaleString()}
                             </span>
                             <p className="text-amber-500/80 text-[9px] italic">
                               Locked (Pending)
                             </p>
-                          </div>
+                          </section>
                         )}
                       </td>
 
                       {/* Commission Breakdown */}
                       <td className="py-4 px-6">
-                        <div className="space-y-0.5">
+                        <section className="space-y-0.5">
                           <span className="text-gray-400 font-bold">
                             RWF {commission.toLocaleString()}
                           </span>
                           <span className="text-[9px] text-gray-500 block">
                             {(commissionRate * 100).toFixed(0)}% Fee
                           </span>
-                        </div>
+                        </section>
                       </td>
 
                       {/* Fulfillment Status & Toggle Dropdown */}
                       <td className="py-4 px-6">
-                        <div className="flex flex-col gap-1.5 items-start">
+                        <section className="flex flex-col gap-1.5 items-start">
                           <span
                             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold ${
                               order.status === "DELIVERED"
@@ -647,12 +647,12 @@ export const VendorOrdersView = () => {
                               CANCELLED
                             </option>
                           </select>
-                        </div>
+                        </section>
                       </td>
 
                       {/* Actions */}
                       <td className="py-4 px-6 text-right">
-                        <div className="flex items-center justify-end space-x-1.5">
+                        <section className="flex items-center justify-end space-x-1.5">
                           <button
                             type="button"
                             onClick={() => setSelectedOrderDetails(order)}
@@ -670,7 +670,7 @@ export const VendorOrdersView = () => {
                           >
                             <Trash2 size={14} />
                           </button>
-                        </div>
+                        </section>
                       </td>
                     </tr>
                   );
@@ -678,16 +678,16 @@ export const VendorOrdersView = () => {
               )}
             </tbody>
           </table>
-        </div>
+        </section>
 
         {/* Pagination Bar */}
         {!loading && filteredOrdersList.length > itemsPerPage && (
-          <div className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-white/1">
-            <div className="font-mono text-xs text-gray-400">
+          <section className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-white/1">
+            <section className="font-mono text-xs text-gray-400">
               Page <span className="text-white font-bold">{currentPage}</span> of{" "}
               <span className="text-white font-bold">{totalPages}</span>
-            </div>
-            <div className="flex items-center gap-2">
+            </section>
+            <section className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={currentPage === 1}
@@ -706,10 +706,10 @@ export const VendorOrdersView = () => {
               >
                 <ChevronRight size={16} />
               </button>
-            </div>
-          </div>
+            </section>
+          </section>
         )}
-      </div>
+      </section>
 
       {/* Order Details Modal */}
       {selectedOrderDetails &&
@@ -745,17 +745,17 @@ export const VendorOrdersView = () => {
             : [];
 
           return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-              <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                  <div>
+            <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+              <section className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-6">
+                <section className="flex items-center justify-between pb-4 border-b border-white/10">
+                  <section>
                     <span className="text-[10px] font-mono uppercase tracking-widest text-blue-400">
                       Detailed Invoice &amp; Summary
                     </span>
                     <h2 className="font-poppins font-bold text-xl text-white">
                       Order #{selectedOrderDetails.orderNumber}
                     </h2>
-                  </div>
+                  </section>
                   <button
                     type="button"
                     onClick={() => setSelectedOrderDetails(null)}
@@ -763,66 +763,66 @@ export const VendorOrdersView = () => {
                   >
                     <X size={18} />
                   </button>
-                </div>
+                </section>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-blue-950/10 border border-blue-500/20 font-mono text-xs">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400">
+                <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-blue-950/10 border border-blue-500/20 font-mono text-xs">
+                  <section className="flex items-center gap-3">
+                    <section className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400">
                       <Store size={16} />
-                    </div>
-                    <div>
+                    </section>
+                    <section>
                       <span className="text-[10px] text-gray-500 block uppercase">
                         Vendor Store
                       </span>
                       <span className="text-white font-bold">
                         {detailVendorStore}
                       </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400">
+                    </section>
+                  </section>
+                  <section className="flex items-center gap-3">
+                    <section className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400">
                       <Package size={16} />
-                    </div>
-                    <div>
+                    </section>
+                    <section>
                       <span className="text-[10px] text-gray-500 block uppercase">
                         Store Location
                       </span>
                       <span className="text-white font-bold">
                         {detailStoreAddress}
                       </span>
-                    </div>
-                  </div>
-                </div>
+                    </section>
+                  </section>
+                </section>
 
-                <div className="space-y-3">
+                <section className="space-y-3">
                   <h3 className="font-poppins font-semibold text-sm text-gray-300 uppercase tracking-wider">
                     Customer Information
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-white/2 border border-white/10 font-mono text-xs">
-                    <div className="flex items-center gap-2.5 text-gray-300">
+                  <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-white/2 border border-white/10 font-mono text-xs">
+                    <section className="flex items-center gap-2.5 text-gray-300">
                       <Mail size={14} className="text-blue-400 shrink-0" />
                       <span className="truncate">{detailCustEmail}</span>
-                    </div>
-                    <div className="flex items-center gap-2.5 text-gray-300">
+                    </section>
+                    <section className="flex items-center gap-2.5 text-gray-300">
                       <Phone size={14} className="text-emerald-400 shrink-0" />
                       <span>{detailCustPhone}</span>
-                    </div>
-                    <div className="flex items-center gap-2.5 text-gray-300 sm:col-span-2">
+                    </section>
+                    <section className="flex items-center gap-2.5 text-gray-300 sm:col-span-2">
                       <MapPin size={14} className="text-amber-400 shrink-0" />
                       <span>{detailShippingAddr}</span>
-                    </div>
-                  </div>
-                </div>
+                    </section>
+                  </section>
+                </section>
 
-                <div className="space-y-3">
+                <section className="space-y-3">
                   <h3 className="font-poppins font-semibold text-sm text-gray-300 uppercase tracking-wider">
                     Order Items ({orderItems.length})
                   </h3>
-                  <div className="rounded-2xl bg-white/2 border border-white/10 divide-y divide-white/5 font-mono text-xs">
+                  <section className="rounded-2xl bg-white/2 border border-white/10 sectionide-y sectionide-white/5 font-mono text-xs">
                     {orderItems.length === 0 ? (
-                      <div className="p-4 text-gray-500 text-center">
+                      <section className="p-4 text-gray-500 text-center">
                         No line-item details attached to this order.
-                      </div>
+                      </section>
                     ) : (
                       orderItems.map((item, idx) => {
                         const title =
@@ -834,68 +834,68 @@ export const VendorOrdersView = () => {
                           item.priceAtPurchase ?? item.price ?? 0,
                         );
                         return (
-                          <div
+                          <section
                             key={item.id || idx}
                             className="p-3.5 flex items-center justify-between gap-4"
                           >
-                            <div>
-                              <div className="text-white font-bold">{title}</div>
-                              <div className="text-[11px] text-gray-500">
+                            <section>
+                              <section className="text-white font-bold">{title}</section>
+                              <section className="text-[11px] text-gray-500">
                                 Qty: {qty} × RWF {unitPrice.toLocaleString()}
-                              </div>
-                            </div>
-                            <div className="text-blue-400 font-bold">
+                              </section>
+                            </section>
+                            <section className="text-blue-400 font-bold">
                               RWF {(qty * unitPrice).toLocaleString()}
-                            </div>
-                          </div>
+                            </section>
+                          </section>
                         );
                       })
                     )}
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="p-4 rounded-2xl bg-blue-950/20 border border-blue-500/20 font-mono text-xs space-y-2">
-                  <div className="flex justify-between text-gray-400">
+                <section className="p-4 rounded-2xl bg-blue-950/20 border border-blue-500/20 font-mono text-xs space-y-2">
+                  <section className="flex justify-between text-gray-400">
                     <span>Payment Method:</span>
                     <span className="text-white font-bold">
                       {getPaymentMethodLabel(selectedOrderDetails.paymentMethod)}
                     </span>
-                  </div>
-                  <div className="flex justify-between text-gray-400">
+                  </section>
+                  <section className="flex justify-between text-gray-400">
                     <span>Total Gross Amount:</span>
                     <span className="text-white font-bold">
                       RWF {totalAmt.toLocaleString()}
                     </span>
-                  </div>
-                  <div className="flex justify-between text-gray-400">
+                  </section>
+                  <section className="flex justify-between text-gray-400">
                     <span>
                       Platform Commission ({(commissionRate * 100).toFixed(0)}%):
                     </span>
                     <span className="text-amber-400">
                       RWF {commAmt.toLocaleString()}
                     </span>
-                  </div>
-                  <div className="flex justify-between text-gray-400">
+                  </section>
+                  <section className="flex justify-between text-gray-400">
                     <span>VAT Taxes:</span>
                     <span className="text-amber-400">
                       RWF {taxAmt.toLocaleString()}
                     </span>
-                  </div>
-                  <div className="flex justify-between text-gray-400">
+                  </section>
+                  <section className="flex justify-between text-gray-400">
                     <span>Shipping Cost:</span>
                     <span className="text-amber-400">
                       RWF {detailShippingFees.toLocaleString()}
                     </span>
-                  </div>
-                  <div className="flex justify-between text-gray-300 pt-2 border-t border-white/10 font-bold text-sm">
+                  </section>
+                  <section className="flex justify-between text-gray-300 pt-2 border-t border-white/10 font-bold text-sm">
                     <span>Vendor Net Payout:</span>
                     <span className="text-emerald-400">
                       RWF {netAmt.toLocaleString()}
                     </span>
-                  </div>
-                </div>
+                  </section>
+                </section>
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                <section className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
                   <button
                     type="button"
                     onClick={() => setSelectedOrderDetails(null)}
@@ -903,11 +903,11 @@ export const VendorOrdersView = () => {
                   >
                     Close
                   </button>
-                </div>
-              </div>
-            </div>
+                </section>
+              </section>
+            </section>
           );
         })()}
-    </div>
+    </section>
   );
 };

@@ -159,8 +159,8 @@ const MyOrders = () => {
 
   if (loading && safeOrders.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#050505] flex items-center justify-center font-poppins transition-colors duration-200">
-        <div className="flex flex-col items-center gap-4 p-8 rounded-3xl bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 shadow-lg">
+      <section className="min-h-screen bg-gray-50 dark:bg-[#050505] flex items-center justify-center font-poppins transition-colors duration-200">
+        <section className="flex flex-col items-center gap-4 p-8 rounded-3xl bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 shadow-lg">
           <Loader2
             className="animate-spin text-blue-600 dark:text-blue-500"
             size={42}
@@ -168,8 +168,8 @@ const MyOrders = () => {
           <p className="text-gray-600 dark:text-gray-300 text-sm font-semibold tracking-wide animate-pulse">
             Synchronizing Secure Purchase Ledger...
           </p>
-        </div>
-      </div>
+        </section>
+      </section>
     );
   }
 
@@ -185,14 +185,14 @@ const MyOrders = () => {
     null;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-white py-12 px-4 sm:px-6 font-poppins transition-colors duration-200">
-      <div className="max-w-5xl mx-auto space-y-8">
+    <section className="min-h-screen bg-gray-50 dark:bg-[#050505] text-gray-900 dark:text-white py-12 px-4 sm:px-6 font-poppins transition-colors duration-200">
+      <section className="max-w-5xl mx-auto space-y-8">
         {/* Header & Quick Stats Row */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-white/10 shadow-sm">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
+        <section className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-white/10 shadow-sm">
+          <section className="space-y-1">
+            <section className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
               <PackageOpen size={14} /> Order Command Center
-            </div>
+            </section>
             <h1 className="text-3xl font-black tracking-tight">
               Order Tracking &amp; History
             </h1>
@@ -200,9 +200,9 @@ const MyOrders = () => {
               Real-time multi-vendor fulfillment logs, payment clearances, and
               shipment telemetry.
             </p>
-          </div>
+          </section>
 
-          <div className="flex items-center gap-3">
+          <section className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleRefreshOrders}
@@ -222,52 +222,52 @@ const MyOrders = () => {
             >
               Shop More <ArrowRight size={14} />
             </Link>
-          </div>
-        </div>
+          </section>
+        </section>
 
         {/* Metrics Overview Cards */}
         {safeOrders.length > 0 && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white dark:bg-[#0a0a0a] p-5 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
+          <section className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <section className="bg-white dark:bg-[#0a0a0a] p-5 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
               <p className="text-[10px] uppercase font-bold tracking-widest text-gray-400">
                 Total Orders
               </p>
               <p className="text-2xl font-black mt-1 text-gray-900 dark:text-white">
                 {stats.totalCount}
               </p>
-            </div>
-            <div className="bg-white dark:bg-[#0a0a0a] p-5 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
+            </section>
+            <section className="bg-white dark:bg-[#0a0a0a] p-5 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
               <p className="text-[10px] uppercase font-bold tracking-widest text-amber-500">
                 Pending Review
               </p>
               <p className="text-2xl font-black mt-1 text-amber-600 dark:text-amber-400">
                 {stats.pendingCount}
               </p>
-            </div>
-            <div className="bg-white dark:bg-[#0a0a0a] p-5 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
+            </section>
+            <section className="bg-white dark:bg-[#0a0a0a] p-5 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
               <p className="text-[10px] uppercase font-bold tracking-widest text-blue-500">
                 Active / Shipped
               </p>
               <p className="text-2xl font-black mt-1 text-blue-600 dark:text-blue-400">
                 {stats.activeCount}
               </p>
-            </div>
-            <div className="bg-white dark:bg-[#0a0a0a] p-5 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
+            </section>
+            <section className="bg-white dark:bg-[#0a0a0a] p-5 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm">
               <p className="text-[10px] uppercase font-bold tracking-widest text-emerald-500">
                 Cleared / Done
               </p>
               <p className="text-2xl font-black mt-1 text-emerald-600 dark:text-emerald-400">
                 {stats.deliveredCount}
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
         )}
 
         {/* Search and Filters Advanced Bar */}
         {safeOrders.length > 0 && (
-          <div className="bg-white dark:bg-[#0a0a0a] p-4 sm:p-6 rounded-3xl border border-gray-200 dark:border-white/10 shadow-sm grid sm:grid-cols-12 gap-4">
+          <section className="bg-white dark:bg-[#0a0a0a] p-4 sm:p-6 rounded-3xl border border-gray-200 dark:border-white/10 shadow-sm grid sm:grid-cols-12 gap-4">
             {/* Search Input */}
-            <div className="sm:col-span-6 relative">
+            <section className="sm:col-span-6 relative">
               <Search
                 size={18}
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 pointer-events-none"
@@ -279,10 +279,10 @@ const MyOrders = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs sm:text-sm outline-none focus:border-blue-600 dark:focus:border-blue-500 transition-colors text-gray-900 dark:text-white placeholder:text-gray-400 font-medium"
               />
-            </div>
+            </section>
 
             {/* Status Filter */}
-            <div className="sm:col-span-3 relative">
+            <section className="sm:col-span-3 relative">
               <Filter
                 size={18}
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 pointer-events-none"
@@ -300,10 +300,10 @@ const MyOrders = () => {
                 <option value="SUCCESS">Success Clearance</option>
                 <option value="CANCELLED">Cancelled</option>
               </select>
-            </div>
+            </section>
 
             {/* Date Window Filter */}
-            <div className="sm:col-span-3 relative">
+            <section className="sm:col-span-3 relative">
               <Calendar
                 size={18}
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 pointer-events-none"
@@ -318,30 +318,30 @@ const MyOrders = () => {
                 <option value="90">Past 3 Months</option>
                 <option value="365">Past Year</option>
               </select>
-            </div>
-          </div>
+            </section>
+          </section>
         )}
 
         {/* Error Alert Box */}
         {error && (
-          <div className="p-5 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center gap-3 text-red-600 dark:text-red-400 shadow-sm">
+          <section className="p-5 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center gap-3 text-red-600 dark:text-red-400 shadow-sm">
             <AlertCircle size={22} className="shrink-0" />
-            <div className="text-sm">
+            <section className="text-sm">
               <p className="font-bold uppercase tracking-wider text-xs">
                 Connection Alert
               </p>
               <p>{error}</p>
-            </div>
-          </div>
+            </section>
+          </section>
         )}
 
         {/* Dynamic States & Order Cards Feed */}
         {safeOrders.length === 0 && !error ? (
-          <div className="text-center py-20 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-dashed border-gray-200 dark:border-white/10 p-8 shadow-sm space-y-4">
-            <div className="bg-blue-600/10 text-blue-600 dark:text-blue-500 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto">
+          <section className="text-center py-20 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-dashed border-gray-200 dark:border-white/10 p-8 shadow-sm space-y-4">
+            <section className="bg-blue-600/10 text-blue-600 dark:text-blue-500 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto">
               <ShoppingBag size={34} />
-            </div>
-            <div className="space-y-1 max-w-sm mx-auto">
+            </section>
+            <section className="space-y-1 max-w-sm mx-auto">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white">
                 No Purchase Records Found
               </h2>
@@ -349,16 +349,16 @@ const MyOrders = () => {
                 You haven&apos;t completed any checkouts on IngeniStore yet.
                 Explore our multi-vendor catalog to place your first order.
               </p>
-            </div>
+            </section>
             <Link
               to="/products"
               className="inline-flex items-center gap-2 mt-4 bg-blue-600 hover:bg-blue-500 text-white px-8 py-3.5 rounded-2xl font-bold uppercase tracking-wider text-xs transition-colors shadow-lg shadow-blue-600/20"
             >
               Browse Products <ArrowRight size={14} />
             </Link>
-          </div>
+          </section>
         ) : filteredOrders.length === 0 ? (
-          <div className="text-center py-16 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-gray-200 dark:border-white/10 shadow-sm space-y-2">
+          <section className="text-center py-16 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-gray-200 dark:border-white/10 shadow-sm space-y-2">
             <p className="text-gray-800 dark:text-gray-200 font-bold text-base">
               No matching orders found
             </p>
@@ -377,13 +377,13 @@ const MyOrders = () => {
             >
               Clear All Filters
             </button>
-          </div>
+          </section>
         ) : (
-          <div className="space-y-4">
+          <section className="space-y-4">
             {filteredOrders.map((order: Order) => (
-              <div key={order.id || order.orderNumber} className="relative">
+              <section key={order.id || order.orderNumber} className="relative">
                 <OrderCard order={order} />
-                <div className="px-6 pb-4 pt-1 bg-white dark:bg-[#0a0a0a] border-x border-b border-gray-200 dark:border-white/10 rounded-b-3xl -mt-3 flex items-center justify-end gap-3">
+                <section className="px-6 pb-4 pt-1 bg-white dark:bg-[#0a0a0a] border-x border-b border-gray-200 dark:border-white/10 rounded-b-3xl -mt-3 flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -396,19 +396,19 @@ const MyOrders = () => {
                   >
                     <CreditCard size={14} /> Upload / View Payment Proof
                   </button>
-                </div>
-              </div>
+                </section>
+              </section>
             ))}
-          </div>
+          </section>
         )}
 
         {/* Support Help Box for Order Inquiries */}
-        <div className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="p-3.5 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-500 shrink-0">
+        <section className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+          <section className="flex items-center gap-4">
+            <section className="p-3.5 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-500 shrink-0">
               <HelpCircle size={26} />
-            </div>
-            <div className="space-y-1">
+            </section>
+            <section className="space-y-1">
               <h3 className="font-bold text-gray-900 dark:text-white text-base">
                 Need Assistance with a Delivery or Payment?
               </h3>
@@ -416,10 +416,10 @@ const MyOrders = () => {
                 Our support team handles fulfillment delays, tracking disputes,
                 and payment verifications 24/7.
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
+          <section className="flex items-center gap-3 w-full md:w-auto shrink-0">
             <a
               href={`tel:${supportTeam.phone}`}
               className="flex-1 md:flex-initial px-4 py-3 rounded-2xl bg-gray-50 dark:bg-white/5 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 border border-gray-200 dark:border-white/10 transition flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
@@ -432,17 +432,17 @@ const MyOrders = () => {
             >
               <MessageCircle size={14} /> Email Us
             </a>
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
 
       {/* Payment Proof Modal integration */}
       {isPaymentProofModalOpen && selectedOrderForProof && (
-        <div
+        <section
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn"
           onClick={closeProofModal}
         >
-          <div
+          <section
             className="relative w-full max-w-lg bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-gray-800 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
@@ -456,7 +456,7 @@ const MyOrders = () => {
             </button>
 
             {(existingProofUrl || existingTransactionRef) && (
-              <div className="mx-6 mt-6 p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-500/20 text-xs space-y-1.5">
+              <section className="mx-6 mt-6 p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-500/20 text-xs space-y-1.5">
                 <p className="font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 text-[11px]">
                   Current Submitted Proof
                 </p>
@@ -475,10 +475,10 @@ const MyOrders = () => {
                     View Uploaded Proof <ExternalLink size={12} />
                   </a>
                 )}
-              </div>
+              </section>
             )}
 
-            <div className="p-2">
+            <section className="p-2">
               <PaymentProofUpload
                 orderId={selectedOrderForProof.id}
                 orderNumber={
@@ -489,11 +489,11 @@ const MyOrders = () => {
                   closeProofModal();
                 }}
               />
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
       )}
-    </div>
+    </section>
   );
 };
 

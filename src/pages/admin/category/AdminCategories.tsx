@@ -138,36 +138,36 @@ export default function AdminCategories() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white py-10 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto space-y-8">
+    <section className="min-h-screen bg-[#050505] text-white py-10 px-4 sm:px-6">
+      <section className="max-w-5xl mx-auto space-y-8">
         {/* HEADER */}
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-blue-400 mb-1.5">
+          <section>
+            <section className="flex items-center gap-2 text-blue-400 mb-1.5">
               <FolderTree size={16} />
               <span className="text-[10px] font-black uppercase tracking-[0.22em]">
                 Catalog Taxonomy
               </span>
-            </div>
+            </section>
             <h1 className="text-3xl font-black uppercase tracking-tight text-white">
               Categories
             </h1>
             <p className="text-sm text-gray-400 mt-1">
               Create, organize, and paginate marketplace product categories.
             </p>
-          </div>
+          </section>
 
-          <div className="flex items-center gap-3 bg-[#0a0a0a] border border-white/10 rounded-2xl px-4 py-2.5">
-            <div>
+          <section className="flex items-center gap-3 bg-[#0a0a0a] border border-white/10 rounded-2xl px-4 py-2.5">
+            <section>
               <p className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500">
                 Total Categories
               </p>
               <p className="text-lg font-mono font-bold text-white">
                 {Array.isArray(categories) ? categories.length : 0}
               </p>
-            </div>
-            <div className="h-7 w-px bg-white/10" />
-            <div>
+            </section>
+            <section className="h-7 w-px bg-white/10" />
+            <section>
               <p className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500">
                 Mode
               </p>
@@ -178,22 +178,22 @@ export default function AdminCategories() {
               >
                 {isEditing ? "Editing" : "Create"}
               </span>
-            </div>
-          </div>
+            </section>
+          </section>
         </header>
 
         {/* FORM CONTAINER */}
         <section className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
-          <div className="flex items-center justify-between gap-4 mb-6">
+          <section className="flex items-center justify-between gap-4 mb-6">
             <h2 className="text-lg font-bold flex items-center gap-3 text-white">
               {isEditing ? (
-                <div className="p-2.5 rounded-xl bg-blue-600/15 text-blue-400 border border-blue-500/20">
+                <section className="p-2.5 rounded-xl bg-blue-600/15 text-blue-400 border border-blue-500/20">
                   <Edit3 size={18} />
-                </div>
+                </section>
               ) : (
-                <div className="p-2.5 rounded-xl bg-emerald-600/15 text-emerald-400 border border-emerald-500/20">
+                <section className="p-2.5 rounded-xl bg-emerald-600/15 text-emerald-400 border border-emerald-500/20">
                   <Plus size={18} />
-                </div>
+                </section>
               )}
               <span>{isEditing ? "Edit Existing Category" : "Create New Category"}</span>
             </h2>
@@ -203,7 +203,7 @@ export default function AdminCategories() {
                 Editing Mode Active
               </span>
             )}
-          </div>
+          </section>
 
           <CategoryForm
             categories={Array.isArray(categories) ? categories : []}
@@ -217,7 +217,7 @@ export default function AdminCategories() {
 
         {/* SEARCH, SORT & PAGE SIZE TOOLBAR */}
         <section className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#0a0a0a] border border-white/10 rounded-2xl p-3.5">
-          <div className="relative flex-1">
+          <section className="relative flex-1">
             <Search
               size={16}
               className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500"
@@ -232,9 +232,9 @@ export default function AdminCategories() {
               placeholder="Search categories by name, slug, or parent..."
               className="w-full bg-[#050505] border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-gray-600 outline-none focus:border-blue-500/40 transition"
             />
-          </div>
+          </section>
 
-          <div className="flex items-center gap-2.5">
+          <section className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={cycleSortMode}
@@ -276,20 +276,20 @@ export default function AdminCategories() {
                 </option>
               </select>
             </label>
-          </div>
+          </section>
         </section>
 
         {/* TABLE & PAGINATION CONTAINER */}
         <section className="bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden shadow-xl">
           {loading ? (
-            <div className="p-20 flex flex-col items-center justify-center text-gray-500">
+            <section className="p-20 flex flex-col items-center justify-center text-gray-500">
               <Loader2 className="animate-spin mb-3 text-blue-500" size={38} />
               <p className="text-xs font-mono uppercase tracking-widest">
                 Syncing with server...
               </p>
-            </div>
+            </section>
           ) : paginatedCategories.length === 0 ? (
-            <div className="p-16 text-center space-y-2">
+            <section className="p-16 text-center space-y-2">
               <p className="text-sm font-semibold text-gray-300">
                 No matching categories found
               </p>
@@ -310,7 +310,7 @@ export default function AdminCategories() {
                   Reset Search
                 </button>
               )}
-            </div>
+            </section>
           ) : (
             <CategoryTable
               categories={paginatedCategories}
@@ -321,7 +321,7 @@ export default function AdminCategories() {
           )}
 
           {/* PAGINATION BAR */}
-          <div className="px-6 py-4 bg-[#070707] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <section className="px-6 py-4 bg-[#070707] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs font-mono text-gray-400">
               Showing{" "}
               <span className="text-white font-bold">{startItem}</span>–
@@ -330,7 +330,7 @@ export default function AdminCategories() {
               {totalFiltered === 1 ? "category" : "categories"}
             </p>
 
-            <div className="flex items-center gap-1.5">
+            <section className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setCurrentPage(1)}
@@ -352,7 +352,7 @@ export default function AdminCategories() {
                 <span className="hidden sm:inline">Prev</span>
               </button>
 
-              <div className="flex items-center gap-1 mx-1">
+              <section className="flex items-center gap-1 mx-1">
                 {pageNumbers.map((page, idx) =>
                   page === "..." ? (
                     <span
@@ -378,7 +378,7 @@ export default function AdminCategories() {
                     </button>
                   ),
                 )}
-              </div>
+              </section>
 
               <button
                 type="button"
@@ -402,10 +402,10 @@ export default function AdminCategories() {
               >
                 <ChevronsRight size={15} />
               </button>
-            </div>
-          </div>
+            </section>
+          </section>
         </section>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 }

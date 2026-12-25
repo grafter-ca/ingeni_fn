@@ -193,17 +193,17 @@ const GlobalConfig = () => {
 
   if (loading) {
     return (
-      <div className="py-20 flex items-center justify-center gap-3 text-xs font-mono uppercase tracking-widest text-gray-500">
+      <section className="py-20 flex items-center justify-center gap-3 text-xs font-mono uppercase tracking-widest text-gray-500">
         <Loader2 size={16} className="animate-spin text-blue-500" /> Loading
         live configuration...
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="max-w-4xl space-y-8 animate-in fade-in duration-500">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+    <section className="max-w-4xl space-y-8 animate-in fade-in duration-500">
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section>
           <h2 className="text-2xl font-bold tracking-tighter text-white">
             SYSTEM CONFIGURATION
           </h2>
@@ -211,7 +211,7 @@ const GlobalConfig = () => {
             Manage live platform variables and security overrides via
             cookie-authenticated API.
           </p>
-        </div>
+        </section>
 
         <button
           type="button"
@@ -222,16 +222,16 @@ const GlobalConfig = () => {
           <RefreshCcw size={14} className={loading ? "animate-spin" : ""} />
           Reload State
         </button>
-      </div>
+      </section>
 
       {syncError && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono flex items-center gap-2.5">
+        <section className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono flex items-center gap-2.5">
           <AlertTriangle size={16} className="shrink-0" />
           <span>{syncError}</span>
-        </div>
+        </section>
       )}
 
-      <div className="space-y-4">
+      <section className="space-y-4">
         <ConfigItem
           title="Maintenance Override"
           desc="Restrict incoming traffic while performing system maintenance."
@@ -253,10 +253,10 @@ const GlobalConfig = () => {
           active={configs.notifications}
           onClick={() => toggleConfig("notifications")}
         />
-      </div>
+      </section>
 
-      <div className="pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-xs font-mono">
+      <section className="pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
+        <section className="flex items-center gap-2 text-xs font-mono">
           {isDirty ? (
             <span className="text-amber-400">
               Unsaved changes pending commit
@@ -266,9 +266,9 @@ const GlobalConfig = () => {
               <CheckCircle2 size={14} /> Synced with server
             </span>
           )}
-        </div>
+        </section>
 
-        <div className="flex items-center gap-3">
+        <section className="flex items-center gap-3">
           {isDirty && (
             <button
               type="button"
@@ -293,9 +293,9 @@ const GlobalConfig = () => {
             )}
             {saving ? "Saving..." : "Commit Changes"}
           </button>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };
 
@@ -321,17 +321,17 @@ const ConfigItem = ({
     onClick={onClick}
     className="w-full text-left flex items-center justify-between p-6 bg-[#0a0a0a] border border-white/5 rounded-3xl hover:border-white/10 transition-colors cursor-pointer select-none"
   >
-    <div className="flex items-center gap-5">
-      <div className="p-4 bg-white/5 rounded-2xl text-blue-500 border border-white/5">
+    <section className="flex items-center gap-5">
+      <section className="p-4 bg-white/5 rounded-2xl text-blue-500 border border-white/5">
         {icon}
-      </div>
-      <div>
+      </section>
+      <section>
         <p className="text-sm font-bold text-white uppercase tracking-tight">
           {title}
         </p>
         <p className="text-xs text-gray-500 font-medium mt-0.5">{desc}</p>
-      </div>
-    </div>
+      </section>
+    </section>
     <span
       aria-hidden="true"
       className={`w-14 h-8 rounded-full p-1 transition-colors border shrink-0 flex items-center ${

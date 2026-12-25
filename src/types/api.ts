@@ -1,4 +1,27 @@
 // src/types/api.ts
+export type ApiCategory = {
+  id: string;
+  name: string;
+  image: string;
+  imageUrl?: string;
+  description?: string;
+  itemCount?: number;
+  productsCount?: number;
+};
+
+export type ApiVendor = {
+  id: string;
+  storeName: string;
+  email?: string;
+  userId?: string;
+  description?: string | null;
+  businessDescription?: string | null;
+  address?: string | null;
+  phone?: string | null;
+  logoUrl?: string | null;
+  image?: string | null;
+  isActive?: boolean;
+};
 
 export type ProductFormData = {
   title: string;
@@ -43,29 +66,7 @@ export type ApiProduct = {
   updatedAt?: string;
 };
 
-export type ApiCategory = {
-  id: string;
-  name: string;
-  image: string;
-  imageUrl?: string;
-  description?: string;
-  itemCount?: number;
-  productsCount?: number;
-};
 
-export type ApiVendor = {
-  id: string;
-  storeName: string;
-  email?: string;
-  userId?: string;
-  description?: string | null;
-  businessDescription?: string | null;
-  address?: string | null;
-  phone?: string | null;
-  logoUrl?: string | null;
-  image?: string | null;
-  isActive?: boolean;
-};
 
 export type UserRole = "user" | "admin" | "vendor";
 
@@ -163,7 +164,7 @@ export type PaymentMethod =
   | "CASH_ON_DELIVERY"
   | "WORKFORCE_WALLET";
 
-// Individual Item in an Order
+// Insectionidual Item in an Order
 export interface OrderItem {
   id: string;
   orderId: string;

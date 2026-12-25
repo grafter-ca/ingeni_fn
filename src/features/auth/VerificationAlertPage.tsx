@@ -11,12 +11,12 @@ const VerificationAlertPage = ({ formData }: VerificationProps) => {
   const navigate = useNavigate();
 
   return (
-    <div className="w-full max-w-md mx-auto bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 flex flex-col items-center text-center gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto transition-colors">
-      <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+    <section className="w-full max-w-md mx-auto bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 flex flex-col items-center text-center gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto transition-colors">
+      <section className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
         <MailCheck size={32} />
-      </div>
+      </section>
 
-      <div className="space-y-2">
+      <section className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
           Check your email
         </h1>
@@ -27,9 +27,9 @@ const VerificationAlertPage = ({ formData }: VerificationProps) => {
           </span>
           . Please verify your inbox to activate your Ingeni Market account.
         </p>
-      </div>
+      </section>
 
-      <div className="w-full pt-4 border-t border-zinc-100 dark:border-white/10">
+      <section className="w-full pt-4 border-t border-zinc-100 dark:border-white/10">
         <button
           type="button"
           onClick={() => navigate("/login")}
@@ -38,8 +38,8 @@ const VerificationAlertPage = ({ formData }: VerificationProps) => {
           <span>Proceed to Sign In</span>
           <ArrowRight size={16} />
         </button>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };
 

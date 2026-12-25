@@ -383,15 +383,15 @@ export default function ProductDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#050505] flex items-center justify-center transition-colors">
-        <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-      </div>
+      <section className="min-h-screen bg-white dark:bg-[#050505] flex items-center justify-center transition-colors">
+        <section className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      </section>
     );
   }
 
   if (error || !product) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#050505] flex flex-col items-center justify-center gap-4 font-mono transition-colors p-6 text-center">
+      <section className="min-h-screen bg-white dark:bg-[#050505] flex flex-col items-center justify-center gap-4 font-mono transition-colors p-6 text-center">
         <AlertTriangle size={32} className="text-amber-500" />
         <p className="text-zinc-500 dark:text-gray-400 text-sm uppercase tracking-widest">
           {error || "Asset tracking node unallocated"}
@@ -403,12 +403,12 @@ export default function ProductDetail() {
           onClick={() => navigate("/products")}
           className="py-4"
         />
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050505] text-zinc-900 dark:text-gray-100 font-sans selection:bg-blue-500/30 transition-colors">
+    <section className="min-h-screen bg-white dark:bg-[#050505] text-zinc-900 dark:text-gray-100 font-sans selection:bg-blue-500/30 transition-colors">
       {/* Auth Prompt Modal */}
       <AuthPromptModal
         isOpen={isAuthModalOpen}
@@ -417,8 +417,8 @@ export default function ProductDetail() {
 
       {/* Checkout Modal */}
       {isCheckoutOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#0b0b0b] border border-zinc-200 dark:border-white/10 w-full max-w-sm p-8 rounded-3xl shadow-2xl relative transition-colors">
+        <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm">
+          <section className="bg-white dark:bg-[#0b0b0b] border border-zinc-200 dark:border-white/10 w-full max-w-sm p-8 rounded-3xl shadow-2xl relative transition-colors">
             <button
               type="button"
               onClick={() => setIsCheckoutOpen(false)}
@@ -428,16 +428,16 @@ export default function ProductDetail() {
             </button>
 
             <form onSubmit={handleExecuteCheckout} className="space-y-5">
-              <div>
+              <section>
                 <h2 className="text-lg font-black tracking-tight uppercase font-mono text-zinc-900 dark:text-white">
                   Direct Checkout
                 </h2>
                 <p className="text-zinc-500 dark:text-gray-400 text-xs mt-1 leading-normal">
                   Provide contact points below to receive delivery updates.
                 </p>
-              </div>
+              </section>
 
-              <div className="space-y-3">
+              <section className="space-y-3">
                 <input
                   type="email"
                   required
@@ -455,7 +455,7 @@ export default function ProductDetail() {
                   onChange={(e) => setGuestPhone(e.target.value)}
                   className="w-full bg-zinc-50 dark:bg-[#050505] border border-zinc-300 dark:border-white/10 rounded-xl px-4 py-3 text-sm outline-none text-zinc-900 dark:text-white focus:border-blue-500 transition-colors"
                 />
-              </div>
+              </section>
 
               <button
                 type="submit"
@@ -464,13 +464,13 @@ export default function ProductDetail() {
                 Execute Transaction
               </button>
             </form>
-          </div>
-        </div>
+          </section>
+        </section>
       )}
 
       {/* Navbar */}
       <nav className="sticky top-0 z-40 bg-white/80 dark:bg-[#050505]/80 backdrop-blur-md border-b border-zinc-200 dark:border-white/10 px-6 py-4 transition-colors">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <section className="max-w-7xl mx-auto flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate("/products")}
@@ -483,7 +483,7 @@ export default function ProductDetail() {
             <span>Back to Catalog</span>
           </button>
 
-          <div className="flex items-center gap-4">
+          <section className="flex items-center gap-4">
             <button
               type="button"
               onClick={handleShare}
@@ -499,15 +499,15 @@ export default function ProductDetail() {
               onToggle={handleWishlistToggle}
               size={18}
             />
-          </div>
-        </div>
+          </section>
+        </section>
       </nav>
 
       <main className="max-w-7xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Gallery Section */}
-          <div className="lg:col-span-7 space-y-4 lg:sticky lg:top-24">
-            <div className="relative aspect-square bg-zinc-100 dark:bg-[#0b0b0b] overflow-hidden rounded-3xl border border-zinc-200 dark:border-white/10 group transition-colors shadow-sm">
+          <section className="lg:col-span-7 space-y-4 lg:sticky lg:top-24">
+            <section className="relative aspect-square bg-zinc-100 dark:bg-[#0b0b0b] overflow-hidden rounded-3xl border border-zinc-200 dark:border-white/10 group transition-colors shadow-sm">
               <img
                 src={currentImage}
                 alt={product.title || "Product image"}
@@ -515,7 +515,7 @@ export default function ProductDetail() {
               />
 
               {images.length > 1 && (
-                <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between pointer-events-none">
+                <section className="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between pointer-events-none">
                   <button
                     type="button"
                     onClick={handlePrevImage}
@@ -531,13 +531,13 @@ export default function ProductDetail() {
                   >
                     <ChevronRight size={18} />
                   </button>
-                </div>
+                </section>
               )}
-            </div>
+            </section>
 
             {/* Thumbnails */}
             {images.length > 1 && (
-              <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+              <section className="flex gap-3 overflow-x-auto no-scrollbar pb-2">
                 {images.map((img, i) => (
                   <button
                     type="button"
@@ -556,19 +556,19 @@ export default function ProductDetail() {
                     />
                   </button>
                 ))}
-              </div>
+              </section>
             )}
-          </div>
+          </section>
 
           {/* Product Details Section */}
-          <div className="lg:col-span-5 space-y-8">
+          <section className="lg:col-span-5 space-y-8">
             <section className="space-y-4">
-              <div className="flex items-center gap-3">
+              <section className="flex items-center gap-3">
                 <span className="px-3 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[9px] font-black uppercase tracking-[0.2em] rounded-full border border-blue-500/20">
                   {product.category?.name || "Premium Node"}
                 </span>
 
-                <div className="flex items-center gap-1 text-amber-500 ml-auto text-xs font-bold bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
+                <section className="flex items-center gap-1 text-amber-500 ml-auto text-xs font-bold bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
                   <Star size={12} fill="currentColor" />
                   <span>
                     {calculatedAverageRating > 0
@@ -580,21 +580,21 @@ export default function ProductDetail() {
                       ({reviews.length})
                     </span>
                   )}
-                </div>
-              </div>
+                </section>
+              </section>
 
               <h1 className="text-3xl lg:text-4xl font-black tracking-tight uppercase text-zinc-900 dark:text-white">
                 {product.title}
               </h1>
 
-              <div className="flex items-baseline gap-4 border-b border-zinc-200 dark:border-white/10 pb-6 transition-colors">
+              <section className="flex items-baseline gap-4 border-b border-zinc-200 dark:border-white/10 pb-6 transition-colors">
                 <span className="text-4xl font-light text-zinc-900 dark:text-white">
                   RWF {parsedPrice.toFixed(2)}
                 </span>
                 <span className="text-zinc-400 dark:text-gray-500 line-through text-lg">
                   RF {(parsedPrice * 1.25).toFixed(0)}
                 </span>
-              </div>
+              </section>
 
               <p className="text-zinc-600 dark:text-gray-300 text-sm leading-relaxed">
                 {product.description ||
@@ -603,33 +603,33 @@ export default function ProductDetail() {
             </section>
 
             {/* Vendor Card + Contact Info */}
-            <div className="bg-zinc-50 dark:bg-[#0b0b0b] border border-zinc-200 dark:border-white/10 rounded-3xl p-5 space-y-4 transition-colors shadow-sm">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+            <section className="bg-zinc-50 dark:bg-[#0b0b0b] border border-zinc-200 dark:border-white/10 rounded-3xl p-5 space-y-4 transition-colors shadow-sm">
+              <section className="flex items-center gap-3">
+                <section className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <Store
                     size={20}
                     className="text-blue-600 dark:text-blue-400"
                   />
-                </div>
+                </section>
 
-                <div>
+                <section>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-400 dark:text-gray-400 font-bold">
                     Vendor Node
                   </p>
                   <h3 className="text-lg font-black text-zinc-900 dark:text-white">
                     {product.vendor?.storeName || "Independent Vendor"}
                   </h3>
-                </div>
-              </div>
+                </section>
+              </section>
 
               {/* Vendor Contact Details */}
-              <div className="bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 rounded-2xl p-3.5 space-y-2.5 transition-colors">
+              <section className="bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 rounded-2xl p-3.5 space-y-2.5 transition-colors">
                 <p className="text-[9px] uppercase text-zinc-400 dark:text-gray-400 font-bold tracking-wider">
                   Vendor Contact Information
                 </p>
 
                 {vendorContact.phone ? (
-                  <div className="flex items-center justify-between gap-2 text-xs">
+                  <section className="flex items-center justify-between gap-2 text-xs">
                     <a
                       href={`tel:${vendorContact.phone}`}
                       className="flex items-center gap-2 text-zinc-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 font-mono truncate transition-colors"
@@ -651,11 +651,11 @@ export default function ProductDetail() {
                         <Copy size={12} />
                       )}
                     </button>
-                  </div>
+                  </section>
                 ) : null}
 
                 {vendorContact.email ? (
-                  <div className="flex items-center justify-between gap-2 text-xs">
+                  <section className="flex items-center justify-between gap-2 text-xs">
                     <a
                       href={`mailto:${vendorContact.email}`}
                       className="flex items-center gap-2 text-zinc-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 font-mono truncate transition-colors"
@@ -677,14 +677,14 @@ export default function ProductDetail() {
                         <Copy size={12} />
                       )}
                     </button>
-                  </div>
+                  </section>
                 ) : null}
 
                 {vendorContact.location ? (
-                  <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-gray-300 font-mono">
+                  <section className="flex items-center gap-2 text-xs text-zinc-600 dark:text-gray-300 font-mono">
                     <MapPin size={13} className="text-emerald-500 shrink-0" />
                     <span className="truncate">{vendorContact.location}</span>
-                  </div>
+                  </section>
                 ) : null}
 
                 {!vendorContact.phone &&
@@ -694,11 +694,11 @@ export default function ProductDetail() {
                       Contact details available via storefront support.
                     </p>
                   )}
-              </div>
+              </section>
 
               {/* Shipping Information */}
-              <div className="bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 rounded-2xl p-3.5 space-y-2 transition-colors">
-                <div className="flex items-center justify-between gap-2">
+              <section className="bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 rounded-2xl p-3.5 space-y-2 transition-colors">
+                <section className="flex items-center justify-between gap-2">
                   <p className="text-[9px] uppercase text-zinc-400 dark:text-gray-400 font-bold tracking-wider flex items-center gap-1.5">
                     <Truck size={12} className="text-blue-500" />
                     <span>Shipping Information</span>
@@ -706,47 +706,47 @@ export default function ProductDetail() {
                   <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
                     {shippingInfo.feeLabel}
                   </span>
-                </div>
+                </section>
 
-                <div className="flex items-center gap-2 text-xs text-zinc-700 dark:text-gray-200 font-mono">
+                <section className="flex items-center gap-2 text-xs text-zinc-700 dark:text-gray-200 font-mono">
                   <Clock size={13} className="text-blue-500 shrink-0" />
                   <span>Est. Delivery: {shippingInfo.estimatedDelivery}</span>
-                </div>
+                </section>
 
-                <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-gray-300 font-mono">
+                <section className="flex items-center gap-2 text-xs text-zinc-600 dark:text-gray-300 font-mono">
                   <MapPin size={13} className="text-amber-500 shrink-0" />
                   <span className="truncate">
                     Dispatches from: {shippingInfo.dispatchOrigin}
                   </span>
-                </div>
+                </section>
 
                 <p className="text-[11px] text-zinc-500 dark:text-gray-400 leading-relaxed pt-0.5">
                   {shippingInfo.notes}
                 </p>
-              </div>
+              </section>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 rounded-2xl p-3 transition-colors">
+              <section className="grid grid-cols-2 gap-3">
+                <section className="bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 rounded-2xl p-3 transition-colors">
                   <p className="text-[9px] uppercase text-zinc-400 dark:text-gray-400 font-bold tracking-wider">
                     Inventory
                   </p>
                   <p className="text-sm font-black text-zinc-900 dark:text-white mt-1">
                     {product.stock ?? 0} Units
                   </p>
-                </div>
+                </section>
 
-                <div className="bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 rounded-2xl p-3 transition-colors">
+                <section className="bg-white dark:bg-[#050505] border border-zinc-200 dark:border-white/10 rounded-2xl p-3 transition-colors">
                   <p className="text-[9px] uppercase text-zinc-400 dark:text-gray-400 font-bold tracking-wider">
                     Vendor Status
                   </p>
                   <p className="text-sm font-black text-emerald-600 dark:text-emerald-400 mt-1">
                     Active
                   </p>
-                </div>
-              </div>
+                </section>
+              </section>
 
               {/* Quantity Selection */}
-              <div className="flex items-center justify-between pt-2">
+              <section className="flex items-center justify-between pt-2">
                 <span className="text-xs font-semibold text-zinc-500 dark:text-gray-400 uppercase tracking-wider">
                   Quantity
                 </span>
@@ -757,9 +757,9 @@ export default function ProductDetail() {
                   min={1}
                   max={Math.max(1, product.stock ?? 1)}
                 />
-              </div>
+              </section>
 
-              <div className="pt-4 border-t border-zinc-200 dark:border-white/10 space-y-3 transition-colors">
+              <section className="pt-4 border-t border-zinc-200 dark:border-white/10 space-y-3 transition-colors">
                 <Button
                   label={added ? "Added to Cart" : "Add to Cart"}
                   icon={added ? Check : ShoppingCart}
@@ -778,71 +778,71 @@ export default function ProductDetail() {
                   onClick={() => navigate("/products")}
                   className="w-full py-4 flex items-center justify-center bg-transparent border border-zinc-300 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/20 text-zinc-700 dark:text-gray-300 hover:text-zinc-900 dark:hover:text-white rounded-2xl text-xs font-bold uppercase tracking-widest cursor-pointer transition-colors"
                 />
-              </div>
-            </div>
+              </section>
+            </section>
 
             {/* Guarantees */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <motion.div
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <motion.section
                 whileHover={{ y: -5 }}
                 className="bg-zinc-50 dark:bg-[#0b0b0b] border border-zinc-200 dark:border-white/10 rounded-3xl p-5 flex items-center gap-4 transition-colors shadow-sm"
               >
-                <div className="w-12 h-12 shrink-0 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                <section className="w-12 h-12 shrink-0 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
                   <Check
                     size={20}
                     className="text-emerald-600 dark:text-emerald-400"
                   />
-                </div>
-                <div>
+                </section>
+                <section>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 font-bold">
                     Trusted Node
                   </p>
                   <h3 className="text-sm font-black text-emerald-700 dark:text-emerald-300">
                     Quality Assured
                   </h3>
-                </div>
-              </motion.div>
+                </section>
+              </motion.section>
 
-              <motion.div
+              <motion.section
                 whileHover={{ y: -5 }}
                 className="bg-zinc-50 dark:bg-[#0b0b0b] border border-zinc-200 dark:border-white/10 rounded-3xl p-5 flex items-center gap-4 transition-colors shadow-sm"
               >
-                <div className="w-12 h-12 shrink-0 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+                <section className="w-12 h-12 shrink-0 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <Shield
                     size={20}
                     className="text-blue-600 dark:text-blue-400"
                   />
-                </div>
-                <div>
+                </section>
+                <section>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400 font-bold">
                     Secure Node
                   </p>
                   <h3 className="text-sm font-black text-blue-700 dark:text-blue-300">
                     Verified Transit
                   </h3>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
+                </section>
+              </motion.section>
+            </section>
+          </section>
+        </section>
 
         {/* Reviews Section */}
         {!isReviewsLoading ? (
-          <div className="mt-16 border-t border-zinc-200 dark:border-white/10 pt-12 transition-colors">
+          <section className="mt-16 border-t border-zinc-200 dark:border-white/10 pt-12 transition-colors">
             <ProductReviews
               productId={String(product.id)}
               reviews={reviews}
               onAddReview={handleAddReview}
               averageRating={calculatedAverageRating}
             />
-          </div>
+          </section>
         ) : (
-          <div className="mt-16 border-t border-zinc-200 dark:border-white/10 pt-12 flex flex-col items-center justify-center">
-            <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+          <section className="mt-16 border-t border-zinc-200 dark:border-white/10 pt-12 flex flex-col items-center justify-center">
+            <section className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
             <p className="text-zinc-500 dark:text-gray-400 text-sm mt-2">
               Loading reviews...
             </p>
-          </div>
+          </section>
         )}
 
         {/* Suggested Alternatives */}
@@ -850,11 +850,11 @@ export default function ProductDetail() {
           <h2 className="text-xl font-black uppercase tracking-widest mb-8 text-zinc-900 dark:text-white">
             Suggested Alternatives
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+          <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {suggestedProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
-          </div>
+          </section>
           {suggestedProducts.length === 0 && (
             <p className="text-zinc-500 dark:text-gray-400 border border-zinc-200 dark:border-white/10 rounded-3xl p-5 flex items-center justify-center transition-colors shadow-sm text-sm">
               No suggested alternatives available at the moment.
@@ -862,6 +862,6 @@ export default function ProductDetail() {
           )}
         </section>
       </main>
-    </div>
+    </section>
   );
 }

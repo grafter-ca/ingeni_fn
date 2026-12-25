@@ -329,16 +329,16 @@ const UserManagementPage = () => {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-700">
+    <section className="space-y-8 animate-in fade-in duration-700">
       {/* Header Cluster */}
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-2 mb-2 text-blue-500">
+        <section>
+          <section className="flex items-center gap-2 mb-2 text-blue-500">
             <UserCog size={16} />
             <span className="text-[10px] font-black uppercase tracking-[0.2em]">
               Security Protocol
             </span>
-          </div>
+          </section>
           <h1 className="text-3xl font-bold tracking-tighter text-white uppercase">
             User Registry
           </h1>
@@ -346,17 +346,17 @@ const UserManagementPage = () => {
             Live database identities, active cookie sessions, and authentication
             records.
           </p>
-        </div>
+        </section>
 
-        <div className="flex items-center gap-4 bg-[#0a0a0a] border border-white/5 p-2 rounded-2xl shadow-inner">
-          <div className="px-4 py-2 border-r border-white/5">
+        <section className="flex items-center gap-4 bg-[#0a0a0a] border border-white/5 p-2 rounded-2xl shadow-inner">
+          <section className="px-4 py-2 border-r border-white/5">
             <p className="text-[9px] text-gray-600 font-black uppercase tracking-[0.2em]">
               Population
             </p>
             <p className="text-xl font-mono font-bold text-blue-500">
               {total.toLocaleString()}
             </p>
-          </div>
+          </section>
 
           {/* Clickable Live Users Card -> Opens Live Presence & Location Chart Modal */}
           <button
@@ -390,12 +390,12 @@ const UserManagementPage = () => {
           >
             <RefreshCw size={18} className={loading ? "animate-spin" : ""} />
           </button>
-        </div>
+        </section>
       </header>
 
       {/* Control Interface */}
       <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="md:col-span-2 relative group">
+        <section className="md:col-span-2 relative group">
           <Search
             className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-600 group-focus-within:text-blue-500 transition-colors"
             size={18}
@@ -413,7 +413,7 @@ const UserManagementPage = () => {
               }));
             }}
           />
-        </div>
+        </section>
 
         <select
           value={query.searchField}
@@ -450,7 +450,7 @@ const UserManagementPage = () => {
       </section>
 
       {/* Main Table Container */}
-      <div className="bg-[#0a0a0a] border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl">
+      <section className="bg-[#0a0a0a] border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl">
         <UserTable
           users={enrichedUsers}
           loading={loading}
@@ -464,21 +464,21 @@ const UserManagementPage = () => {
           onPageChange={handlePageChange}
           isLoading={loading}
         />
-      </div>
+      </section>
 
       {/* Live Users & Location Chart Modal */}
       {liveModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div
+        <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+          <section
             className="absolute inset-0"
             onClick={() => setLiveModalOpen(false)}
           />
 
-          <div className="relative z-10 w-full max-w-4xl bg-[#0a0a0a] border border-white/10 rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
-            <div className="p-6 border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-3">
+          <section className="relative z-10 w-full max-w-4xl bg-[#0a0a0a] border border-white/10 rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+            <section className="p-6 border-b border-white/10 flex items-center justify-between">
+              <section className="flex items-center gap-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <div>
+                <section>
                   <h3 className="text-lg font-bold text-white uppercase tracking-tight">
                     Live Users &amp; Session Locations
                   </h3>
@@ -486,10 +486,10 @@ const UserManagementPage = () => {
                     {liveUsersCount} live user(s) across {liveSessionsCount}{" "}
                     active session(s)
                   </p>
-                </div>
-              </div>
+                </section>
+              </section>
 
-              <div className="flex items-center gap-2">
+              <section className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -507,30 +507,30 @@ const UserManagementPage = () => {
                 >
                   <X size={16} />
                 </button>
-              </div>
-            </div>
+              </section>
+            </section>
 
-            <div className="p-6 overflow-y-auto space-y-6">
+            <section className="p-6 overflow-y-auto space-y-6">
               {sessionEndpointNote && (
-                <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">
+                <section className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">
                   {sessionEndpointNote}
-                </div>
+                </section>
               )}
 
               {liveList.length === 0 ? (
-                <div className="py-12 text-center text-gray-500 text-sm">
+                <section className="py-12 text-center text-gray-500 text-sm">
                   No active sessions returned by the live session query.
-                </div>
+                </section>
               ) : (
                 <>
                   {/* Charts Row */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-black/40 border border-white/5 rounded-2xl p-4">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+                  <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <section className="bg-black/40 border border-white/5 rounded-2xl p-4">
+                      <section className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
                         <Globe size={14} className="text-emerald-400" />
                         Live Users by Location
-                      </div>
-                      <div className="h-52 w-full">
+                      </section>
+                      <section className="h-52 w-full">
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={locationChartData}>
                             <CartesianGrid
@@ -565,15 +565,15 @@ const UserManagementPage = () => {
                             />
                           </BarChart>
                         </ResponsiveContainer>
-                      </div>
-                    </div>
+                      </section>
+                    </section>
 
-                    <div className="bg-black/40 border border-white/5 rounded-2xl p-4">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+                    <section className="bg-black/40 border border-white/5 rounded-2xl p-4">
+                      <section className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
                         <Radio size={14} className="text-blue-400" />
                         Sessions per Live User
-                      </div>
-                      <div className="h-52 w-full">
+                      </section>
+                      <section className="h-52 w-full">
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={userSessionChartData}>
                             <CartesianGrid
@@ -608,16 +608,16 @@ const UserManagementPage = () => {
                             />
                           </BarChart>
                         </ResponsiveContainer>
-                      </div>
-                    </div>
-                  </div>
+                      </section>
+                    </section>
+                  </section>
 
                   {/* Live Users List */}
-                  <div className="space-y-2.5">
+                  <section className="space-y-2.5">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">
                       Currently Live Identities ({liveList.length})
                     </h4>
-                    <div className="divide-y divide-white/5 border border-white/5 rounded-2xl bg-black/30">
+                    <section className="sectionide-y sectionide-white/5 border border-white/5 rounded-2xl bg-black/30">
                       {liveList.map((item) => {
                         const matched = users.find((u) => u.id === item.userId);
                         const displayName =
@@ -626,23 +626,23 @@ const UserManagementPage = () => {
                           item.email || matched?.email || item.userId;
 
                         return (
-                          <div
+                          <section
                             key={item.userId}
                             className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                           >
-                            <div className="flex items-center gap-3">
+                            <section className="flex items-center gap-3">
                               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
-                              <div>
+                              <section>
                                 <p className="font-bold text-white">
                                   {displayName}
                                 </p>
                                 <p className="text-[11px] text-gray-500 font-mono">
                                   {displayEmail}
                                 </p>
-                              </div>
-                            </div>
+                              </section>
+                            </section>
 
-                            <div className="flex flex-wrap items-center gap-4 text-[11px] text-gray-400 font-mono">
+                            <section className="flex flex-wrap items-center gap-4 text-[11px] text-gray-400 font-mono">
                               <span className="inline-flex items-center gap-1 text-emerald-300">
                                 <MapPin size={12} /> {item.locationLabel}
                               </span>
@@ -653,19 +653,19 @@ const UserManagementPage = () => {
                                   item.lastActiveAt,
                                 ).toLocaleTimeString()}
                               </span>
-                            </div>
-                          </div>
+                            </section>
+                          </section>
                         );
                       })}
-                    </div>
-                  </div>
+                    </section>
+                  </section>
                 </>
               )}
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
       )}
-    </div>
+    </section>
   );
 };
 

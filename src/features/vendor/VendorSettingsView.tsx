@@ -223,22 +223,22 @@ export const VendorSettingsView = () => {
   const safeRequests = Array.isArray(requests) ? requests : [];
 
   return (
-    <div className="space-y-8 max-w-4xl animate-fadeIn pb-16 font-mono">
+    <section className="space-y-8 max-w-4xl animate-fadeIn pb-16 font-mono">
       {/* Header */}
-      <div className="pb-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
+      <section className="pb-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <section>
+          <section className="flex items-center gap-2 mb-1">
             <Settings size={14} className="text-blue-400" />
             <span className="text-[11px] uppercase tracking-widest text-blue-400">
               Configuration
             </span>
-          </div>
+          </section>
           <h1 className="font-poppins font-bold text-2xl md:text-3xl text-white tracking-tight">
             Store Settings &amp; Management
           </h1>
-        </div>
+        </section>
         {saved && (
-          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
+          <section className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
             <Check size={14} />
             <span>
               Saved &amp; synced
@@ -246,35 +246,35 @@ export const VendorSettingsView = () => {
                 ? ` (${settings.supportEmail})`
                 : ""}
             </span>
-          </div>
+          </section>
         )}
-      </div>
+      </section>
 
       {errorMessage && (
-        <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+        <section className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
           {errorMessage}
-        </div>
+        </section>
       )}
 
       <form onSubmit={handleSave} className="space-y-6 text-xs">
         {/* 1. Vendor & User Profile Information */}
-        <div className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
-          <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-            <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+        <section className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
+          <section className="flex items-center gap-3 pb-4 border-b border-white/10">
+            <section className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
               <User size={18} />
-            </div>
-            <div>
+            </section>
+            <section>
               <h2 className="font-poppins font-bold text-base text-white">
                 Vendor &amp; User Profile Synchronization
               </h2>
               <p className="text-[11px] text-gray-400">
                 Updates here synchronize your user account credentials, vendor record, and store details.
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Owner / User Full Name
               </label>
@@ -287,9 +287,9 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Store Name
               </label>
@@ -302,9 +302,9 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Support &amp; Account Email
               </label>
@@ -317,9 +317,9 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Contact Phone Number
               </label>
@@ -332,9 +332,9 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Store Physical Address
               </label>
@@ -347,9 +347,9 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Store Logo URL
               </label>
@@ -362,9 +362,9 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
-            <div className="md:col-span-2">
+            <section className="md:col-span-2">
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Store Description / Bio
               </label>
@@ -377,27 +377,27 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition resize-none"
               />
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
 
         {/* 2. Theme & Appearance Customization */}
-        <div className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
-          <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-            <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+        <section className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
+          <section className="flex items-center gap-3 pb-4 border-b border-white/10">
+            <section className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
               <Palette size={18} />
-            </div>
-            <div>
+            </section>
+            <section>
               <h2 className="font-poppins font-bold text-base text-white">
                 Dashboard Theme Customization
               </h2>
               <p className="text-[11px] text-gray-400">
                 Personalize your console UI interface appearance.
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               {
                 id: "dark",
@@ -415,7 +415,7 @@ export const VendorSettingsView = () => {
                 desc: "High contrast dark mode styling.",
               },
             ].map((t) => (
-              <div
+              <section
                 key={t.id}
                 onClick={() => setSettings({ ...settings, theme: t.id })}
                 className={`p-4 rounded-2xl border cursor-pointer transition flex flex-col justify-between ${
@@ -424,45 +424,45 @@ export const VendorSettingsView = () => {
                     : "bg-white/2 border-white/5 text-gray-400 hover:border-white/20"
                 }`}
               >
-                <div>
+                <section>
                   <span className="block font-bold text-white text-sm mb-1">
                     {t.name}
                   </span>
                   <span className="text-[11px] text-gray-400 leading-relaxed block">
                     {t.desc}
                   </span>
-                </div>
-                <div className="mt-4 flex items-center justify-between">
+                </section>
+                <section className="mt-4 flex items-center justify-between">
                   <span className="text-[10px] uppercase tracking-wider text-blue-400">
                     {settings.theme === t.id ? "Active Theme" : "Select"}
                   </span>
                   {settings.theme === t.id && (
                     <Check size={14} className="text-blue-400" />
                   )}
-                </div>
-              </div>
+                </section>
+              </section>
             ))}
-          </div>
-        </div>
+          </section>
+        </section>
 
         {/* Payout & Financials */}
-        <div className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
-          <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+        <section className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
+          <section className="flex items-center gap-3 pb-4 border-b border-white/10">
+            <section className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <CreditCard size={18} />
-            </div>
-            <div>
+            </section>
+            <section>
               <h2 className="font-poppins font-bold text-base text-white">
                 Payout &amp; Mobile Money
               </h2>
               <p className="text-[11px] text-gray-400">
                 Configure your MoMo Merchant Code and payout phone number for direct customer and cashout transfers.
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 MoMo Merchant Code
               </label>
@@ -475,9 +475,9 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
+            </section>
 
-            <div>
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Mobile Money Number (MTN/Airtel)
               </label>
@@ -490,36 +490,36 @@ export const VendorSettingsView = () => {
                 }
                 className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
               />
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
 
         {/* Notifications & Toggles */}
-        <div className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
-          <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-            <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+        <section className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
+          <section className="flex items-center gap-3 pb-4 border-b border-white/10">
+            <section className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
               <Bell size={18} />
-            </div>
-            <div>
+            </section>
+            <section>
               <h2 className="font-poppins font-bold text-base text-white">
                 Automations &amp; Email Notifications
               </h2>
               <p className="text-[11px] text-gray-400">
                 Manage alert behaviors, order tracking emails, and operational rules.
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div className="space-y-4">
+          <section className="space-y-4">
             <label className="flex items-center justify-between p-4 rounded-2xl bg-white/2 border border-white/5 cursor-pointer hover:bg-white/4 transition">
-              <div>
+              <section>
                 <span className="block font-bold text-white text-sm">
                   Auto-Accept Incoming Orders
                 </span>
                 <span className="text-gray-400 text-[11px]">
                   Automatically shift new customer requests into active fulfillment queues.
                 </span>
-              </div>
+              </section>
               <input
                 type="checkbox"
                 checked={settings.autoAcceptOrders}
@@ -531,7 +531,7 @@ export const VendorSettingsView = () => {
             </label>
 
             <label className="flex items-center justify-between p-4 rounded-2xl bg-white/2 border border-white/5 cursor-pointer hover:bg-white/4 transition">
-              <div>
+              <section>
                 <span className="block font-bold text-white text-sm md:flex items-center gap-2">
                   Email Alerts &amp; Status Notifications{" "}
                   <Mail size={13} className="text-blue-400" />
@@ -543,7 +543,7 @@ export const VendorSettingsView = () => {
                   </strong>
                   .
                 </span>
-              </div>
+              </section>
               <input
                 type="checkbox"
                 checked={settings.emailAlerts}
@@ -553,11 +553,11 @@ export const VendorSettingsView = () => {
                 className="w-5 h-5 rounded accent-blue-600 cursor-pointer"
               />
             </label>
-          </div>
-        </div>
+          </section>
+        </section>
 
         {/* Save Button */}
-        <div className="flex justify-end pt-2">
+        <section className="flex justify-end pt-2">
           <Button
             label={isLoading ? "Saving Changes..." : "Save All Changes"}
             icon={isLoading ? Loader2 : ShieldCheck}
@@ -565,43 +565,43 @@ export const VendorSettingsView = () => {
             disabled={isLoading}
             className="bg-blue-600 hover:bg-blue-500 text-white text-xs py-3.5 px-8 rounded-2xl transition shadow-lg shadow-blue-600/25 cursor-pointer disabled:opacity-50"
           />
-        </div>
+        </section>
       </form>
 
       {/* 3. Request Admin Assistance */}
-      <div className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
-        <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-          <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+      <section className="p-6 md:p-8 rounded-3xl bg-[#0c0c0e] border border-white/10 shadow-xl space-y-6">
+        <section className="flex items-center gap-3 pb-4 border-b border-white/10">
+          <section className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <HelpCircle size={18} />
-          </div>
-          <div>
+          </section>
+          <section>
             <h2 className="font-poppins font-bold text-base text-white">
               Request Admin Assistance / Cashout
             </h2>
             <p className="text-[11px] text-gray-400">
               Submit requests directly to marketplace administrators for cash disbursements or custom updates.
             </p>
-          </div>
-        </div>
+          </section>
+        </section>
 
         {requestSent && (
-          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
+          <section className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
             <Check size={16} />
             <span>
               Your request has been sent to the admin team. Status updates will appear below and via email.
             </span>
-          </div>
+          </section>
         )}
 
         {adminError && (
-          <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+          <section className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
             {adminError}
-          </div>
+          </section>
         )}
 
         <form onSubmit={handleAdminRequestSubmit} className="space-y-4 text-xs">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section>
               <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                 Request Type
               </label>
@@ -620,10 +620,10 @@ export const VendorSettingsView = () => {
                   General Admin Support
                 </option>
               </select>
-            </div>
+            </section>
 
             {adminRequest.type === "CASHOUT" && (
-              <div>
+              <section>
                 <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
                   Withdrawal Amount (RWF)
                 </label>
@@ -637,11 +637,11 @@ export const VendorSettingsView = () => {
                   }
                   className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition"
                 />
-              </div>
+              </section>
             )}
-          </div>
+          </section>
 
-          <div>
+          <section>
             <label className="block text-gray-400 uppercase text-[10px] mb-1.5">
               Message / Details
             </label>
@@ -663,9 +663,9 @@ export const VendorSettingsView = () => {
               className="w-full p-3.5 rounded-xl bg-white/3 border border-white/10 text-white focus:outline-none focus:border-blue-500 transition resize-none"
               required
             />
-          </div>
+          </section>
 
-          <div className="flex justify-end pt-2">
+          <section className="flex justify-end pt-2">
             <Button
               label={submittingRequest ? "Submitting..." : "Submit Request to Admin"}
               icon={submittingRequest ? Loader2 : Send}
@@ -673,16 +673,16 @@ export const VendorSettingsView = () => {
               disabled={submittingRequest}
               className="bg-amber-600 hover:bg-amber-500 text-white text-xs py-3.5 px-6 rounded-2xl transition shadow-lg shadow-amber-600/25 cursor-pointer disabled:opacity-50"
             />
-          </div>
+          </section>
         </form>
 
         {/* Live Ticket & Admin Response Feed */}
         {safeRequests.length > 0 && (
-          <div className="pt-6 border-t border-white/10 space-y-3">
+          <section className="pt-6 border-t border-white/10 space-y-3">
             <h3 className="text-[11px] uppercase tracking-wider text-gray-400 font-bold">
               Recent Admin Tickets &amp; Responses ({safeRequests.length})
             </h3>
-            <div className="space-y-2.5">
+            <section className="space-y-2.5">
               {safeRequests.slice(0, 5).map((req: any) => {
                 const statusUpper = (req.status || "PENDING").toUpperCase();
                 const isResolved =
@@ -691,12 +691,12 @@ export const VendorSettingsView = () => {
                 const isRejected = statusUpper === "REJECTED";
 
                 return (
-                  <div
+                  <section
                     key={req.id}
                     className="p-4 rounded-2xl bg-white/2 border border-white/5 space-y-2 text-xs"
                   >
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <div className="flex items-center gap-2">
+                    <section className="flex items-center justify-between gap-2 flex-wrap">
+                      <section className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[10px] font-bold">
                           {req.type}
                         </span>
@@ -705,7 +705,7 @@ export const VendorSettingsView = () => {
                             RWF {Number(req.amount).toLocaleString()}
                           </span>
                         )}
-                      </div>
+                      </section>
                       <span
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
                           isResolved
@@ -726,10 +726,10 @@ export const VendorSettingsView = () => {
                         )}
                         {statusUpper}
                       </span>
-                    </div>
+                    </section>
                     <p className="text-gray-300">{req.message}</p>
                     {req.adminNotes && (
-                      <div className="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-emerald-300 flex items-start gap-2">
+                      <section className="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-emerald-300 flex items-start gap-2">
                         <MessageSquare
                           size={12}
                           className="shrink-0 mt-0.5 text-emerald-400"
@@ -737,15 +737,15 @@ export const VendorSettingsView = () => {
                         <span>
                           <strong>Admin Note:</strong> {req.adminNotes}
                         </span>
-                      </div>
+                      </section>
                     )}
-                  </div>
+                  </section>
                 );
               })}
-            </div>
-          </div>
+            </section>
+          </section>
         )}
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };

@@ -63,7 +63,7 @@ const VerifyEmail = () => {
   }, [searchParams, navigate]);
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 sm:px-6 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors overflow-y-auto">
+    <section className="min-h-screen bg-zinc-50 dark:bg-[#050505] flex flex-col justify-between px-4 sm:px-6 py-6 md:py-8 text-zinc-900 dark:text-white transition-colors overflow-y-auto">
       <header className="w-full max-w-md mx-auto mb-4">
         <button
           type="button"
@@ -74,8 +74,8 @@ const VerifyEmail = () => {
         </button>
       </header>
 
-      <div className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 flex flex-col items-center text-center gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
-        <div
+      <section className="w-full max-w-md bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 flex flex-col items-center text-center gap-6 shadow-2xl rounded-3xl border border-zinc-200 dark:border-white/10 my-auto mx-auto transition-colors">
+        <section
           className={`w-16 h-16 rounded-2xl border flex items-center justify-center ${
             status === "success"
               ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400"
@@ -87,9 +87,9 @@ const VerifyEmail = () => {
           {status === "loading" && <Loader2 size={30} className="animate-spin" />}
           {status === "success" && <CheckCircle2 size={32} />}
           {status === "error" && <XCircle size={32} />}
-        </div>
+        </section>
 
-        <div className="space-y-2">
+        <section className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
             {status === "success"
               ? "Email Verified"
@@ -98,7 +98,7 @@ const VerifyEmail = () => {
                 : "Verifying Email"}
           </h1>
 
-          <div
+          <section
             role={status === "error" ? "alert" : "status"}
             className={
               status === "error"
@@ -115,11 +115,11 @@ const VerifyEmail = () => {
             >
               {message}
             </p>
-          </div>
-        </div>
+          </section>
+        </section>
 
         {status !== "loading" && (
-          <div className="w-full pt-4 border-t border-zinc-100 dark:border-white/10 flex flex-col gap-2.5">
+          <section className="w-full pt-4 border-t border-zinc-100 dark:border-white/10 flex flex-col gap-2.5">
             <button
               type="button"
               onClick={() => navigate("/login")}
@@ -136,12 +136,12 @@ const VerifyEmail = () => {
                 Need a new link? Register again
               </Link>
             )}
-          </div>
+          </section>
         )}
-      </div>
+      </section>
 
-      <div className="max-w-md w-full mx-auto hidden md:block" />
-    </div>
+      <section className="max-w-md w-full mx-auto hidden md:block" />
+    </section>
   );
 };
 

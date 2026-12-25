@@ -108,7 +108,7 @@ export const PaymentProofUpload: React.FC<PaymentProofUploadProps> = ({
   const isSubmitting = loading || uploadingImage;
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 max-w-lg w-full mx-auto">
+    <section className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 max-w-lg w-full mx-auto">
       <h3 className="text-lg text-center lg:text-xl font-semibold text-gray-900 dark:text-white mb-2">
         Upload Payment Proof
       </h3>
@@ -127,25 +127,25 @@ export const PaymentProofUpload: React.FC<PaymentProofUploadProps> = ({
       </p>
 
       {(error || uploadError) && (
-        <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 text-red-600 dark:text-red-400 rounded-lg text-sm">
+        <section className="mb-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 text-red-600 dark:text-red-400 rounded-lg text-sm">
           {uploadError || error}
-        </div>
+        </section>
       )}
 
       {successMessage && (
-        <div className="mb-4 p-3 bg-green-50 dark:bg-green-900/30 border border-green-200 text-green-600 dark:text-green-400 rounded-lg text-sm">
+        <section className="mb-4 p-3 bg-green-50 dark:bg-green-900/30 border border-green-200 text-green-600 dark:text-green-400 rounded-lg text-sm">
           {successMessage}
-        </div>
+        </section>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
+        <section>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Payment Screenshot <span className="text-red-500">*</span>
           </label>
           {!filePreview ? (
             <label className="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl cursor-pointer bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-              <div className="flex flex-col items-center justify-center pt-5 pb-6 px-4 text-center">
+              <section className="flex flex-col items-center justify-center pt-5 pb-6 px-4 text-center">
                 <ImageIcon className="w-8 h-8 mb-2 text-gray-400" />
                 <p className="text-xs text-gray-600 dark:text-gray-300 font-medium">
                   <span className="font-semibold text-blue-600 dark:text-blue-400 inline-flex items-center gap-1">
@@ -155,7 +155,7 @@ export const PaymentProofUpload: React.FC<PaymentProofUploadProps> = ({
                 <p className="text-[10px] text-gray-400 mt-1">
                   PNG, JPG, WEBP, AVIF up to 5MB
                 </p>
-              </div>
+              </section>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/avif"
@@ -165,13 +165,13 @@ export const PaymentProofUpload: React.FC<PaymentProofUploadProps> = ({
               />
             </label>
           ) : (
-            <div className="relative rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 p-2 flex items-center gap-3">
+            <section className="relative rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 p-2 flex items-center gap-3">
               <img
                 src={filePreview}
                 alt="Payment proof preview"
                 className="w-16 h-16 object-cover rounded-lg border border-gray-200 dark:border-gray-700 shrink-0"
               />
-              <div className="flex-1 min-w-0">
+              <section className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-gray-900 dark:text-white truncate">
                   {selectedFile?.name}
                 </p>
@@ -180,7 +180,7 @@ export const PaymentProofUpload: React.FC<PaymentProofUploadProps> = ({
                     ? `${(selectedFile.size / 1024).toFixed(1)} KB`
                     : ""}
                 </p>
-              </div>
+              </section>
               <button
                 type="button"
                 disabled={isSubmitting}
@@ -190,11 +190,11 @@ export const PaymentProofUpload: React.FC<PaymentProofUploadProps> = ({
               >
                 <X size={16} />
               </button>
-            </div>
+            </section>
           )}
-        </div>
+        </section>
 
-        <div>
+        <section>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Transaction Reference / Mobile Money Code (Optional)
           </label>
@@ -206,7 +206,7 @@ export const PaymentProofUpload: React.FC<PaymentProofUploadProps> = ({
             onChange={(e) => setTransactionReference(e.target.value)}
             className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white text-sm"
           />
-        </div>
+        </section>
 
         <button
           type="submit"
@@ -220,6 +220,6 @@ export const PaymentProofUpload: React.FC<PaymentProofUploadProps> = ({
               : "Submit Payment Proof"}
         </button>
       </form>
-    </div>
+    </section>
   );
 };

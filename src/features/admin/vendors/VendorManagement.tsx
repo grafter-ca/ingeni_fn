@@ -116,10 +116,10 @@ export const VendorManagement = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <section className="space-y-6">
       {/* Internal Management Navigation Tabs */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-white/10 pb-4">
-        <div className="flex items-center gap-2 bg-black/40 border border-white/10 p-1 rounded-2xl w-full sm:w-auto">
+      <section className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <section className="flex items-center gap-2 bg-black/40 border border-white/10 p-1 rounded-2xl w-full sm:w-auto">
           <button
             type="button"
             onClick={() => {
@@ -154,7 +154,7 @@ export const VendorManagement = () => {
               </span>
             )}
           </button>
-        </div>
+        </section>
 
         {activeTab === "directory" && !isEditing && !selectedVendor && (
           <button
@@ -165,47 +165,47 @@ export const VendorManagement = () => {
             <PlusCircle size={15} /> Provision New Merchant
           </button>
         )}
-      </div>
+      </section>
 
       {/* Conditional Content Rendering */}
       {selectedVendor ? (
         <VendorDetail />
       ) : isEditing ? (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
+        <section className="space-y-4">
+          <section className="flex items-center justify-between">
             <h3 className="text-base font-bold text-white">
               {isEditing.id
                 ? "Modify Enterprise Merchant Record"
                 : "Manually Provision Vendor Profile"}
             </h3>
-          </div>
+          </section>
           <VendorForm />
-        </div>
+        </section>
       ) : activeTab === "requests" ? (
-        <div className="space-y-4">
+        <section className="space-y-4">
           <h3 className="text-sm font-bold tracking-wider uppercase text-gray-400">
             Incoming Merchant Applications Queue
           </h3>
           {safePending.length === 0 ? (
-            <div className="p-16 text-center border border-dashed border-white/10 rounded-2xl bg-black/20 text-gray-500 space-y-2">
+            <section className="p-16 text-center border border-dashed border-white/10 rounded-2xl bg-black/20 text-gray-500 space-y-2">
               <UserCheck size={36} className="mx-auto text-gray-600" />
               <p className="text-sm font-medium">
                 No pending onboarding applications waiting for validation.
               </p>
-            </div>
+            </section>
           ) : (
-            <div className="grid gap-3">
+            <section className="grid gap-3">
               {safePending.map((req) => {
                 const reqMomoCode =
                   req.momoCode ||
                   (req as unknown as { momo_code?: string }).momo_code;
                 return (
-                  <div
+                  <section
                     key={req.id}
                     className="bg-black/40 border border-white/10 rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
                   >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2.5 flex-wrap">
+                    <section className="space-y-1">
+                      <section className="flex items-center gap-2.5 flex-wrap">
                         <h4 className="font-bold text-white text-base">
                           {req.user?.name || "Anonymous Partner"}
                         </h4>
@@ -219,7 +219,7 @@ export const VendorManagement = () => {
                             MoMo Code: {reqMomoCode}
                           </span>
                         )}
-                      </div>
+                      </section>
                       <p className="text-xs text-gray-300 max-w-xl">
                         {req.businessDescription ||
                           req.description ||
@@ -231,9 +231,9 @@ export const VendorManagement = () => {
                           ? new Date(req.submittedAt).toLocaleString()
                           : "Recent"}
                       </span>
-                    </div>
+                    </section>
 
-                    <div className="flex items-center gap-2 self-end md:self-center shrink-0">
+                    <section className="flex items-center gap-2 self-end md:self-center shrink-0">
                       <button
                         type="button"
                         onClick={() => handleOpenApprovalModal(req)}
@@ -256,22 +256,22 @@ export const VendorManagement = () => {
                       >
                         Reject
                       </button>
-                    </div>
-                  </div>
+                    </section>
+                  </section>
                 );
               })}
-            </div>
+            </section>
           )}
-        </div>
+        </section>
       ) : (
         <VendorList />
       )}
 
       {/* Approval Modal Configuration Box */}
       {selectedRequest && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 max-w-md w-full space-y-5 shadow-2xl text-white">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <section className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <section className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 max-w-md w-full space-y-5 shadow-2xl text-white">
+            <section className="flex items-center justify-between border-b border-white/10 pb-4">
               <h3 className="text-base font-bold flex items-center gap-2">
                 <Store size={18} className="text-blue-500" /> Complete Vendor Setup
               </h3>
@@ -282,10 +282,10 @@ export const VendorManagement = () => {
               >
                 ✕
               </button>
-            </div>
+            </section>
 
             <form onSubmit={handleExecuteApproval} className="space-y-4">
-              <div className="space-y-1.5">
+              <section className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
                   Assigned Store Name
                 </label>
@@ -298,10 +298,10 @@ export const VendorManagement = () => {
                   }
                   className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
                 />
-              </div>
+              </section>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1.5">
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <section className="space-y-1.5">
                   <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
                     Contact Phone Number
                   </label>
@@ -314,9 +314,9 @@ export const VendorManagement = () => {
                     }
                     className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
                   />
-                </div>
+                </section>
 
-                <div className="space-y-1.5">
+                <section className="space-y-1.5">
                   <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
                     MoMo Code (Optional)
                   </label>
@@ -332,10 +332,10 @@ export const VendorManagement = () => {
                     }
                     className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs font-mono text-white focus:outline-none focus:border-blue-500 font-medium"
                   />
-                </div>
-              </div>
+                </section>
+              </section>
 
-              <div className="space-y-1.5">
+              <section className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-gray-400">
                   Store Physical Address
                 </label>
@@ -348,9 +348,9 @@ export const VendorManagement = () => {
                   }
                   className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
                 />
-              </div>
+              </section>
 
-              <div className="flex items-center justify-end gap-3 pt-3">
+              <section className="flex items-center justify-end gap-3 pt-3">
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(null)}
@@ -366,11 +366,11 @@ export const VendorManagement = () => {
                   {isApproving && <Loader2 size={14} className="animate-spin" />}
                   {isApproving ? "Provisioning..." : "Authorize & Create Store"}
                 </button>
-              </div>
+              </section>
             </form>
-          </div>
-        </div>
+          </section>
+        </section>
       )}
-    </div>
+    </section>
   );
 };

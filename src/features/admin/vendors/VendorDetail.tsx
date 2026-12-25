@@ -54,7 +54,7 @@ export const VendorDetail = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <section className="space-y-6">
       {/* Back Navigation Bar */}
       <button
         type="button"
@@ -65,9 +65,9 @@ export const VendorDetail = () => {
       </button>
 
       {/* Header Profile Card */}
-      <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div className="flex items-center gap-5">
-          <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-2xl shadow-lg shadow-blue-900/40 shrink-0">
+      <section className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <section className="flex items-center gap-5">
+          <section className="w-16 h-16 rounded-2xl bg-linear-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-2xl shadow-lg shadow-blue-900/40 shrink-0">
             {selectedVendor.logoUrl ? (
               <img
                 src={selectedVendor.logoUrl}
@@ -77,9 +77,9 @@ export const VendorDetail = () => {
             ) : (
               selectedVendor.storeName?.charAt(0) || "S"
             )}
-          </div>
-          <div className="space-y-1">
-            <div className="flex items-center gap-3 flex-wrap">
+          </section>
+          <section className="space-y-1">
+            <section className="flex items-center gap-3 flex-wrap">
               <h2 className="text-xl font-bold text-white">
                 {selectedVendor.storeName}
               </h2>
@@ -92,7 +92,7 @@ export const VendorDetail = () => {
               >
                 {selectedVendor.isActive ? "Active Storefront" : "Suspended"}
               </span>
-            </div>
+            </section>
             <p className="text-xs text-gray-400 flex items-center gap-1.5">
               <ShieldCheck size={14} className="text-blue-500" /> Enterprise
               Merchant Registered ID:{" "}
@@ -100,8 +100,8 @@ export const VendorDetail = () => {
                 {selectedVendor.id}
               </span>
             </p>
-          </div>
-        </div>
+          </section>
+        </section>
 
         <button
           type="button"
@@ -110,11 +110,11 @@ export const VendorDetail = () => {
         >
           <Edit3 size={14} /> Modify Store Details
         </button>
-      </div>
+      </section>
 
       {/* Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5 space-y-1">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5 space-y-1">
           <span className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
             <Package size={14} className="text-blue-500" /> Active Inventory
             Count
@@ -125,9 +125,9 @@ export const VendorDetail = () => {
               products listed
             </span>
           </p>
-        </div>
+        </section>
 
-        <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5 space-y-1">
+        <section className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5 space-y-1">
           <span className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
             <TrendingUp size={14} className="text-emerald-500" /> Storefront
             Status
@@ -135,14 +135,14 @@ export const VendorDetail = () => {
           <p className="text-2xl font-black text-emerald-400 pt-1">
             {selectedVendor.isActive ? "Operational" : "Restricted"}
           </p>
-        </div>
+        </section>
 
-        <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5 space-y-1">
+        <section className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-5 space-y-1">
           <span className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
             <Smartphone size={14} className="text-amber-400" /> MoMo Merchant
             Code
           </span>
-          <div className="flex items-center justify-between gap-2 pt-1">
+          <section className="flex items-center justify-between gap-2 pt-1">
             <p className="text-xl font-mono font-black text-white truncate">
               {momoCode || "Not configured"}
             </p>
@@ -166,55 +166,55 @@ export const VendorDetail = () => {
                 )}
               </button>
             )}
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
 
       {/* Detailed Information Panels */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 space-y-4">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 space-y-4">
           <h3 className="text-sm font-bold uppercase tracking-wider text-white border-b border-white/10 pb-3">
             Owner Contact &amp; Payment Profile
           </h3>
-          <div className="space-y-3 text-xs">
-            <div className="flex items-center justify-between py-1 border-b border-white/5">
+          <section className="space-y-3 text-xs">
+            <section className="flex items-center justify-between py-1 border-b border-white/5">
               <span className="text-gray-400 flex items-center gap-2">
                 <Store size={14} /> Full Name
               </span>
               <strong className="text-white font-medium">{ownerName}</strong>
-            </div>
-            <div className="flex items-center justify-between py-1 border-b border-white/5">
+            </section>
+            <section className="flex items-center justify-between py-1 border-b border-white/5">
               <span className="text-gray-400 flex items-center gap-2">
                 <Mail size={14} /> Email Address
               </span>
               <span className="text-gray-200 font-mono">{ownerEmail}</span>
-            </div>
-            <div className="flex items-center justify-between py-1 border-b border-white/5">
+            </section>
+            <section className="flex items-center justify-between py-1 border-b border-white/5">
               <span className="text-gray-400 flex items-center gap-2">
                 <Phone size={14} /> Phone Contact
               </span>
               <span className="text-gray-200 font-mono">{ownerPhone}</span>
-            </div>
-            <div className="flex items-center justify-between py-1 border-b border-white/5">
+            </section>
+            <section className="flex items-center justify-between py-1 border-b border-white/5">
               <span className="text-gray-400 flex items-center gap-2">
                 <Smartphone size={14} /> MoMo Code
               </span>
               <span className="text-emerald-400 font-mono font-bold">
                 {momoCode || "Not configured"}
               </span>
-            </div>
-            <div className="flex items-center justify-between py-1">
+            </section>
+            <section className="flex items-center justify-between py-1">
               <span className="text-gray-400 flex items-center gap-2">
                 <MapPin size={14} /> Store Address
               </span>
               <span className="text-gray-200">
                 {selectedVendor.address || "Not provided"}
               </span>
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
 
-        <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 space-y-4">
+        <section className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 space-y-4">
           <h3 className="text-sm font-bold uppercase tracking-wider text-white border-b border-white/10 pb-3">
             Business Summary
           </h3>
@@ -223,8 +223,8 @@ export const VendorDetail = () => {
               selectedVendor.businessDescription ||
               "No detailed business overview description has been provided for this store account."}
           </p>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };

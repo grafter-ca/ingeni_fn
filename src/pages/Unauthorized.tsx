@@ -14,12 +14,12 @@ const Unauthorized = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="max-w-md w-full text-center">
+    <section className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <section className="max-w-md w-full text-center">
         {/* Icon with a subtle pulse effect */}
-        <div className="inline-flex items-center justify-center w-20 h-20 bg-red-100 rounded-full mb-6 animate-pulse">
+        <section className="inline-flex items-center justify-center w-20 h-20 bg-red-100 rounded-full mb-6 animate-pulse">
           <ShieldAlert className="text-red-600" size={40} />
-        </div>
+        </section>
 
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Access Denied</h1>
         <p className="text-gray-600 mb-8">
@@ -27,7 +27,7 @@ const Unauthorized = () => {
           If you believe this is an error, please contact the administrator.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <section className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onClick={() => navigate(-1)}
             className="flex items-center justify-center gap-2 px-6 py-3 bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 transition-all font-medium"
@@ -43,17 +43,17 @@ const Unauthorized = () => {
             <Home size={18} />
             Return Home
           </button>
-        </div>
+        </section>
 
         {user && (
-          <div className="mt-12 pt-8 border-t border-gray-200">
+          <section className="mt-12 pt-8 border-t border-gray-200">
             <p className="text-xs text-gray-400 uppercase tracking-widest font-semibold">
               Logged in as: <span className="text-gray-600">{user.role}</span>
             </p>
-          </div>
+          </section>
         )}
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };
 

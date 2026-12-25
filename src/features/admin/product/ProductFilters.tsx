@@ -27,9 +27,9 @@ export const ProductFilters = () => {
   }, [user, categories.length, vendors?.length]);
 
   return (
-    <div className="flex flex-col md:flex-row gap-4 mb-6 font-poppins w-full">
+    <section className="flex flex-col md:flex-row gap-4 mb-6 font-poppins w-full">
       {/* --- TEXT SEARCH ENGINE ROW --- */}
-      <div className="flex-1 relative">
+      <section className="flex-1 relative">
         <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
         <input
           className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-200 focus:border-green-500 rounded-xl outline-none transition-all text-sm text-gray-800 shadow-sm"
@@ -37,11 +37,11 @@ export const ProductFilters = () => {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)} // Zustand triggers applyFilters reactively here
         />
-      </div>
+      </section>
 
-      <div className="flex flex-col sm:flex-row gap-3">
+      <section className="flex flex-col sm:flex-row gap-3">
         {/* --- CATEGORY SELECTOR PANEL --- */}
-        <div className="relative min-w-50">
+        <section className="relative min-w-50">
           <Layers size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
           <select
             className="w-full pl-10 pr-8 py-2.5 bg-white border border-gray-200 focus:border-green-500 rounded-xl outline-none transition-all text-sm text-gray-700 font-medium cursor-pointer appearance-none shadow-sm"
@@ -56,12 +56,12 @@ export const ProductFilters = () => {
               <option key={cat.id} value={cat.id}>{cat.name}</option>
             ))}
           </select>
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 text-xs">▼</div>
-        </div>
+          <section className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 text-xs">▼</section>
+        </section>
 
         {/* --- GLOBAL ADMIN SYSTEM VENDOR FILTER OPTION --- */}
         {user?.role === "admin" && (
-          <div className="relative min-w-50">
+          <section className="relative min-w-50">
             <Store size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
             <select
               className="w-full pl-10 pr-8 py-2.5 bg-white border border-gray-200 focus:border-green-500 rounded-xl outline-none transition-all text-sm text-gray-700 font-medium cursor-pointer appearance-none shadow-sm"
@@ -76,10 +76,10 @@ export const ProductFilters = () => {
                 <option key={v.id} value={v.id}>{v.storeName || v.name}</option>
               ))}
             </select>
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 text-xs">▼</div>
-          </div>
+            <section className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 text-xs">▼</section>
+          </section>
         )}
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };

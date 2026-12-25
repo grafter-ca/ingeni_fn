@@ -38,7 +38,7 @@ const ClientPagination = ({
   };
 
   return (
-    <div className={`flex items-center justify-center gap-1.5 ${className}`}>
+    <section className={`flex items-center justify-center gap-1.5 ${className}`}>
       {/* Previous Button */}
       <button
         onClick={() => onPageChange(currentPage - 1)}
@@ -50,7 +50,7 @@ const ClientPagination = ({
       </button>
 
       {/* Page Numbers */}
-      <div className="flex items-center gap-1">
+      <section className="flex items-center gap-1">
         {getPageNumbers().map((page, index) =>
           typeof page === "number" ? (
             <button
@@ -73,7 +73,7 @@ const ClientPagination = ({
             </span>
           )
         )}
-      </div>
+      </section>
 
       {/* Next Button */}
       <button
@@ -84,7 +84,7 @@ const ClientPagination = ({
         <span className="hidden sm:inline">Next</span>
         <ChevronRight size={14} />
       </button>
-    </div>
+    </section>
   );
 };
 

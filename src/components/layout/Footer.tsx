@@ -7,14 +7,14 @@ const Footer = () => {
   return (
     <footer className="bg-white dark:bg-[#050505] border-t border-zinc-300 dark:border-white/10 text-zinc-600 dark:text-gray-400 relative overflow-hidden mb-16 md:mb-0 transition-colors">
       {/* Subtle Background Glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-200 h-62.5 bg-blue-600/5 rounded-full blur-[140px] pointer-events-none" />
+      <section className="absolute bottom-0 left-1/2 -translate-x-1/2 w-200 h-62.5 bg-blue-600/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+      <section className="max-w-7xl mx-auto px-6 py-16 relative z-10">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand Section */}
-          <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-6">
             <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-              <div className="w-10 h-10">
+              <section className="w-10 h-10">
                 <img
                   src="/ingeni-logo-2.png"
                   alt="Ingeni Market Logo"
@@ -23,7 +23,7 @@ const Footer = () => {
                   fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </section>
               <span className="font-bold text-xl -mb-2 tracking-widest text-zinc-900 dark:text-white uppercase font-mono">
                 Ingeni Market
               </span>
@@ -32,7 +32,7 @@ const Footer = () => {
               A curated marketplace on Ingeni Market for those who expect quality
               and precision in every purchase.
             </p>
-            <div className="flex gap-3">
+            <section className="flex gap-3">
               {[FiInstagram, FiTwitter, FiFacebook, FiLinkedin].map(
                 (Icon, idx) => (
                   <a
@@ -44,11 +44,11 @@ const Footer = () => {
                   </a>
                 ),
               )}
-            </div>
-          </div>
+            </section>
+          </section>
 
           {/* Links Sections */}
-          <div className="flex flex-col gap-4">
+          <section className="flex flex-col gap-4">
             <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white font-poppins flex items-center gap-2">
               <Sparkles
                 size={12}
@@ -69,10 +69,10 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
 
           {/* Contact Section */}
-          <div className="flex flex-col gap-4">
+          <section className="flex flex-col gap-4">
             <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white font-poppins flex items-center gap-2">
               <MapPin
                 size={12}
@@ -82,38 +82,38 @@ const Footer = () => {
             </h4>
             <ul className="flex flex-col gap-3.5 text-sm font-light">
               <li className="flex items-center gap-2.5">
-                <div className="p-1.5 bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 rounded-lg text-blue-600 dark:text-blue-400">
+                <section className="p-1.5 bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 rounded-lg text-blue-600 dark:text-blue-400">
                   <MapPin size={14} />
-                </div>
+                </section>
                 <span>Kigali, Rwanda</span>
               </li>
               <li>
                 <a
-                  href="mailto:hello@ingenimarket.com"
+                  href="mailto:ingetgroup.rw@gmail.com"
                   className="flex items-center gap-2.5 hover:text-zinc-900 dark:hover:text-white transition-colors group"
                 >
-                  <div className="p-1.5 bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 rounded-lg text-blue-600 dark:text-blue-400 group-hover:border-blue-500/40 transition-colors">
+                  <section className="p-1.5 bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 rounded-lg text-blue-600 dark:text-blue-400 group-hover:border-blue-500/40 transition-colors">
                     <Mail size={14} />
-                  </div>
-                  <span>hello@ingenimarket.com</span>
+                  </section>
+                  <span>ingetgroup.rw@gmail.com</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+250786015225"
+                  href="tel:+250728680460"
                   className="flex items-center gap-2.5 hover:text-zinc-900 dark:hover:text-white transition-colors group"
                 >
-                  <div className="p-1.5 bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 rounded-lg text-blue-600 dark:text-blue-400 group-hover:border-blue-500/40 transition-colors">
+                  <section className="p-1.5 bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 rounded-lg text-blue-600 dark:text-blue-400 group-hover:border-blue-500/40 transition-colors">
                     <Phone size={14} />
-                  </div>
-                  <span>+250 786 015 225</span>
+                  </section>
+                  <span>+250728680460</span>
                 </a>
               </li>
             </ul>
-          </div>
+          </section>
 
           {/* Reusable Subscribe Component */}
-          <div className="flex flex-col gap-4">
+          <section className="flex flex-col gap-4">
             <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-white font-poppins">
               Newsletter
             </h4>
@@ -121,9 +121,9 @@ const Footer = () => {
               source="footer"
               description="Get exclusive deals and new product alerts on Ingeni Market."
             />
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
     </footer>
   );
 };

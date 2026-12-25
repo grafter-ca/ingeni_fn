@@ -99,33 +99,33 @@ const AdminOverview = ({
 
   if (!canDisplayTelemetry) {
     return (
-      <div className="py-24 text-center text-sm font-mono uppercase tracking-widest text-white/60">
+      <section className="py-24 text-center text-sm font-mono uppercase tracking-widest text-white/60">
         {isAuthLoading
           ? "Verifying admin session..."
           : "Admin authorization required to view live telemetry."}
-      </div>
+      </section>
     );
   }
 
   if (isLoading && chartData.length === 0) {
     return (
-      <div className="py-24 text-center text-sm font-mono uppercase tracking-widest text-white/70">
+      <section className="py-24 text-center text-sm font-mono uppercase tracking-widest text-white/70">
         Syncing live database records...
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-700">
-      <div className="flex items-center justify-between">
-        <div>
+    <section className="space-y-8 animate-in fade-in duration-700">
+      <section className="flex items-center justify-between">
+        <section>
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-500">
             Live Registry Telemetry
           </p>
           <h2 className="text-2xl font-bold text-white tracking-tight mt-1">
             Database &amp; Account Overview
           </h2>
-        </div>
+        </section>
 
         <button
           type="button"
@@ -136,9 +136,9 @@ const AdminOverview = ({
           <RefreshCw size={14} className={isLoading ? "animate-spin" : ""} />
           Refresh Live Metrics
         </button>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StatCard
           label="Registered Users"
           value={totalUsers.toLocaleString()}
@@ -157,32 +157,32 @@ const AdminOverview = ({
           icon={<Zap className="text-amber-500" />}
           sub={connectionStatus}
         />
-      </div>
+      </section>
 
       {/* Live Site Traffic Line Chart */}
-      <div className="bg-[#0a0a0a] border border-white/10 rounded-[2.5rem] p-8 relative overflow-hidden shadow-2xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-          <div>
-            <div className="flex items-center gap-2 text-blue-400 mb-1">
+      <section className="bg-[#0a0a0a] border border-white/10 rounded-[2.5rem] p-8 relative overflow-hidden shadow-2xl">
+        <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <section>
+            <section className="flex items-center gap-2 text-blue-400 mb-1">
               <TrendingUp size={15} />
               <h3 className="text-[10px] font-black uppercase tracking-[0.35em]">
                 Live Site Traffic
               </h3>
-            </div>
+            </section>
             <p className="text-xs text-gray-500">
               Real-time telemetry polls &amp; active session activity
             </p>
-          </div>
+          </section>
           <span className="text-[10px] font-mono uppercase tracking-widest text-gray-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl">
             {chartData.length} live point(s)
           </span>
-        </div>
+        </section>
 
-        <div className="h-64 w-full">
+        <section className="h-64 w-full">
           {chartData.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-xs font-mono text-gray-600 uppercase tracking-widest">
+            <section className="h-full flex items-center justify-center text-xs font-mono text-gray-600 uppercase tracking-widest">
               Waiting for live traffic data...
-            </div>
+            </section>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <LineChart
@@ -231,17 +231,17 @@ const AdminOverview = ({
               </LineChart>
             </ResponsiveContainer>
           )}
-        </div>
-      </div>
+        </section>
+      </section>
 
-      <div className="bg-[#0a0a0a] border border-white/10 rounded-[2.5rem] p-10 relative overflow-hidden">
-        <div className="absolute top-0 right-0 p-10 opacity-5 pointer-events-none">
+      <section className="bg-[#0a0a0a] border border-white/10 rounded-[2.5rem] p-10 relative overflow-hidden">
+        <section className="absolute top-0 right-0 p-10 opacity-5 pointer-events-none">
           <Database size={200} />
-        </div>
+        </section>
         <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 mb-8">
           Live Account Distribution
         </h3>
-        <div className="space-y-6 max-w-lg">
+        <section className="space-y-6 max-w-lg">
           {liveMetrics.map((metric) => (
             <HealthBar
               key={metric.label}
@@ -252,9 +252,9 @@ const AdminOverview = ({
               color={metric.color}
             />
           ))}
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };
 
@@ -269,18 +269,18 @@ const StatCard = ({
   icon: React.ReactNode;
   sub: string;
 }) => (
-  <div className="bg-[#0a0a0a] border border-white/5 p-6 rounded-4xl shadow-2xl">
-    <div className="mb-4 flex items-center gap-3">
+  <section className="bg-[#0a0a0a] border border-white/5 p-6 rounded-4xl shadow-2xl">
+    <section className="mb-4 flex items-center gap-3">
       {icon}
       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">
         {label}
       </p>
-    </div>
+    </section>
     <p className="text-3xl font-mono font-bold text-white mt-1">{value}</p>
     <p className="text-[9px] font-medium text-gray-500 mt-2 uppercase tracking-widest">
       {sub}
     </p>
-  </div>
+  </section>
 );
 
 const HealthBar = ({
@@ -299,20 +299,20 @@ const HealthBar = ({
   const clampedPercent = Math.min(100, Math.max(0, percent));
 
   return (
-    <div className="space-y-2">
-      <div className="flex justify-between text-[10px] font-black uppercase tracking-widest text-gray-400">
+    <section className="space-y-2">
+      <section className="flex justify-between text-[10px] font-black uppercase tracking-widest text-gray-400">
         <span>{label}</span>
         <span>
           {count.toLocaleString()} / {total.toLocaleString()} ({clampedPercent}%)
         </span>
-      </div>
-      <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-        <div
+      </section>
+      <section className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+        <section
           className={`h-full ${color} transition-all duration-700`}
           style={{ width: `${clampedPercent}%` }}
         />
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };
 

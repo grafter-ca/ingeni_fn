@@ -96,9 +96,9 @@ const Pagination = ({
   const pageItems = getPageItems(activePage, totalPages);
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-6 py-8 px-6 border-t border-white/5">
+    <section className="flex flex-col sm:flex-row items-center justify-between gap-6 py-8 px-6 border-t border-white/5">
       {/* Telemetry Info */}
-      <div className="flex flex-col items-center sm:items-start gap-1">
+      <section className="flex flex-col items-center sm:items-start gap-1">
         <p className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-600">
           Data Stream Range
         </p>
@@ -107,11 +107,11 @@ const Pagination = ({
           <span className="text-white">{endEntry}</span> of{" "}
           <span className="text-blue-500">{totalItems}</span> entries
         </p>
-      </div>
+      </section>
 
       {/* Control Cluster */}
-      <div className="flex items-center gap-2">
-        <div className="flex items-center gap-1 mr-2">
+      <section className="flex items-center gap-2">
+        <section className="flex items-center gap-1 mr-2">
           <PaginationButton
             onClick={() => onPageChange(1)}
             disabled={!canGoBack}
@@ -126,10 +126,10 @@ const Pagination = ({
           >
             <ChevronLeft size={16} />
           </PaginationButton>
-        </div>
+        </section>
 
         {/* Page Numbers */}
-        <div className="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-2xl border border-white/5">
+        <section className="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-2xl border border-white/5">
           {pageItems.map((item, idx) =>
             item === "ellipsis" ? (
               <span
@@ -150,9 +150,9 @@ const Pagination = ({
               </PaginationButton>
             ),
           )}
-        </div>
+        </section>
 
-        <div className="flex items-center gap-1 ml-2">
+        <section className="flex items-center gap-1 ml-2">
           <PaginationButton
             onClick={() => onPageChange(activePage + 1)}
             disabled={!canGoForward}
@@ -167,9 +167,9 @@ const Pagination = ({
           >
             <ChevronsRight size={16} />
           </PaginationButton>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };
 

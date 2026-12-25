@@ -87,24 +87,24 @@ const OrderCard = ({ order }: OrderCardProps) => {
   const totalAmount = Number(order?.totalAmount ?? 0);
 
   return (
-    <div className="group p-6 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl hover:border-blue-500/30 transition-all shadow-sm">
+    <section className="group p-6 bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/5 rounded-3xl hover:border-blue-500/30 transition-all shadow-sm">
       {/* Top Bar: Order ID & Status Badges */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100 dark:border-white/5">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-blue-500/10 rounded-xl text-blue-600 dark:text-blue-500">
+      <section className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100 dark:border-white/5">
+        <section className="flex items-center gap-3">
+          <section className="p-2 bg-blue-500/10 rounded-xl text-blue-600 dark:text-blue-500">
             <Package size={20} />
-          </div>
-          <div>
+          </section>
+          <section>
             <span className="text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500 block font-medium">
               Order Reference
             </span>
             <span className="font-mono text-xs font-bold text-gray-900 dark:text-gray-200">
               #{order?.orderNumber || order?.id?.slice(-8) || "N/A"}
             </span>
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <section className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase border ${paymentBadgeStyle}`}
           >
@@ -112,18 +112,18 @@ const OrderCard = ({ order }: OrderCardProps) => {
             Payment: {paymentStatus}
           </span>
 
-          <div
+          <section
             className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase border ${statusInfo.style}`}
           >
             <StatusIcon size={12} />
             <span>{order?.status || "PENDING"}</span>
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
 
       {/* Optional Date & Shipping Location Metadata */}
       {(formattedDate || order?.shippingAddress) && (
-        <div className="flex flex-wrap items-center gap-4 text-[11px] text-gray-500 dark:text-gray-400 mb-3">
+        <section className="flex flex-wrap items-center gap-4 text-[11px] text-gray-500 dark:text-gray-400 mb-3">
           {formattedDate && (
             <span className="inline-flex items-center gap-1.5">
               <Calendar size={12} className="text-gray-400" />
@@ -136,11 +136,11 @@ const OrderCard = ({ order }: OrderCardProps) => {
               <span className="truncate">{order.shippingAddress}</span>
             </span>
           )}
-        </div>
+        </section>
       )}
 
       {/* Items List */}
-      <div className="space-y-3 my-4">
+      <section className="space-y-3 my-4">
         {items.length > 0 ? (
           items.map((item: any, idx: number) => {
             // Safe property extractions across various backend payloads
@@ -159,11 +159,11 @@ const OrderCard = ({ order }: OrderCardProps) => {
                 : null);
 
             return (
-              <div
+              <section
                 key={item?.id || item?.productId || idx}
                 className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400"
               >
-                <div className="flex items-center gap-3 truncate pr-4">
+                <section className="flex items-center gap-3 truncate pr-4">
                   {itemImage ? (
                     <img
                       src={itemImage}
@@ -177,11 +177,11 @@ const OrderCard = ({ order }: OrderCardProps) => {
                       x{quantity}
                     </span>
                   </span>
-                </div>
+                </section>
                 <span className="font-mono text-xs text-gray-700 dark:text-gray-400 shrink-0 font-semibold">
                   RF {(itemPrice * quantity).toLocaleString()}
                 </span>
-              </div>
+              </section>
             );
           })
         ) : (
@@ -189,26 +189,26 @@ const OrderCard = ({ order }: OrderCardProps) => {
             No item details available
           </p>
         )}
-      </div>
+      </section>
 
       {/* Footer: Payment Method & Total */}
-      <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
+      <section className="mt-4 pt-4 border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
         <span className="text-xs text-gray-500 capitalize">
           Paid via{" "}
           <span className="text-gray-700 dark:text-gray-400 font-medium">
             {formattedPaymentMethod}
           </span>
         </span>
-        <div className="text-right">
+        <section className="text-right">
           <span className="text-[10px] uppercase text-gray-400 dark:text-gray-500 block font-medium">
             Total
           </span>
           <span className="text-gray-900 dark:text-white font-black text-lg font-mono">
             RF {totalAmount.toLocaleString()}
           </span>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };
 

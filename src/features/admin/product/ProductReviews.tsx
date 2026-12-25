@@ -157,23 +157,23 @@ export default function ProductReviews({
                   key={rev.id || Math.random()}
                   className="bg-zinc-50 dark:bg-[#0b0b0b] border border-zinc-200 dark:border-white/5 p-5 rounded-3xl space-y-3"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-zinc-500">
+                  <section className="flex items-center justify-between">
+                    <section className="flex items-center gap-2">
+                      <section className="w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-zinc-500">
                         <User size={16} />
-                      </div>
-                      <div>
+                      </section>
+                      <section>
                         <span className="text-sm font-black uppercase tracking-wide text-zinc-900 dark:text-white block">
                           {displayName}
                         </span>
                         <span className="text-[10px] text-zinc-400 dark:text-gray-500 font-mono">
                           {displayDate}
                         </span>
-                      </div>
-                    </div>
+                      </section>
+                    </section>
 
                     {/* Star Rating Breakdown */}
-                    <div className="flex text-amber-500">
+                    <section className="flex text-amber-500">
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
@@ -181,8 +181,8 @@ export default function ProductReviews({
                           fill={i < rev.rating ? "currentColor" : "none"}
                         />
                       ))}
-                    </div>
-                  </div>
+                    </section>
+                  </section>
 
                   <p className="text-zinc-600 dark:text-gray-400 text-xs leading-relaxed pl-10">
                     {rev.comment}

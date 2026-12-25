@@ -166,20 +166,20 @@ const AdminUserPage = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#050505] rounded-4xl p-4">
+    <section className="min-h-screen flex flex-col md:flex-row bg-[#050505] rounded-4xl p-4">
       {/* Admin Sidebar Navigation */}
       <aside className="w-full md:w-72 mt-2 bg-[#0a0a0a] md:rounded-r-[2.5rem] border-r border-white/5 p-8 flex flex-col space-y-10">
-        <div>
-          <div className="flex items-center gap-3 text-blue-500 mb-2">
+        <section>
+          <section className="flex items-center gap-3 text-blue-500 mb-2">
             <ShieldCheck size={24} />
             <h2 className="font-black uppercase tracking-[0.3em] text-xs">
               Admin.Core
             </h2>
-          </div>
+          </section>
           <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest">
             Live Database Control
           </p>
-        </div>
+        </section>
 
         <nav className="space-y-2 flex-1">
           <NavItem
@@ -200,14 +200,14 @@ const AdminUserPage = () => {
             active={activeTab === "logs"}
             onClick={() => setActiveTab("logs")}
           />
-          <div className="pt-4 mt-4 border-t border-white/5">
+          <section className="pt-4 mt-4 border-t border-white/5">
             <NavItem
               icon={<Settings size={18} />}
               label="Global Config"
               active={activeTab === "config"}
               onClick={() => setActiveTab("config")}
             />
-          </div>
+          </section>
         </nav>
       </aside>
 
@@ -233,7 +233,7 @@ const AdminUserPage = () => {
 
         {activeTab === "config" && <GlobalConfig />}
       </main>
-    </div>
+    </section>
   );
 };
 

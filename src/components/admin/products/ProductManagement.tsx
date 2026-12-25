@@ -55,9 +55,9 @@ export default function ProductManagement() {
     "Active Merchant";
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <section className="space-y-8 animate-in fade-in duration-500">
       {/* Header and List */}
-      <div className="flex justify-between items-end">
+      <section className="flex justify-between items-end">
         <h1 className="text-3xl font-bold text-white uppercase tracking-tighter">
           Product Catalog
         </h1>
@@ -68,19 +68,19 @@ export default function ProductManagement() {
         >
           <Plus size={16} /> New Asset
         </button>
-      </div>
+      </section>
 
       <ProductList onEdit={handleEdit} />
 
       {/* Modal */}
       {isFormOpen && (
-        <div
+        <section
           role="dialog"
           aria-modal="true"
           onClick={handleClose}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
         >
-          <div
+          <section
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-2xl max-h-[90vh] overflow-y-auto"
           >
@@ -91,9 +91,9 @@ export default function ProductManagement() {
               vendorName={resolvedVendorName}
               onClose={handleClose}
             />
-          </div>
-        </div>
+          </section>
+        </section>
       )}
-    </div>
+    </section>
   );
 }

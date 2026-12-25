@@ -651,10 +651,10 @@ export default function AdminOrders() {
   };
 
   return (
-    <div className="py-6 max-w-7xl mx-auto min-h-screen text-zinc-100 relative">
+    <section className="py-6 max-w-7xl mx-auto min-h-screen text-zinc-100 relative">
       {/* Header section */}
-      <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-end mb-8">
-        <div>
+      <section className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-end mb-8">
+        <section>
           <h1 className="text-3xl uppercase font-extrabold text-zinc-100 tracking-tight flex items-center gap-3">
             <ClipboardList className="text-emerald-500" size={32} /> Logistics &amp;
             Commission Ledger
@@ -663,9 +663,9 @@ export default function AdminOrders() {
             Monitor Ingeni Market orders, payment method volumes &amp; amounts,
             returned/refunded volume, and 8% commission on paid orders.
           </p>
-        </div>
+        </section>
 
-        <div className="flex items-center gap-2.5">
+        <section className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={handleExportCsv}
@@ -685,77 +685,77 @@ export default function AdminOrders() {
             />{" "}
             Sync Database
           </button>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Summary Stat Cards */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
-        <div className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
+      <section className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+        <section className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
+          <section className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
             <DollarSign size={16} className="text-emerald-500" /> Paid Volume
-          </div>
-          <div className="mt-3 text-2xl font-extrabold text-zinc-100">
+          </section>
+          <section className="mt-3 text-2xl font-extrabold text-zinc-100">
             {formatRwf(summary.paidVolume)}
-          </div>
+          </section>
           <p className="text-[11px] text-zinc-500 mt-1">
             {summary.paidOrdersCount} of {summary.totalOrders} matching orders
           </p>
-        </div>
+        </section>
 
-        <div className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
+        <section className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
+          <section className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
             <CreditCard size={16} className="text-emerald-500" /> Locked Fee
             (8%)
-          </div>
-          <div className="mt-3 text-2xl font-extrabold text-emerald-400">
+          </section>
+          <section className="mt-3 text-2xl font-extrabold text-emerald-400">
             {formatRwf(summary.lockedCommission)}
-          </div>
+          </section>
           <p className="text-[11px] text-zinc-500 mt-1">
             {summary.lockedOrdersCount} paid &amp; delivered
           </p>
-        </div>
+        </section>
 
-        <div className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
+        <section className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
+          <section className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
             <Package size={16} className="text-blue-400" /> Pipeline Fee (8%)
-          </div>
-          <div className="mt-3 text-2xl font-extrabold text-blue-400">
+          </section>
+          <section className="mt-3 text-2xl font-extrabold text-blue-400">
             {formatRwf(summary.paidCommissionPipeline)}
-          </div>
+          </section>
           <p className="text-[11px] text-zinc-500 mt-1">
             Across active SUCCESS orders
           </p>
-        </div>
+        </section>
 
-        <div className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
+        <section className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
+          <section className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
             <RotateCcw size={16} className="text-orange-400" /> Returned
             Volume
-          </div>
-          <div className="mt-3 text-2xl font-extrabold text-orange-400">
+          </section>
+          <section className="mt-3 text-2xl font-extrabold text-orange-400">
             {formatRwf(summary.returnedVolume)}
-          </div>
+          </section>
           <p className="text-[11px] text-zinc-500 mt-1">
             {summary.returnedOrdersCount} returned / refunded
           </p>
-        </div>
+        </section>
 
-        <div className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
-          <div className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
+        <section className="rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-md p-5 shadow-sm">
+          <section className="flex items-center gap-2 text-zinc-400 text-xs uppercase tracking-wider font-medium">
             <Store size={16} className="text-amber-500" /> Pending Fulfillment
-          </div>
-          <div className="mt-3 text-2xl font-extrabold text-amber-500">
+          </section>
+          <section className="mt-3 text-2xl font-extrabold text-amber-500">
             {summary.pendingOrders}
-          </div>
+          </section>
           <p className="text-[11px] text-zinc-500 mt-1">
             Awaiting dispatch / delivery
           </p>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Payment Method Volume & Amount Breakdown */}
-      <div className="mb-6">
-        <div className="flex items-center justify-between mb-3">
+      <section className="mb-6">
+        <section className="flex items-center justify-between mb-3">
           <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
             Order Volume &amp; Amount by Payment Method
           </h2>
@@ -768,9 +768,9 @@ export default function AdminOrders() {
               Clear payment method filter
             </button>
           )}
-        </div>
+        </section>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {paymentMethodStats.map((stat) => {
             const isSelected = paymentMethodFilter === stat.method;
             return (
@@ -788,7 +788,7 @@ export default function AdminOrders() {
                     : "border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900/80"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
+                <section className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-200">
                     {getMethodIcon(stat.method)}
                     {stat.label}
@@ -797,28 +797,28 @@ export default function AdminOrders() {
                     {stat.orderVolume}{" "}
                     {stat.orderVolume === 1 ? "order" : "orders"}
                   </span>
-                </div>
+                </section>
 
-                <div className="mt-2.5 text-xl font-extrabold text-zinc-100">
+                <section className="mt-2.5 text-xl font-extrabold text-zinc-100">
                   {formatRwf(stat.totalAmount)}
-                </div>
+                </section>
 
-                <div className="mt-1 text-[11px] text-zinc-400">
+                <section className="mt-1 text-[11px] text-zinc-400">
                   Paid:{" "}
                   <strong className="text-emerald-400">
                     {stat.paidVolume}
                   </strong>{" "}
                   ({formatRwf(stat.paidAmount)})
-                </div>
+                </section>
               </button>
             );
           })}
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Search, Payment Method & Payment Status Filter Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-4">
-        <div className="relative flex-1 max-w-md">
+      <section className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-4">
+        <section className="relative flex-1 max-w-md">
           <Search
             size={15}
             className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"
@@ -840,9 +840,9 @@ export default function AdminOrders() {
               <X size={14} />
             </button>
           )}
-        </div>
+        </section>
 
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <section className="flex items-center gap-2.5 flex-wrap">
           <select
             value={paymentMethodFilter}
             onChange={(e) => setPaymentMethodFilter(e.target.value)}
@@ -880,11 +880,11 @@ export default function AdminOrders() {
               </option>
             ))}
           </select>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Status Filter Tabs */}
-      <div className="flex flex-wrap gap-2 mb-6 border-b border-zinc-800 pb-4">
+      <section className="flex flex-wrap gap-2 mb-6 border-b border-zinc-800 pb-4">
         {STATUS_OPTIONS.map((tab) => (
           <button
             type="button"
@@ -899,25 +899,25 @@ export default function AdminOrders() {
             {tab}
           </button>
         ))}
-      </div>
+      </section>
 
       {error && (
-        <div className="p-4 mb-6 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-center gap-2">
+        <section className="p-4 mb-6 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm flex items-center gap-2">
           <ShieldAlert size={18} /> {error}
-        </div>
+        </section>
       )}
 
       {/* Main Table Container */}
-      <div className="bg-zinc-900/50 backdrop-blur-md rounded-3xl shadow-sm border border-zinc-800 overflow-hidden">
+      <section className="bg-zinc-900/50 backdrop-blur-md rounded-3xl shadow-sm border border-zinc-800 overflow-hidden">
         {loading && paginatedOrders.length === 0 ? (
-          <div className="p-20 flex flex-col items-center justify-center text-zinc-500 gap-3">
+          <section className="p-20 flex flex-col items-center justify-center text-zinc-500 gap-3">
             <Loader2 className="animate-spin text-emerald-500" size={36} />
             <p className="text-sm font-medium text-zinc-400">
               Loading transactional registers...
             </p>
-          </div>
+          </section>
         ) : paginatedOrders.length === 0 ? (
-          <div className="p-20 text-center text-zinc-500 space-y-3">
+          <section className="p-20 text-center text-zinc-500 space-y-3">
             <FileText className="mx-auto text-zinc-600" size={48} />
             <p className="text-sm font-medium">
               No order files match the active search or status filters.
@@ -939,10 +939,10 @@ export default function AdminOrders() {
                 Reset All Filters
               </button>
             )}
-          </div>
+          </section>
         ) : (
           <>
-            <div className="overflow-x-auto">
+            <section className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-zinc-900/80 border-b border-zinc-800 text-xs font-bold uppercase text-zinc-400 tracking-wider">
@@ -954,7 +954,7 @@ export default function AdminOrders() {
                     <th className="p-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60 text-sm">
+                <tbody className="sectionide-y sectionide-zinc-800/60 text-sm">
                   {paginatedOrders.map((order) => {
                     const state = getOrderCommissionState(order);
                     const emailInfo = lastEmailByOrderId[order.id];
@@ -969,7 +969,7 @@ export default function AdminOrders() {
                         className="hover:bg-zinc-800/40 transition-colors group"
                       >
                         <td className="p-4">
-                          <div className="flex items-center gap-1.5">
+                          <section className="flex items-center gap-1.5">
                             <span className="font-mono text-xs font-bold text-zinc-200">
                               {orderCode}
                             </span>
@@ -981,26 +981,26 @@ export default function AdminOrders() {
                             >
                               <Copy size={12} />
                             </button>
-                          </div>
-                          <div className="text-xs text-zinc-300 font-medium mt-1">
+                          </section>
+                          <section className="text-xs text-zinc-300 font-medium mt-1">
                             {order.user?.name || "Guest Checkout"}
-                          </div>
-                          <div className="text-[11px] text-zinc-500">
+                          </section>
+                          <section className="text-[11px] text-zinc-500">
                             {order.email || order.user?.email || "No email"}
-                          </div>
+                          </section>
                         </td>
 
                         <td className="p-4 font-mono text-xs">
-                          <div className="font-bold text-zinc-100">
+                          <section className="font-bold text-zinc-100">
                             {formatRwf(state.total)}
-                          </div>
-                          <div className="text-[11px] text-zinc-400 mt-0.5">
+                          </section>
+                          <section className="text-[11px] text-zinc-400 mt-0.5">
                             {getPaymentMethodLabel(method)}
-                          </div>
+                          </section>
                         </td>
 
                         <td className="p-4">
-                          <div className="flex flex-col gap-1.5 items-start">
+                          <section className="flex flex-col gap-1.5 items-start">
                             <span
                               className={getPaymentBadgeClass(
                                 order.paymentStatus,
@@ -1025,11 +1025,11 @@ export default function AdminOrders() {
                                 </option>
                               ))}
                             </select>
-                          </div>
+                          </section>
                         </td>
 
                         <td className="p-4">
-                          <div className="flex flex-col gap-1.5 items-start">
+                          <section className="flex flex-col gap-1.5 items-start">
                             <span className={getStatusBadgeClass(order.status)}>
                               {order.status}
                             </span>
@@ -1065,7 +1065,7 @@ export default function AdminOrders() {
                                 {emailInfo.success ? "Email sent" : "No email"}
                               </span>
                             )}
-                          </div>
+                          </section>
                         </td>
 
                         <td className="p-4 font-mono text-xs">
@@ -1074,19 +1074,19 @@ export default function AdminOrders() {
                               Returned / Refunded
                             </span>
                           ) : state.isPaid ? (
-                            <div className="space-y-0.5">
-                              <div className="text-emerald-400 font-bold">
+                            <section className="space-y-0.5">
+                              <section className="text-emerald-400 font-bold">
                                 Fee: {formatRwf(state.commission)}
-                              </div>
-                              <div className="text-zinc-300">
+                              </section>
+                              <section className="text-zinc-300">
                                 Net: {formatRwf(state.vendorPayout)}
-                              </div>
-                              <div className="text-[10px] text-zinc-500">
+                              </section>
+                              <section className="text-[10px] text-zinc-500">
                                 {state.isLocked
                                   ? "Locked (Delivered)"
                                   : "Awaiting Delivery"}
-                              </div>
-                            </div>
+                              </section>
+                            </section>
                           ) : (
                             <span className="text-zinc-500">
                               Pending payment
@@ -1095,7 +1095,7 @@ export default function AdminOrders() {
                         </td>
 
                         <td className="p-4 text-right">
-                          <div className="inline-flex items-center gap-1.5">
+                          <section className="inline-flex items-center gap-1.5">
                             <button
                               type="button"
                               onClick={() => setSelectedOrder(order)}
@@ -1113,18 +1113,18 @@ export default function AdminOrders() {
                             >
                               <Trash2 size={15} />
                             </button>
-                          </div>
+                          </section>
                         </td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
-            </div>
+            </section>
 
             {/* Pagination Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 border-t border-zinc-800 bg-zinc-900/40 text-xs">
-              <div className="text-zinc-400">
+            <section className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 border-t border-zinc-800 bg-zinc-900/40 text-xs">
+              <section className="text-zinc-400">
                 Showing{" "}
                 <span className="font-bold text-zinc-200">
                   {startItemNumber}
@@ -1136,9 +1136,9 @@ export default function AdminOrders() {
                 of{" "}
                 <span className="font-bold text-zinc-200">{totalItems}</span>{" "}
                 orders
-              </div>
+              </section>
 
-              <div className="flex items-center gap-1.5">
+              <section className="flex items-center gap-1.5">
                 <button
                   type="button"
                   disabled={safeCurrentPage <= 1}
@@ -1186,25 +1186,25 @@ export default function AdminOrders() {
                 >
                   <ChevronRight size={15} />
                 </button>
-              </div>
-            </div>
+              </section>
+            </section>
           </>
         )}
-      </div>
+      </section>
 
       {/* Order Details Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
-              <div>
+        <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+          <section className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-6">
+            <section className="flex items-center justify-between pb-4 border-b border-zinc-800">
+              <section>
                 <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
                   Order Inspection
                 </span>
                 <h2 className="text-xl font-extrabold text-white">
                   {getOrderCode(selectedOrder)}
                 </h2>
-              </div>
+              </section>
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
@@ -1212,48 +1212,48 @@ export default function AdminOrders() {
               >
                 <X size={18} />
               </button>
-            </div>
+            </section>
 
-            <div className="grid sm:grid-cols-2 gap-4 text-xs font-mono">
-              <div className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 space-y-1">
-                <div className="text-zinc-500 uppercase text-[10px]">
+            <section className="grid sm:grid-cols-2 gap-4 text-xs font-mono">
+              <section className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+                <section className="text-zinc-500 uppercase text-[10px]">
                   Customer
-                </div>
-                <div className="text-zinc-100 font-bold">
+                </section>
+                <section className="text-zinc-100 font-bold">
                   {selectedOrder.user?.name || "Guest Checkout"}
-                </div>
-                <div className="text-zinc-400">
+                </section>
+                <section className="text-zinc-400">
                   {selectedOrder.email || selectedOrder.user?.email || "N/A"}
-                </div>
-                <div className="text-zinc-400">
+                </section>
+                <section className="text-zinc-400">
                   {selectedOrder.phoneNumber ||
                     selectedOrder.user?.phone ||
                     "N/A"}
-                </div>
-              </div>
+                </section>
+              </section>
 
-              <div className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 space-y-1">
-                <div className="text-zinc-500 uppercase text-[10px]">
+              <section className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+                <section className="text-zinc-500 uppercase text-[10px]">
                   Settlement &amp; Channel
-                </div>
-                <div className="text-zinc-100 font-bold">
+                </section>
+                <section className="text-zinc-100 font-bold">
                   {getPaymentMethodLabel((selectedOrder as any).paymentMethod)}
-                </div>
-                <div className="text-zinc-400">
+                </section>
+                <section className="text-zinc-400">
                   Payment: {selectedOrder.paymentStatus || "INITIALIZED"}
-                </div>
-                <div className="text-zinc-400">
+                </section>
+                <section className="text-zinc-400">
                   Fulfillment: {selectedOrder.status}
-                </div>
-              </div>
-            </div>
+                </section>
+              </section>
+            </section>
 
-            <div className="space-y-3">
+            <section className="space-y-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
                 <Send size={13} className="text-emerald-400" /> Items &amp;
                 Vendor Attribution
               </h3>
-              <div className="divide-y divide-zinc-800 rounded-2xl bg-zinc-950/60 border border-zinc-800">
+              <section className="sectionide-y sectionide-zinc-800 rounded-2xl bg-zinc-950/60 border border-zinc-800">
                 {(selectedOrder.items || []).map((item, idx) => {
                   const vendorInfo = resolveItemVendorDisplay(
                     item,
@@ -1263,39 +1263,39 @@ export default function AdminOrders() {
                     Number(item.priceAtPurchase || 0) *
                     Number(item.quantity || 1);
                   return (
-                    <div
+                    <section
                       key={item.id || idx}
                       className="p-3.5 flex items-center justify-between gap-4 text-xs font-mono"
                     >
-                      <div>
-                        <div className="font-bold text-zinc-100">
+                      <section>
+                        <section className="font-bold text-zinc-100">
                           {item.product?.title || `Item #${idx + 1}`}
-                        </div>
-                        <div className="text-zinc-400 text-[11px]">
+                        </section>
+                        <section className="text-zinc-400 text-[11px]">
                           Store: {vendorInfo.name}
                           {vendorInfo.meta ? ` (${vendorInfo.meta})` : ""}
-                        </div>
-                        <div className="text-zinc-500 text-[11px]">
+                        </section>
+                        <section className="text-zinc-500 text-[11px]">
                           Qty: {item.quantity || 1} ×{" "}
                           {formatRwf(Number(item.priceAtPurchase || 0))}
-                        </div>
-                      </div>
-                      <div className="font-bold text-emerald-400">
+                        </section>
+                      </section>
+                      <section className="font-bold text-emerald-400">
                         {formatRwf(lineTotal)}
-                      </div>
-                    </div>
+                      </section>
+                    </section>
                   );
                 })}
-              </div>
-            </div>
+              </section>
+            </section>
 
-            <div className="space-y-2">
+            <section className="space-y-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                 Vendor Breakdown
               </h3>
-              <div className="grid sm:grid-cols-2 gap-3 text-xs font-mono">
+              <section className="grid sm:grid-cols-2 gap-3 text-xs font-mono">
                 {buildVendorBreakdown(selectedOrder).map((v) => (
-                  <div
+                  <section
                     key={v.vendorName}
                     className="p-3 rounded-2xl bg-zinc-950/60 border border-zinc-800 flex items-center justify-between"
                   >
@@ -1305,12 +1305,12 @@ export default function AdminOrders() {
                     <span className="text-emerald-400 font-bold">
                       {formatRwf(v.revenue)}
                     </span>
-                  </div>
+                  </section>
                 ))}
-              </div>
-            </div>
+              </section>
+            </section>
 
-            <div className="flex justify-end pt-3 border-t border-zinc-800">
+            <section className="flex justify-end pt-3 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
@@ -1318,10 +1318,10 @@ export default function AdminOrders() {
               >
                 Close
               </button>
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
       )}
-    </div>
+    </section>
   );
 }

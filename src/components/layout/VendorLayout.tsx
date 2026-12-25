@@ -29,8 +29,8 @@ const VendorLayout = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
-  const profileRef = useRef<HTMLDivElement>(null);
-  const notificationRef = useRef<HTMLDivElement>(null);
+  const profileRef = useRef<HTMLOptionElement>(null);
+  const notificationRef = useRef<HTMLOptionElement>(null);
 
   const {
     orders,
@@ -239,10 +239,10 @@ const VendorLayout = () => {
   const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex overflow-hidden font-poppins">
+    <section className="min-h-screen bg-[#050505] text-white flex overflow-hidden font-poppins">
       {/* 1. MOBILE OVERLAY */}
       {isMobileMenuOpen && (
-        <div
+        <section
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
           onClick={closeMenu}
         />
@@ -267,19 +267,19 @@ const VendorLayout = () => {
         </button>
 
         {/* Brand Header */}
-        <div className="mb-8 flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-blue-600/10 border border-blue-500/20 text-blue-400">
+        <section className="mb-8 flex items-center gap-3">
+          <section className="p-2.5 rounded-xl bg-blue-600/10 border border-blue-500/20 text-blue-400">
             <Store size={22} />
-          </div>
-          <div>
+          </section>
+          <section>
             <span className="text-[10px] font-mono uppercase tracking-widest text-blue-400">
               Vendor Portal
             </span>
             <h2 className="font-bold text-base text-white tracking-tight">
               Ingeni Store
             </h2>
-          </div>
-        </div>
+          </section>
+        </section>
 
         {/* Nav Links */}
         <nav className="flex-1 space-y-2 overflow-y-auto">
@@ -299,7 +299,7 @@ const VendorLayout = () => {
                     : "text-gray-400 hover:text-white hover:bg-white/4"
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <section className="flex items-center gap-3">
                   <span
                     className={
                       isActive
@@ -310,7 +310,7 @@ const VendorLayout = () => {
                     {item.icon}
                   </span>
                   <span>{item.name}</span>
-                </div>
+                </section>
                 {item.badge ? (
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] ${
@@ -328,24 +328,24 @@ const VendorLayout = () => {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="pt-6 border-t border-white/10 space-y-3">
-          <div className="px-3 py-2.5 rounded-xl bg-white/2 border border-white/5 font-mono text-xs">
+        <section className="pt-6 border-t border-white/10 space-y-3">
+          <section className="px-3 py-2.5 rounded-xl bg-white/2 border border-white/5 font-mono text-xs">
             <span className="text-gray-500 block text-[10px] uppercase">
               Net Sales Earnings
             </span>
             <span className="text-blue-400 font-bold">RWF {netBalance}</span>
-          </div>
-          <div className="pt-1">
+          </section>
+          <section className="pt-1">
             <Logout />
-          </div>
-        </div>
+          </section>
+        </section>
       </aside>
 
       {/* 3. MAIN CONTENT CONTAINER */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-72">
+      <section className="flex-1 flex flex-col min-w-0 lg:pl-72">
         {/* Top Header Bar */}
         <header className="h-20 bg-[#050505]/80 backdrop-blur-xl border-b border-white/10 px-6 flex items-center justify-between sticky top-0 z-30">
-          <div className="flex items-center gap-4">
+          <section className="flex items-center gap-4">
             <button
               type="button"
               aria-label="Open Mobile Menu"
@@ -354,7 +354,7 @@ const VendorLayout = () => {
             >
               <Menu size={20} />
             </button>
-            <div>
+            <section>
               <h1 className="font-poppins font-bold text-lg text-white">
                 Vendor Console Dashboard
               </h1>
@@ -362,12 +362,12 @@ const VendorLayout = () => {
                 Manage storefront inventory, view metrics, and fulfill customer
                 orders.
               </p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div className="flex items-center gap-3">
+          <section className="flex items-center gap-3">
             {/* NOTIFICATIONS DROPDOWN */}
-            <div className="relative" ref={notificationRef}>
+            <section className="relative" ref={notificationRef}>
               <button
                 type="button"
                 aria-label="Notifications"
@@ -384,24 +384,24 @@ const VendorLayout = () => {
               </button>
 
               {isNotificationsOpen && (
-                <div className="absolute right-0 mt-3 w-80 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-2xl p-4 z-50 font-mono animate-fadeIn">
-                  <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
+                <section className="absolute right-0 mt-3 w-80 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-2xl p-4 z-50 font-mono animate-fadeIn">
+                  <section className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
                     <span className="font-bold text-xs text-white uppercase tracking-wider">
                       Store Activity &amp; Alerts
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-[10px]">
                       {notificationItems.length} New
                     </span>
-                  </div>
+                  </section>
 
-                  <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                  <section className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                     {notificationItems.length === 0 ? (
                       <p className="text-center py-6 text-gray-500 text-xs">
                         No new notifications.
                       </p>
                     ) : (
                       notificationItems.map((n) => (
-                        <div
+                        <section
                           key={n.id}
                           onClick={() => {
                             navigate(n.link);
@@ -409,27 +409,27 @@ const VendorLayout = () => {
                           }}
                           className="p-3 rounded-xl bg-white/2 hover:bg-white/5 border border-white/5 cursor-pointer transition space-y-1"
                         >
-                          <div className="flex items-center justify-between">
+                          <section className="flex items-center justify-between">
                             <span className="font-bold text-white text-xs">
                               {n.title}
                             </span>
                             <span className="text-[10px] text-gray-500">
                               {n.time}
                             </span>
-                          </div>
+                          </section>
                           <p className="text-[11px] text-gray-400 leading-relaxed">
                             {n.desc}
                           </p>
-                        </div>
+                        </section>
                       ))
                     )}
-                  </div>
-                </div>
+                  </section>
+                </section>
               )}
-            </div>
+            </section>
 
             {/* PROFILE DROPDOWN */}
-            <div className="relative" ref={profileRef}>
+            <section className="relative" ref={profileRef}>
               <button
                 type="button"
                 onClick={() => {
@@ -438,23 +438,23 @@ const VendorLayout = () => {
                 }}
                 className="flex items-center gap-3 pl-3 pr-2 py-2 rounded-xl bg-[#0c0c0e] border border-white/10 hover:border-white/20 transition cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-xs">
+                <section className="w-8 h-8 rounded-lg bg-linear-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-xs">
                   {user?.name ? user.name.charAt(0).toUpperCase() : "V"}
-                </div>
-                <div className="text-left hidden sm:block">
+                </section>
+                <section className="text-left hidden sm:block">
                   <span className="block font-bold text-xs text-white truncate max-w-30">
                     {user?.name || "Vendor Partner"}
                   </span>
                   <span className="text-[10px] text-blue-400 font-mono capitalize">
                     {user?.role || "Vendor"}
                   </span>
-                </div>
+                </section>
                 <ChevronDown size={14} className="text-gray-400" />
               </button>
 
               {isProfileOpen && (
-                <div className="absolute right-0 mt-3 w-64 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-2xl p-3 z-50 font-mono animate-fadeIn space-y-2">
-                  <div className="p-3 rounded-xl bg-white/2 border border-white/5 space-y-1">
+                <section className="absolute right-0 mt-3 w-64 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-2xl p-3 z-50 font-mono animate-fadeIn space-y-2">
+                  <section className="p-3 rounded-xl bg-white/2 border border-white/5 space-y-1">
                     <span className="text-gray-400 text-[10px] uppercase block">
                       Signed in as
                     </span>
@@ -464,9 +464,9 @@ const VendorLayout = () => {
                     <span className="inline-block px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[9px] mt-1">
                       Active Storefront
                     </span>
-                  </div>
+                  </section>
 
-                  <div className="space-y-1 pt-1">
+                  <section className="space-y-1 pt-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -490,23 +490,23 @@ const VendorLayout = () => {
                       <Wallet size={15} className="text-emerald-400" />
                       <span>Financial Ledger</span>
                     </button>
-                  </div>
+                  </section>
 
-                  <div className="pt-2 border-t border-white/10">
+                  <section className="pt-2 border-t border-white/10">
                     <Logout />
-                  </div>
-                </div>
+                  </section>
+                </section>
               )}
-            </div>
-          </div>
+            </section>
+          </section>
         </header>
 
         {/* Page Content Panel */}
         <main className="flex-1 p-6 md:p-10 max-w-7xl w-full mx-auto">
           <Outlet />
         </main>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };
 

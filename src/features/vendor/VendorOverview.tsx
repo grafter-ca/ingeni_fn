@@ -320,15 +320,15 @@ export const VendorOverview = () => {
   ];
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <section className="space-y-8 animate-fadeIn">
       {/* Welcome Banner */}
-      <div className="p-8 rounded-3xl bg-linear-to-r from-blue-900/40 via-[#0c0c0e] to-[#0c0c0e] border border-white/10 relative overflow-hidden shadow-2xl">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono text-[10px] uppercase tracking-wider mb-4">
+      <section className="p-8 rounded-3xl bg-linear-to-r from-blue-900/40 via-[#0c0c0e] to-[#0c0c0e] border border-white/10 relative overflow-hidden shadow-2xl">
+        <section className="absolute right-0 top-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+        <section className="relative z-10 max-w-2xl">
+          <section className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono text-[10px] uppercase tracking-wider mb-4">
             <TrendingUp size={12} />
             <span>Storefront Telemetry Active</span>
-          </div>
+          </section>
           <h1 className="font-poppins font-bold text-2xl md:text-4xl text-white tracking-tight mb-2">
             Welcome back,{" "}
             {selectedVendor?.storeName || user?.name || "Vendor"}
@@ -338,134 +338,134 @@ export const VendorOverview = () => {
             clearances, returned or delivered orders, and live customer
             shipments directly from your dashboard.
           </p>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Primary Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map(
           ({ label, value, change, icon: Icon, color }, index) => (
-            <div
+            <section
               key={index}
               className="p-6 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl flex flex-col justify-between"
             >
-              <div className="flex items-center justify-between mb-4">
+              <section className="flex items-center justify-between mb-4">
                 <span className="font-mono text-xs uppercase tracking-wider text-gray-400">
                   {label}
                 </span>
-                <div className={`p-3 rounded-xl border ${color}`}>
+                <section className={`p-3 rounded-xl border ${color}`}>
                   <Icon size={20} />
-                </div>
-              </div>
-              <div>
-                <div className="font-poppins font-bold text-2xl md:text-3xl text-white mb-1 tracking-tight">
+                </section>
+              </section>
+              <section>
+                <section className="font-poppins font-bold text-2xl md:text-3xl text-white mb-1 tracking-tight">
                   {value}
-                </div>
-                <div className="font-mono text-[11px] text-gray-500 flex items-center gap-1">
+                </section>
+                <section className="font-mono text-[11px] text-gray-500 flex items-center gap-1">
                   <ArrowUpRight size={12} className="text-emerald-400" />
                   <span>{change}</span>
-                </div>
-              </div>
-            </div>
+                </section>
+              </section>
+            </section>
           ),
         )}
-      </div>
+      </section>
 
       {/* Paid, Delivered & Returned Orders Breakdown */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {fulfillmentAndPaymentCards.map(
           ({ label, value, subValue, hint, icon: Icon, color }, index) => (
-            <div
+            <section
               key={index}
               className="p-6 rounded-2xl bg-[#0c0c0e] border border-white/10 shadow-xl flex flex-col justify-between"
             >
-              <div className="flex items-center justify-between mb-3">
+              <section className="flex items-center justify-between mb-3">
                 <span className="font-mono text-xs uppercase tracking-wider text-gray-400">
                   {label}
                 </span>
-                <div className={`p-2.5 rounded-xl border ${color}`}>
+                <section className={`p-2.5 rounded-xl border ${color}`}>
                   <Icon size={18} />
-                </div>
-              </div>
-              <div>
-                <div className="flex items-baseline justify-between gap-2 mb-1">
+                </section>
+              </section>
+              <section>
+                <section className="flex items-baseline justify-between gap-2 mb-1">
                   <span className="font-poppins font-bold text-2xl text-white">
                     {value} {value === 1 ? "order" : "orders"}
                   </span>
                   <span className="font-mono text-xs font-bold text-blue-400">
                     {subValue}
                   </span>
-                </div>
+                </section>
                 <p className="font-mono text-[11px] text-gray-500">{hint}</p>
-              </div>
-            </div>
+              </section>
+            </section>
           ),
         )}
-      </div>
+      </section>
 
       {/* Payment Methods Breakdown */}
-      <div className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
-        <div className="flex items-center justify-between mb-5 pb-4 border-b border-white/10">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
+      <section className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
+        <section className="flex items-center justify-between mb-5 pb-4 border-b border-white/10">
+          <section className="flex items-center gap-3">
+            <section className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
               <CreditCard size={18} />
-            </div>
-            <div>
+            </section>
+            <section>
               <h2 className="font-poppins font-bold text-lg text-white">
                 Stats by Payment Method
               </h2>
               <p className="font-mono text-[11px] text-gray-400">
                 Order counts, cleared payments, and volume per payment channel.
               </p>
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
 
         {orderMetrics.paymentMethods.length === 0 ? (
           <p className="text-center py-6 font-mono text-xs text-gray-500">
             No payment method data available yet.
           </p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {orderMetrics.paymentMethods.map((pm) => (
-              <div
+              <section
                 key={pm.method}
                 className="p-4 rounded-2xl bg-white/2 border border-white/10 space-y-2"
               >
-                <div className="flex items-center justify-between">
+                <section className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold uppercase text-white">
                     {pm.method}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-mono text-[10px]">
                     {pm.count} {pm.count === 1 ? "order" : "orders"}
                   </span>
-                </div>
-                <div className="font-poppins font-bold text-xl text-emerald-400">
+                </section>
+                <section className="font-poppins font-bold text-xl text-emerald-400">
                   RWF {pm.amount.toLocaleString()}
-                </div>
+                </section>
                 <p className="font-mono text-[11px] text-gray-400">
                   Paid cleared: {pm.paidCount} / {pm.count}
                 </p>
-              </div>
+              </section>
             ))}
-          </div>
+          </section>
         )}
-      </div>
+      </section>
 
       {/* Recent Orders Preview Section */}
-      <div className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
-        <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-          <div>
+      <section className="rounded-3xl bg-[#0c0c0e] border border-white/10 p-6 shadow-xl">
+        <section className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+          <section>
             <h2 className="font-poppins font-bold text-lg text-white">
               Recent Customer Orders
             </h2>
             <p className="font-mono text-[11px] text-gray-400">
               Latest transactions requiring fulfillment attention.
             </p>
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="overflow-x-auto">
+        <section className="overflow-x-auto">
           <table className="w-full text-left border-collapse font-mono text-xs">
             <thead>
               <tr className="border-b border-white/10 text-gray-500 text-[10px] uppercase tracking-wider">
@@ -476,7 +476,7 @@ export const VendorOverview = () => {
                 <th className="py-3 px-4">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="sectionide-y sectionide-white/5">
               {safeOrders.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="text-center py-8 text-gray-500">
@@ -544,8 +544,8 @@ export const VendorOverview = () => {
               )}
             </tbody>
           </table>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };

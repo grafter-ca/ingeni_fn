@@ -251,20 +251,20 @@ const SystemLogs = () => {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+    <section className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
       {/* Header & Controls */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-        <div>
+      <section className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+        <section>
           <h2 className="text-2xl font-bold tracking-tighter text-white uppercase">
             System Telemetry
           </h2>
           <p className="text-gray-600 text-[10px] font-black uppercase tracking-[0.2em] mt-1">
             Live Audit Trail &amp; Database Event Logs
           </p>
-        </div>
+        </section>
 
-        <div className="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
-          <div className="relative flex-1 md:w-60">
+        <section className="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
+          <section className="relative flex-1 md:w-60">
             <Search
               className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600"
               size={14}
@@ -276,7 +276,7 @@ const SystemLogs = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-          </div>
+          </section>
 
           <select
             value={levelFilter}
@@ -309,27 +309,27 @@ const SystemLogs = () => {
           >
             <Download size={16} />
           </button>
-        </div>
-      </div>
+        </section>
+      </section>
 
       {statusNote && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">
+        <section className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono">
           {statusNote}
-        </div>
+        </section>
       )}
 
       {/* Live Event Chart */}
-      <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-8 relative overflow-hidden shadow-2xl">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-          <div>
+      <section className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-8 relative overflow-hidden shadow-2xl">
+        <section className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+          <section>
             <h3 className="text-xs font-black uppercase tracking-[0.3em] text-white">
               Recorded Event Activity
             </h3>
             <p className="text-[10px] text-gray-600 uppercase tracking-widest mt-1">
               Derived from live log records
             </p>
-          </div>
-          <div className="flex items-center gap-2 bg-[#050505] border border-white/5 p-1.5 rounded-xl">
+          </section>
+          <section className="flex items-center gap-2 bg-[#050505] border border-white/5 p-1.5 rounded-xl">
             <button
               type="button"
               onClick={() => setActiveMetric("requests")}
@@ -352,16 +352,16 @@ const SystemLogs = () => {
             >
               Payload (MB)
             </button>
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div className="h-64 w-full">
+        <section className="h-64 w-full">
           {chartData.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-xs font-mono text-gray-600 uppercase tracking-widest">
+            <section className="h-full flex items-center justify-center text-xs font-mono text-gray-600 uppercase tracking-widest">
               {loading
                 ? "Loading live log series..."
                 : "No live log series available"}
-            </div>
+            </section>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
@@ -403,40 +403,40 @@ const SystemLogs = () => {
               </AreaChart>
             </ResponsiveContainer>
           )}
-        </div>
-      </div>
+        </section>
+      </section>
 
       {/* Terminal View */}
-      <div className="bg-[#050505] border border-white/10 rounded-3xl overflow-hidden shadow-2xl relative">
-        <div className="absolute top-0 right-0 p-8 opacity-[0.02] pointer-events-none">
+      <section className="bg-[#050505] border border-white/10 rounded-3xl overflow-hidden shadow-2xl relative">
+        <section className="absolute top-0 right-0 p-8 opacity-[0.02] pointer-events-none">
           <Terminal size={180} />
-        </div>
+        </section>
 
-        <div className="bg-[#0a0a0a] border-b border-white/5 px-8 py-4 flex items-center justify-between">
-          <div className="flex gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-red-500/20 border border-red-500/40" />
-            <div className="w-2.5 h-2.5 rounded-full bg-amber-500/20 border border-amber-500/40" />
-            <div className="w-2.5 h-2.5 rounded-full bg-green-500/20 border border-green-500/40" />
-          </div>
+        <section className="bg-[#0a0a0a] border-b border-white/5 px-8 py-4 flex items-center justify-between">
+          <section className="flex gap-1.5">
+            <section className="w-2.5 h-2.5 rounded-full bg-red-500/20 border border-red-500/40" />
+            <section className="w-2.5 h-2.5 rounded-full bg-amber-500/20 border border-amber-500/40" />
+            <section className="w-2.5 h-2.5 rounded-full bg-green-500/20 border border-green-500/40" />
+          </section>
           <span className="text-[9px] font-mono text-gray-600 uppercase tracking-widest">
             {loading ? "Syncing..." : `${filteredLogs.length} entries`}
           </span>
-        </div>
+        </section>
 
-        <div className="p-6 font-mono overflow-x-auto custom-scrollbar">
-          <div className="min-w-175 space-y-1">
+        <section className="p-6 font-mono overflow-x-auto custom-scrollbar">
+          <section className="min-w-175 space-y-1">
             {loading && filteredLogs.length === 0 ? (
-              <div className="text-center py-8 text-gray-600 text-xs uppercase tracking-widest flex items-center justify-center gap-2">
+              <section className="text-center py-8 text-gray-600 text-xs uppercase tracking-widest flex items-center justify-center gap-2">
                 <Loader2 size={14} className="animate-spin text-blue-500" />
                 Loading live log stream...
-              </div>
+              </section>
             ) : filteredLogs.length === 0 ? (
-              <div className="text-center py-8 text-gray-600 text-xs uppercase tracking-widest">
+              <section className="text-center py-8 text-gray-600 text-xs uppercase tracking-widest">
                 No log entries found for the current filter.
-              </div>
+              </section>
             ) : (
               filteredLogs.map((log) => (
-                <div
+                <section
                   key={log.id}
                   className="grid grid-cols-12 gap-4 py-2 px-4 rounded-lg hover:bg-white/5 transition-colors border-l border-transparent hover:border-blue-500/30 group"
                 >
@@ -467,33 +467,33 @@ const SystemLogs = () => {
                   <span className="col-span-2 text-right text-gray-700 text-[10px] font-bold uppercase italic truncate">
                     {log.node || "API"}
                   </span>
-                </div>
+                </section>
               ))
             )}
-          </div>
-        </div>
-      </div>
+          </section>
+        </section>
+      </section>
 
       {/* Live Summary Footer */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 flex items-center justify-between">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 flex items-center justify-between">
           <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">
             Total Loaded Events
           </span>
           <span className="text-lg font-mono font-bold text-white">
             {logs.length.toLocaleString()}
           </span>
-        </div>
-        <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 flex items-center justify-between">
+        </section>
+        <section className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 flex items-center justify-between">
           <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">
             Critical / Error Logs
           </span>
           <span className="text-lg font-mono font-bold text-red-500">
             {criticalErrorCount.toLocaleString()}
           </span>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   );
 };
 

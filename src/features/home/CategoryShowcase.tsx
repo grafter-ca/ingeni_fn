@@ -10,7 +10,7 @@ import CategoryCard from "../../features/admin/category/CategoryCard";
 const CategoryShowcase = () => {
   const { categories, fetchCategories, isLoading } = useProductStore();
   const navigate = useNavigate();
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLOptionElement>(null);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ const CategoryShowcase = () => {
       if (scrollContainerRef.current) {
         const container = scrollContainerRef.current;
         // Find the first card item width + gap to scroll by exactly one card
-        const firstCard = container.querySelector("div[data-card-item]") as HTMLElement;
+        const firstCard = container.querySelector("section[data-card-item]") as HTMLElement;
         const cardWidth = firstCard ? firstCard.offsetWidth + 20 : 300; // 20px is approx gap-5
 
         const maxScrollLeft = container.scrollWidth - container.clientWidth;
@@ -45,7 +45,7 @@ const CategoryShowcase = () => {
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
       const container = scrollContainerRef.current;
-      const firstCard = container.querySelector("div[data-card-item]") as HTMLElement;
+      const firstCard = container.querySelector("section[data-card-item]") as HTMLElement;
       const cardWidth = firstCard ? firstCard.offsetWidth + 20 : 300;
 
       container.scrollTo({
@@ -58,7 +58,7 @@ const CategoryShowcase = () => {
   return (
     <section className="px-6 py-4 border-b border-zinc-200 dark:border-white/5 bg-white dark:bg-[#050505] relative overflow-hidden transition-colors">
       {/* Background Glow matching your blue/green/gray theme */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-75 bg-blue-600/3 dark:bg-emerald-600/3 rounded-full blur-[140px] pointer-events-none" />
+      <section className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-75 bg-blue-600/3 dark:bg-emerald-600/3 rounded-full blur-[140px] pointer-events-none" />
 
       <article className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
@@ -70,12 +70,12 @@ const CategoryShowcase = () => {
           transition={{ duration: 0.6 }}
         >
           <section className="flex flex-col gap-1">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 mb-3 backdrop-blur-md shadow-inner">
+            <section className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 mb-3 backdrop-blur-md shadow-inner">
               <Layers size={14} className="text-blue-600 dark:text-emerald-400" />
               <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-600 dark:text-gray-300">
                 Explore Marketplace
               </p>
-            </div>
+            </section>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white font-poppins">
               Shop by Category
             </h2>
@@ -123,14 +123,14 @@ const CategoryShowcase = () => {
         >
           {isLoading ? (
             Array.from({ length: 6 }).map((_, idx) => (
-              <div key={idx} data-card-item className="min-w-65 sm:min-w-70 snap-start shrink-0">
+              <section key={idx} data-card-item className="min-w-65 sm:min-w-70 snap-start shrink-0">
                 <CategorySkeleton />
-              </div>
+              </section>
             ))
           ) : categories.length === 0 ? (
             <section className="flex gap-5 w-full overflow-x-auto no-scrollbar" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
-              <div data-card-item className="min-w-70 sm:min-w-[320px] p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#0a0a0a] flex flex-col justify-between shrink-0 shadow-sm">
-                <div>
+              <section data-card-item className="min-w-70 sm:min-w-[320px] p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#0a0a0a] flex flex-col justify-between shrink-0 shadow-sm">
+                <section>
                   <span className="inline-block px-2.5 py-1 rounded-md text-[10px] font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400 mb-3">
                     Notice
                   </span>
@@ -140,8 +140,8 @@ const CategoryShowcase = () => {
                   <p className="text-xs text-zinc-500 dark:text-gray-400">
                     Check back soon as our vendors add new product categories to explore.
                   </p>
-                </div>
-              </div>
+                </section>
+              </section>
             </section>
           ) : (
             categories.map((cat: any) => {
@@ -152,7 +152,7 @@ const CategoryShowcase = () => {
                 : [];
 
               return (
-                <div
+                <section
                   key={cat.id}
                   data-card-item
                   className="min-w-65 sm:min-w-70 max-w-75 snap-start shrink-0"
@@ -168,7 +168,7 @@ const CategoryShowcase = () => {
                     itemCount={itemCount}
                     onClick={() => navigate(`/products?categoryId=${cat.id}`)}
                   />
-                </div>
+                </section>
               );
             })
           )}
