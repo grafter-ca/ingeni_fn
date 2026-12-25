@@ -26,6 +26,10 @@ import {
   Banknote,
   Smartphone,
   Trash2,
+  ExternalLink,
+  Image as ImageIcon,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import type { Order, OrderItem } from "../../../types/api";
 import toast from "react-hot-toast";
@@ -94,6 +98,46 @@ const getPaymentMethodLabel = (method?: string) => {
   );
 };
 
+const getPaymentProofUrl = (order?: any | null): string | null => {
+  if (!order) return null;
+  const candidate =
+    order.paymentProofUrl ||
+    order.paymentProof?.url ||
+    order.payment?.paymentProofUrl ||
+    null;
+  if (!candidate || typeof candidate !== "string") return null;
+  const trimmed = candidate.trim();
+  return trimmed.length > 0 ? trimmed : null;
+};
+
+const getPaymentTxRef = (order?: any | null): string | null => {
+  if (!order) return null;
+  return (
+    order.paymentProof?.transactionRef ||
+    order.payment?.transactionRef ||
+    order.transactionRef ||
+    null
+  );
+};
+
+const getPaymentProvider = (order?: any | null): string => {
+  if (!order) return "N/A";
+  return (
+    order.paymentProof?.provider ||
+    order.payment?.provider ||
+    getPaymentMethodLabel(order.paymentMethod)
+  );
+};
+
+const isLikelyImageUrl = (url: string): boolean => {
+  const clean = url.split("?")[0].toLowerCase();
+  return (
+    /\.(png|jpe?g|webp|gif|avif|bmp|svg)$/.test(clean) ||
+    clean.includes("/image/upload/") ||
+    clean.startsWith("data:image/")
+  );
+};
+
 export default function AdminOrders() {
   const {
     fetchAllOrders,
@@ -119,6 +163,8 @@ export default function AdminOrders() {
     Boolean(user?.id) && ADMIN_ALLOWED_ROLES.has(normalizedRole);
 
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [proofPreviewOrder, setProofPreviewOrder] = useState<Order | null>(null);
+  const [proofZoomed, setProofZoomed] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(
     null,
@@ -141,6 +187,21 @@ export default function AdminOrders() {
     }
     void fetchAllOrders();
   }, [isAuthLoading, canAccessAdminOrders, fetchAllOrders]);
+
+  useEffect(() => {
+    if (!proofPreviewOrder) {
+      setProofZoomed(false);
+      return;
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setProofPreviewOrder(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [proofPreviewOrder]);
 
   const getOrderCode = (order: Order) =>
     (order as any).orderNumber || `#${order.id.slice(-8).toUpperCase()}`;
@@ -235,6 +296,7 @@ export default function AdminOrders() {
       const methodText = getPaymentMethodLabel(
         (order as any).paymentMethod,
       ).toLowerCase();
+      const txRef = (getPaymentTxRef(order) || "").toLowerCase();
       const vendorNames = (order.items || [])
         .map((it) => getVendorLabel(it).toLowerCase())
         .join(" ");
@@ -246,15 +308,11 @@ export default function AdminOrders() {
         email.includes(q) ||
         phone.includes(q) ||
         methodText.includes(q) ||
+        txRef.includes(q) ||
         vendorNames.includes(q)
       );
     });
-  }, [
-    filteredOrders,
-    searchQuery,
-    paymentFilter,
-    paymentMethodFilter,
-  ]);
+  }, [filteredOrders, searchQuery, paymentFilter, paymentMethodFilter]);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -421,6 +479,8 @@ export default function AdminOrders() {
       "Email",
       "Phone",
       "Payment Method",
+      "Payment Proof URL",
+      "Transaction Ref",
       "Total (RWF)",
       "Returned / Refunded",
       "Paid Order",
@@ -439,6 +499,8 @@ export default function AdminOrders() {
         order.email || order.user?.email || "N/A",
         order.phoneNumber || order.user?.phone || "N/A",
         getPaymentMethodLabel((order as any).paymentMethod),
+        getPaymentProofUrl(order) || "",
+        getPaymentTxRef(order) || "",
         state.total,
         state.isReturned ? "YES" : "NO",
         state.isPaid ? "YES" : "NO",
@@ -650,6 +712,8 @@ export default function AdminOrders() {
     return Array.from(grouped.values());
   };
 
+  const previewProofUrl = getPaymentProofUrl(proofPreviewOrder);
+
   return (
     <section className="py-6 max-w-7xl mx-auto min-h-screen text-zinc-100 relative">
       {/* Header section */}
@@ -661,7 +725,8 @@ export default function AdminOrders() {
           </h1>
           <p className="text-zinc-400 text-sm mt-1">
             Monitor Ingeni Market orders, payment method volumes &amp; amounts,
-            returned/refunded volume, and 8% commission on paid orders.
+            payment proofs, returned/refunded volume, and 8% commission on paid
+            orders.
           </p>
         </section>
 
@@ -827,7 +892,7 @@ export default function AdminOrders() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search order #, customer, email, phone, or store..."
+            placeholder="Search order #, customer, email, phone, tx ref, or store..."
             className="w-full bg-zinc-900/80 border border-zinc-800 rounded-2xl pl-10 pr-9 py-2.5 text-xs text-zinc-100 focus:outline-none focus:border-emerald-500 transition"
           />
           {searchQuery && (
@@ -948,13 +1013,14 @@ export default function AdminOrders() {
                   <tr className="bg-zinc-900/80 border-b border-zinc-800 text-xs font-bold uppercase text-zinc-400 tracking-wider">
                     <th className="p-4">Order / Customer</th>
                     <th className="p-4">Total Amount</th>
+                    <th className="p-4">Payment Proof</th>
                     <th className="p-4">Payment</th>
                     <th className="p-4">Fulfillment</th>
                     <th className="p-4">Commission (8%) &amp; Payout</th>
                     <th className="p-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="sectionide-y sectionide-zinc-800/60 text-sm">
+                <tbody className="divide-y divide-zinc-800/60 text-sm">
                   {paginatedOrders.map((order) => {
                     const state = getOrderCommissionState(order);
                     const emailInfo = lastEmailByOrderId[order.id];
@@ -962,6 +1028,8 @@ export default function AdminOrders() {
                     const method = (order as any).paymentMethod as
                       | PaymentMethod
                       | undefined;
+                    const proofUrl = getPaymentProofUrl(order);
+                    const txRef = getPaymentTxRef(order);
 
                     return (
                       <tr
@@ -997,6 +1065,44 @@ export default function AdminOrders() {
                           <section className="text-[11px] text-zinc-400 mt-0.5">
                             {getPaymentMethodLabel(method)}
                           </section>
+                        </td>
+
+                        {/* Clickable Payment Proof Column */}
+                        <td className="p-4 text-xs">
+                          {proofUrl ? (
+                            <button
+                              type="button"
+                              onClick={() => setProofPreviewOrder(order)}
+                              title="Click to inspect payment proof clearly"
+                              className="group/proof flex items-center gap-2.5 p-1.5 pr-3 rounded-xl bg-zinc-800/70 hover:bg-emerald-500/15 border border-zinc-700 hover:border-emerald-500/40 transition cursor-pointer text-left"
+                            >
+                              {isLikelyImageUrl(proofUrl) ? (
+                                <img
+                                  src={proofUrl}
+                                  alt={`Payment proof for ${orderCode}`}
+                                  className="w-11 h-11 rounded-lg object-cover border border-zinc-700 shrink-0 group-hover/proof:scale-105 transition"
+                                />
+                              ) : (
+                                <span className="w-11 h-11 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                  <ImageIcon size={17} />
+                                </span>
+                              )}
+                              <span className="flex flex-col min-w-0">
+                                <span className="text-[11px] font-bold text-emerald-300 group-hover/proof:text-white inline-flex items-center gap-1">
+                                  View Proof <ZoomIn size={11} />
+                                </span>
+                                {txRef && (
+                                  <span className="text-[10px] font-mono text-zinc-400 truncate max-w-[110px]">
+                                    {txRef}
+                                  </span>
+                                )}
+                              </span>
+                            </button>
+                          ) : (
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-zinc-800/50 border border-zinc-800 text-[11px] text-zinc-500">
+                              No proof
+                            </span>
+                          )}
                         </td>
 
                         <td className="p-4">
@@ -1111,7 +1217,11 @@ export default function AdminOrders() {
                               className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition cursor-pointer disabled:opacity-50"
                               title="Delete / Cancel Order"
                             >
-                              <Trash2 size={15} />
+                              {deletingOrderId === order.id ? (
+                                <Loader2 size={15} className="animate-spin" />
+                              ) : (
+                                <Trash2 size={15} />
+                              )}
                             </button>
                           </section>
                         </td>
@@ -1192,136 +1302,347 @@ export default function AdminOrders() {
         )}
       </section>
 
-      {/* Order Details Modal */}
-      {selectedOrder && (
-        <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <section className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-6">
-            <section className="flex items-center justify-between pb-4 border-b border-zinc-800">
-              <section>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
-                  Order Inspection
+      {/* Payment Proof Lightbox Modal */}
+      {proofPreviewOrder && previewProofUrl && (
+        <section
+          onClick={() => setProofPreviewOrder(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+        >
+          <section
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl max-h-[92vh] rounded-3xl bg-zinc-950 border border-zinc-800 shadow-2xl overflow-hidden flex flex-col"
+          >
+            <section className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-zinc-800 text-xs">
+              <div>
+                <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-bold block">
+                  Admin Payment Proof Verification
                 </span>
-                <h2 className="text-xl font-extrabold text-white">
-                  {getOrderCode(selectedOrder)}
-                </h2>
-              </section>
-              <button
-                type="button"
-                onClick={() => setSelectedOrder(null)}
-                className="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer"
-              >
-                <X size={18} />
-              </button>
-            </section>
+                <h3 className="text-base font-bold text-white">
+                  Order {getOrderCode(proofPreviewOrder)}
+                </h3>
+                <p className="text-[11px] text-zinc-400 mt-0.5">
+                  Ref:{" "}
+                  <span className="text-zinc-200 font-mono">
+                    {getPaymentTxRef(proofPreviewOrder) || "N/A"}
+                  </span>{" "}
+                  · Payment State:{" "}
+                  <span className="text-amber-300 font-semibold">
+                    {proofPreviewOrder.paymentStatus || "INITIALIZED"}
+                  </span>
+                </p>
+              </div>
 
-            <section className="grid sm:grid-cols-2 gap-4 text-xs font-mono">
-              <section className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 space-y-1">
-                <section className="text-zinc-500 uppercase text-[10px]">
-                  Customer
-                </section>
-                <section className="text-zinc-100 font-bold">
-                  {selectedOrder.user?.name || "Guest Checkout"}
-                </section>
-                <section className="text-zinc-400">
-                  {selectedOrder.email || selectedOrder.user?.email || "N/A"}
-                </section>
-                <section className="text-zinc-400">
-                  {selectedOrder.phoneNumber ||
-                    selectedOrder.user?.phone ||
-                    "N/A"}
-                </section>
-              </section>
-
-              <section className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 space-y-1">
-                <section className="text-zinc-500 uppercase text-[10px]">
-                  Settlement &amp; Channel
-                </section>
-                <section className="text-zinc-100 font-bold">
-                  {getPaymentMethodLabel((selectedOrder as any).paymentMethod)}
-                </section>
-                <section className="text-zinc-400">
-                  Payment: {selectedOrder.paymentStatus || "INITIALIZED"}
-                </section>
-                <section className="text-zinc-400">
-                  Fulfillment: {selectedOrder.status}
-                </section>
-              </section>
-            </section>
-
-            <section className="space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
-                <Send size={13} className="text-emerald-400" /> Items &amp;
-                Vendor Attribution
-              </h3>
-              <section className="sectionide-y sectionide-zinc-800 rounded-2xl bg-zinc-950/60 border border-zinc-800">
-                {(selectedOrder.items || []).map((item, idx) => {
-                  const vendorInfo = resolveItemVendorDisplay(
-                    item,
-                    selectedOrder,
-                  );
-                  const lineTotal =
-                    Number(item.priceAtPurchase || 0) *
-                    Number(item.quantity || 1);
-                  return (
-                    <section
-                      key={item.id || idx}
-                      className="p-3.5 flex items-center justify-between gap-4 text-xs font-mono"
-                    >
-                      <section>
-                        <section className="font-bold text-zinc-100">
-                          {item.product?.title || `Item #${idx + 1}`}
-                        </section>
-                        <section className="text-zinc-400 text-[11px]">
-                          Store: {vendorInfo.name}
-                          {vendorInfo.meta ? ` (${vendorInfo.meta})` : ""}
-                        </section>
-                        <section className="text-zinc-500 text-[11px]">
-                          Qty: {item.quantity || 1} ×{" "}
-                          {formatRwf(Number(item.priceAtPurchase || 0))}
-                        </section>
-                      </section>
-                      <section className="font-bold text-emerald-400">
-                        {formatRwf(lineTotal)}
-                      </section>
-                    </section>
-                  );
-                })}
-              </section>
-            </section>
-
-            <section className="space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                Vendor Breakdown
-              </h3>
-              <section className="grid sm:grid-cols-2 gap-3 text-xs font-mono">
-                {buildVendorBreakdown(selectedOrder).map((v) => (
-                  <section
-                    key={v.vendorName}
-                    className="p-3 rounded-2xl bg-zinc-950/60 border border-zinc-800 flex items-center justify-between"
+              <section className="flex items-center gap-2">
+                {isLikelyImageUrl(previewProofUrl) && (
+                  <button
+                    type="button"
+                    onClick={() => setProofZoomed((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 cursor-pointer"
                   >
-                    <span className="text-zinc-200 font-semibold">
-                      {v.vendorName}
-                    </span>
-                    <span className="text-emerald-400 font-bold">
-                      {formatRwf(v.revenue)}
-                    </span>
-                  </section>
-                ))}
+                    {proofZoomed ? <ZoomOut size={14} /> : <ZoomIn size={14} />}
+                    {proofZoomed ? "Fit" : "Zoom"}
+                  </button>
+                )}
+                <a
+                  href={previewProofUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
+                >
+                  Open Original <ExternalLink size={14} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setProofPreviewOrder(null)}
+                  className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
               </section>
             </section>
 
-            <section className="flex justify-end pt-3 border-t border-zinc-800">
-              <button
-                type="button"
-                onClick={() => setSelectedOrder(null)}
-                className="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white cursor-pointer"
-              >
-                Close
-              </button>
+            <section className="flex-1 overflow-auto p-6 bg-black flex items-center justify-center">
+              {isLikelyImageUrl(previewProofUrl) ? (
+                <img
+                  src={previewProofUrl}
+                  alt={`Payment proof for ${getOrderCode(proofPreviewOrder)}`}
+                  onClick={() => setProofZoomed((prev) => !prev)}
+                  className={`rounded-2xl border border-zinc-800 transition-all ${
+                    proofZoomed
+                      ? "max-w-none w-[160%] h-auto cursor-zoom-out"
+                      : "max-w-full max-h-[70vh] object-contain cursor-zoom-in"
+                  }`}
+                />
+              ) : (
+                <iframe
+                  src={previewProofUrl}
+                  title={`Payment proof document for ${getOrderCode(proofPreviewOrder)}`}
+                  className="w-full h-[68vh] rounded-2xl border border-zinc-800 bg-white"
+                />
+              )}
             </section>
           </section>
         </section>
       )}
+
+      {/* Order Details Modal */}
+      {selectedOrder &&
+        (() => {
+          const detailProofUrl = getPaymentProofUrl(selectedOrder);
+          const detailTxRef = getPaymentTxRef(selectedOrder) || "N/A";
+          const detailProvider = getPaymentProvider(selectedOrder);
+          const vendorGroups = buildVendorBreakdown(selectedOrder);
+          const state = getOrderCommissionState(selectedOrder);
+
+          return (
+            <section
+              onClick={() => setSelectedOrder(null)}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+            >
+              <section
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl space-y-6"
+              >
+                <section className="flex items-center justify-between pb-4 border-b border-zinc-800">
+                  <section>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
+                      Order Inspection &amp; Audit
+                    </span>
+                    <h2 className="text-xl font-extrabold text-white">
+                      {getOrderCode(selectedOrder)}
+                    </h2>
+                  </section>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedOrder(null)}
+                    className="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer"
+                  >
+                    <X size={18} />
+                  </button>
+                </section>
+
+                <section className="grid sm:grid-cols-2 gap-4 text-xs font-mono">
+                  <section className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+                    <section className="text-zinc-500 uppercase text-[10px]">
+                      Customer
+                    </section>
+                    <section className="text-zinc-100 font-bold">
+                      {selectedOrder.user?.name || "Guest Checkout"}
+                    </section>
+                    <section className="text-zinc-400">
+                      {selectedOrder.email || selectedOrder.user?.email || "N/A"}
+                    </section>
+                    <section className="text-zinc-400">
+                      {selectedOrder.phoneNumber ||
+                        selectedOrder.user?.phone ||
+                        "N/A"}
+                    </section>
+                  </section>
+
+                  <section className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+                    <section className="text-zinc-500 uppercase text-[10px]">
+                      Settlement &amp; Channel
+                    </section>
+                    <section className="text-zinc-100 font-bold">
+                      {getPaymentMethodLabel(
+                        (selectedOrder as any).paymentMethod,
+                      )}
+                    </section>
+                    <section className="text-zinc-400">
+                      Payment: {selectedOrder.paymentStatus || "INITIALIZED"}
+                    </section>
+                    <section className="text-zinc-400">
+                      Fulfillment: {selectedOrder.status}
+                    </section>
+                  </section>
+                </section>
+
+                {/* Payment Proof Verification Section */}
+                <section className="space-y-2.5">
+                  <section className="flex items-center justify-between">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      Payment Proof
+                    </h3>
+                    <span
+                      className={getPaymentBadgeClass(
+                        selectedOrder.paymentStatus,
+                      )}
+                    >
+                      {selectedOrder.paymentStatus || "INITIALIZED"}
+                    </span>
+                  </section>
+
+                  <section className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 text-xs font-mono space-y-3">
+                    {detailProofUrl ? (
+                      <section className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        {isLikelyImageUrl(detailProofUrl) ? (
+                          <button
+                            type="button"
+                            onClick={() => setProofPreviewOrder(selectedOrder)}
+                            title="Click to inspect full-size proof"
+                            className="group relative rounded-xl overflow-hidden border border-zinc-700 hover:border-emerald-500/60 cursor-pointer shrink-0"
+                          >
+                            <img
+                              src={detailProofUrl}
+                              alt={`Payment proof for ${getOrderCode(selectedOrder)}`}
+                              className="w-40 h-28 object-cover group-hover:scale-105 transition"
+                            />
+                            <span className="inset-x-0 bottom-0 absolute bg-black/75 text-white text-[10px] py-1 flex items-center justify-center gap-1">
+                              <ZoomIn size={11} /> Inspect
+                            </span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setProofPreviewOrder(selectedOrder)}
+                            className="w-40 h-28 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 flex flex-col items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                          >
+                            <ImageIcon size={22} />
+                            <span className="text-[10px] font-bold">
+                              Preview Proof
+                            </span>
+                          </button>
+                        )}
+
+                        <section className="space-y-1.5 min-w-0 flex-1">
+                          <p className="text-zinc-400">
+                            Provider:{" "}
+                            <span className="text-white font-bold">
+                              {detailProvider}
+                            </span>
+                          </p>
+                          <p className="text-zinc-400">
+                            Transaction Ref:{" "}
+                            <span className="text-emerald-300 font-bold">
+                              {detailTxRef}
+                            </span>
+                          </p>
+                          <p className="text-zinc-500 break-all text-[11px]">
+                            {detailProofUrl}
+                          </p>
+                          <section className="flex flex-wrap items-center gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => setProofPreviewOrder(selectedOrder)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer"
+                            >
+                              <ZoomIn size={12} /> Full-Screen Lightbox
+                            </button>
+                            <a
+                              href={detailProofUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px]"
+                            >
+                              <ExternalLink size={12} /> Open Original
+                            </a>
+                          </section>
+                        </section>
+                      </section>
+                    ) : (
+                      <p className="text-zinc-500">
+                        No payment proof uploaded for this order yet.
+                      </p>
+                    )}
+                  </section>
+                </section>
+
+                <section className="space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+                    <Send size={13} className="text-emerald-400" /> Items &amp;
+                    Vendor Attribution
+                  </h3>
+                  <section className="divide-y divide-zinc-800 rounded-2xl bg-zinc-950/60 border border-zinc-800">
+                    {(selectedOrder.items || []).map((item, idx) => {
+                      const vendorInfo = resolveItemVendorDisplay(
+                        item,
+                        selectedOrder,
+                      );
+                      const lineTotal =
+                        Number(item.priceAtPurchase || 0) *
+                        Number(item.quantity || 1);
+                      return (
+                        <section
+                          key={item.id || idx}
+                          className="p-3.5 flex items-center justify-between gap-4 text-xs font-mono"
+                        >
+                          <section>
+                            <section className="font-bold text-zinc-100">
+                              {item.product?.title || `Item #${idx + 1}`}
+                            </section>
+                            <section className="text-zinc-400 text-[11px]">
+                              Store: {vendorInfo.name}
+                              {vendorInfo.meta ? ` (${vendorInfo.meta})` : ""}
+                            </section>
+                            <section className="text-zinc-500 text-[11px]">
+                              Qty: {item.quantity || 1} ×{" "}
+                              {formatRwf(Number(item.priceAtPurchase || 0))}
+                            </section>
+                          </section>
+                          <section className="font-bold text-emerald-400">
+                            {formatRwf(lineTotal)}
+                          </section>
+                        </section>
+                      );
+                    })}
+                  </section>
+                </section>
+
+                <section className="space-y-2">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    Vendor Breakdown
+                  </h3>
+                  <section className="grid sm:grid-cols-2 gap-3 text-xs font-mono">
+                    {vendorGroups.map((v) => (
+                      <section
+                        key={v.vendorName}
+                        className="p-3 rounded-2xl bg-zinc-950/60 border border-zinc-800 flex items-center justify-between"
+                      >
+                        <span className="text-zinc-200 font-semibold">
+                          {v.vendorName}
+                        </span>
+                        <span className="text-emerald-400 font-bold">
+                          {formatRwf(v.revenue)}
+                        </span>
+                      </section>
+                    ))}
+                  </section>
+                </section>
+
+                <section className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 text-xs font-mono space-y-2">
+                  <section className="flex justify-between text-zinc-400">
+                    <span>Gross Order Total:</span>
+                    <span className="text-white font-bold">
+                      {formatRwf(state.total)}
+                    </span>
+                  </section>
+                  <section className="flex justify-between text-zinc-400">
+                    <span>Platform Commission (8%):</span>
+                    <span className="text-emerald-400 font-bold">
+                      {formatRwf(state.commission)}
+                    </span>
+                  </section>
+                  <section className="flex justify-between text-zinc-400">
+                    <span>Vendor Net Share (92%):</span>
+                    <span className="text-blue-400 font-bold">
+                      {formatRwf(state.vendorPayout)}
+                    </span>
+                  </section>
+                </section>
+
+                <section className="flex justify-end pt-3 border-t border-zinc-800">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedOrder(null)}
+                    className="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </section>
+              </section>
+            </section>
+          );
+        })()}
     </section>
   );
 }

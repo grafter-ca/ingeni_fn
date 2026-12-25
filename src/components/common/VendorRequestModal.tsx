@@ -92,7 +92,6 @@ export default function VendorRequestModal({
   return (
     <AnimatePresence>
       <section className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto select-none">
-        {/* Backdrop */}
         <motion.section
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -101,7 +100,6 @@ export default function VendorRequestModal({
           className="fixed inset-0 bg-black/70 dark:bg-black/80 backdrop-blur-md transition-colors"
         />
 
-        {/* Modal Container */}
         <motion.section
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -109,10 +107,8 @@ export default function VendorRequestModal({
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-zinc-200 dark:border-white/15 rounded-4xl w-full max-w-lg p-6 sm:p-8 relative shadow-2xl shadow-black/20 dark:shadow-black/90 overflow-hidden z-10 my-auto max-h-[90vh] overflow-y-auto"
         >
-          {/* Subtle Ambient Glow */}
           <section className="absolute -top-24 -right-24 w-48 h-48 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
-          {/* Close Button */}
           <button
             type="button"
             onClick={onClose}
@@ -123,7 +119,6 @@ export default function VendorRequestModal({
             <X size={18} />
           </button>
 
-          {/* CASE 1: USER IS NOT LOGGED IN */}
           {!user?.user?.id ? (
             <section className="text-center py-4 sm:py-6">
               <section className="w-14 h-14 bg-blue-600/10 border border-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 text-blue-600 dark:text-blue-400 shadow-inner">
@@ -159,7 +154,6 @@ export default function VendorRequestModal({
               </section>
             </section>
           ) : submitted ? (
-            /* CASE 2: SUCCESS STATE */
             <section className="text-center py-4 sm:py-6">
               <section className="w-14 h-14 bg-emerald-600/10 border border-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 text-emerald-600 dark:text-emerald-400 shadow-inner">
                 <Store size={24} />
@@ -184,7 +178,6 @@ export default function VendorRequestModal({
               />
             </section>
           ) : (
-            /* CASE 3: LOGGED IN - SHOW FORM */
             <section>
               <section className="flex items-center gap-3.5 mb-6 pr-8">
                 <section className="w-12 h-12 bg-blue-600/10 border border-blue-500/20 rounded-2xl flex items-center justify-center shrink-0 text-blue-600 dark:text-blue-400 shadow-inner">
@@ -211,7 +204,6 @@ export default function VendorRequestModal({
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Store / Business Name */}
                 <section>
                   <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
                     <Building2 size={12} className="text-blue-500" />
@@ -228,7 +220,6 @@ export default function VendorRequestModal({
                   />
                 </section>
 
-                {/* Phone & MoMo Code */}
                 <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <section>
                     <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
@@ -262,7 +253,6 @@ export default function VendorRequestModal({
                   </section>
                 </section>
 
-                {/* Business Address / Location */}
                 <section>
                   <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
                     <MapPin size={12} className="text-blue-500" />
@@ -279,7 +269,6 @@ export default function VendorRequestModal({
                   />
                 </section>
 
-                {/* Business Description & Inventory Scope */}
                 <section>
                   <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
                     <Sparkles size={12} className="text-blue-500" />
