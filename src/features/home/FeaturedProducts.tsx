@@ -45,17 +45,9 @@ const FeaturedProducts = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <section>
-            <section className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 mb-3 backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
-              <p className="text-[11px] font-semibold tracking-wide text-zinc-600 dark:text-gray-400">
-                Curated Array
-              </p>
-            </section>
             <h2 className="font-bold text-2xl md:text-4xl text-zinc-900 dark:text-white tracking-tight">
-              Featured Matrix
+              Featured Products
             </h2>
-          </section>
 
           <button
             onClick={() => navigate("/products")}
@@ -77,7 +69,7 @@ const FeaturedProducts = () => {
             ))}
           </section>
         ) : (
-          <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+          <section className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
             {featured.map((product, i) => (
               <motion.section
                 key={product.id}

@@ -40,12 +40,12 @@ const About = () => {
     <section className="font-sans bg-[#050505] text-gray-100 min-h-screen selection:bg-blue-500/30 relative overflow-hidden">
 
       {/* Solid Backdrop Glow Effect (No Gradients) */}
-      <section className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-blue-600/[0.03] rounded-full blur-[160px] pointer-events-none" />
-      <section className="absolute top-[40%] right-[-10%] w-[500px] h-[500px] bg-blue-600/[0.02] rounded-full blur-[150px] pointer-events-none" />
+      <section className="absolute top-0 left-1/2 -translate-x-1/2 w-225 h-100 bg-blue-600/3 rounded-full blur-[160px] pointer-events-none" />
+      <section className="absolute top-[40%] right-[-10%] w-125 h-125 bg-blue-600/2 rounded-full blur-[150px] pointer-events-none" />
 
       {/* ── Hero (With proper top spacing) ── */}
       <section className="flex flex-col items-center justify-center text-center px-6 pt-16 pb-10 border-b border-white/10 relative z-10">
-        <section className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 mb-6 backdrop-blur-md shadow-inner">
+        <section className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-md shadow-inner">
           <Terminal size={14} className="text-blue-400" />
           <span className="text-[11px] uppercase font-mono tracking-widest text-gray-300">
             Platform Manifesto // Rwandan Commerce
@@ -82,7 +82,7 @@ const About = () => {
       </section>
 
       {/* ── Vendor Financial Command Section ── */}
-      <section className="bg-white/[0.01] px-6 py-20 border-b border-white/10 relative z-10">
+      <section className="bg-white/1 px-6 py-20 border-b border-white/10 relative z-10">
         <section className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <section>
             <section className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 mb-4 backdrop-blur-md">
@@ -116,15 +116,15 @@ const About = () => {
               <span className="px-2.5 py-1 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono text-[10px]">Active</span>
             </section>
             <section className="space-y-3 font-mono text-xs text-gray-300">
-              <section className="flex justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5">
+              <section className="flex justify-between p-3 rounded-lg bg-white/2 border border-white/5">
                 <span>Active Vendor Portals:</span>
                 <span className="text-blue-400 font-bold">Online</span>
               </section>
-              <section className="flex justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5">
+              <section className="flex justify-between p-3 rounded-lg bg-white/2 border border-white/5">
                 <span>Daily Market Sync:</span>
                 <span className="text-emerald-400 font-bold">Synchronized</span>
               </section>
-              <section className="flex justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5">
+              <section className="flex justify-between p-3 rounded-lg bg-white/2 border border-white/5">
                 <span>Revenue Telemetry:</span>
                 <span className="text-blue-400 font-bold">Secured</span>
               </section>
@@ -158,7 +158,7 @@ const About = () => {
       </section>
 
       {/* ── Performance Metrics ── */}
-      <section className="bg-white/[0.01] px-6 py-20 border-b border-white/10 relative z-10">
+      <section className="bg-white/1 px-6 py-20 border-b border-white/10 relative z-10">
         <section className="max-w-5xl mx-auto">
           <p className="text-[11px] uppercase font-mono tracking-widest text-gray-400 mb-4 text-center font-semibold">Ecosystem Metrics</p>
           <h2 className="font-poppins font-bold text-2xl md:text-3xl text-white mb-12 text-center tracking-tight">
@@ -168,7 +168,7 @@ const About = () => {
           <section className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {reasons.map(({ stat, label }) => (
               <section key={label} className="flex flex-col items-center text-center p-6 bg-[#0c0c0e] border border-white/10 rounded-2xl hover:border-blue-500/30 transition-all shadow-lg">
-                <span className="font-poppins font-bold text-2xl md:text-3xl text-white mb-2 text-blue-400">{stat}</span>
+                <span className="font-poppins font-bold text-2xl md:text-3xl text-white mb-2">{stat}</span>
                 <span className="text-gray-400 text-[10px] uppercase tracking-wider font-mono">{label}</span>
               </section>
             ))}
@@ -178,7 +178,7 @@ const About = () => {
 
       {/* ── CTA ── */}
       <section className="flex flex-col items-center justify-center text-center px-6 py-24 relative z-10">
-        <section className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 mb-4 backdrop-blur-md shadow-inner">
+        <section className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 mb-4 backdrop-blur-md shadow-inner">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
           <p className="text-[11px] uppercase font-mono tracking-widest text-gray-300 font-semibold">
             Get Started Today

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Search, ShoppingCart, CreditCard, Package } from "lucide-react";
+import { Search, ShoppingCart, ChevronRight,ChevronLeft,CreditCard, Package } from "lucide-react";
 
 const steps = [
   { 
@@ -32,7 +32,7 @@ const HowItWorks = () => (
   <section className="px-4 sm:px-6 py-8 bg-white dark:bg-[#0a0a0a] border-b border-zinc-200 dark:border-zinc-800/80 relative overflow-hidden transition-colors">
     
     {/* Ambient Glow Effects */}
-    <section className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[200px] sm:h-[350px] bg-blue-600/10 dark:bg-blue-600/10 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
+    <section className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-75 sm:w-150 h-87.5 sm:h-87.5 bg-blue-600/10 dark:bg-blue-600/10 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
 
     <section className="max-w-7xl mx-auto relative z-10">
       
@@ -44,10 +44,9 @@ const HowItWorks = () => (
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <section className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 mb-4 backdrop-blur-md shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-300 font-semibold">
-            Protocol Architecture
+        <section className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 mb-4 backdrop-blur-md shadow-sm">
+          <span className="font-mono flex items-center text-[10px] uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-300 font-semibold">
+           <ChevronLeft /> Step by Step Protocol <ChevronRight />
           </span>
         </section>
         
@@ -63,12 +62,12 @@ const HowItWorks = () => (
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative">
         
         {/* Connector Line for Desktop */}
-        <section className="hidden lg:block absolute top-[34%] left-[12%] right-[12%] h-[2px] bg-gradient-to-r from-transparent via-blue-500/30 dark:via-blue-500/40 to-transparent pointer-events-none" />
+        <section className="hidden lg:block absolute top-[34%] left-[12%] right-[12%] h-0.5 bg-linear-to-r from-transparent via-blue-500/30 dark:via-blue-500/40 to-transparent pointer-events-none" />
 
         {steps.map(({ icon: Icon, step, title, description }, i) => (
           <motion.section
             key={step}
-            className="flex flex-col items-center text-center p-6 sm:p-8 rounded-[2rem] bg-zinc-50/80 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/10 relative group hover:border-blue-500/40 hover:bg-white dark:hover:bg-white/[0.04] hover:shadow-2xl hover:shadow-blue-600/10 transition-all duration-500"
+            className="flex flex-col items-center text-center p-6 sm:p-8 rounded-4xl bg-zinc-50/80 dark:bg-white/2 border border-zinc-200/80 dark:border-white/10 relative group hover:border-blue-500/40 hover:bg-white dark:hover:bg-white/4 hover:shadow-2xl hover:shadow-blue-600/10 transition-all duration-500"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
