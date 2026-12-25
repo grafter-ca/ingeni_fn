@@ -20,6 +20,10 @@ import {
   Smartphone,
   Banknote,
   Wallet,
+  ExternalLink,
+  Image as ImageIcon,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { useOrderStore } from "../../store/useOrderStore";
 import { useAuthState } from "../../context/AuthContext";
@@ -76,6 +80,14 @@ interface OrderItem {
   };
 }
 
+interface PaymentRecord {
+  paymentProofUrl?: string | null;
+  transactionRef?: string | null;
+  provider?: string | null;
+  status?: string | null;
+  amount?: number | string | null;
+}
+
 interface Order {
   id: string;
   orderNumber: string;
@@ -87,11 +99,41 @@ interface Order {
   shippingFees?: number;
   paymentMethod?: PaymentMethod | string;
   paymentStatus?: string;
+  paymentProofUrl?: string | null;
+  paymentProof?: {
+    url?: string | null;
+    transactionRef?: string | null;
+    provider?: string | null;
+    status?: string | null;
+    amount?: number | string | null;
+  } | null;
+  payment?: PaymentRecord | null;
   status: string;
   totalAmount?: number;
   taxAmount?: number;
   items?: OrderItem[];
 }
+
+const getPaymentProofUrl = (order?: Order | null): string | null => {
+  if (!order) return null;
+  const candidate =
+    order.paymentProofUrl ||
+    order.paymentProof?.url ||
+    order.payment?.paymentProofUrl ||
+    null;
+  if (!candidate || typeof candidate !== "string") return null;
+  const trimmed = candidate.trim();
+  return trimmed.length > 0 ? trimmed : null;
+};
+
+const isLikelyImageUrl = (url: string): boolean => {
+  const clean = url.split("?")[0].toLowerCase();
+  return (
+    /\.(png|jpe?g|webp|gif|avif|bmp|svg)$/.test(clean) ||
+    clean.includes("/image/upload/") ||
+    clean.startsWith("data:image/")
+  );
+};
 
 export const VendorOrdersView = () => {
   const {
@@ -123,6 +165,8 @@ export const VendorOrdersView = () => {
   const [selectedOrderDetails, setSelectedOrderDetails] = useState<Order | null>(
     null,
   );
+  const [proofPreviewOrder, setProofPreviewOrder] = useState<Order | null>(null);
+  const [proofZoomed, setProofZoomed] = useState(false);
   const itemsPerPage = 6;
 
   useEffect(() => {
@@ -133,6 +177,21 @@ export const VendorOrdersView = () => {
       void fetchVendorOrders();
     }
   }, [isAuthLoading, canAccessVendorData, fetchVendorOrders]);
+
+  useEffect(() => {
+    if (!proofPreviewOrder) {
+      setProofZoomed(false);
+      return;
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setProofPreviewOrder(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [proofPreviewOrder]);
 
   const handleStatusChange = (status: string) => {
     if (typeof setStatusFilter === "function") {
@@ -160,6 +219,11 @@ export const VendorOrdersView = () => {
 
       const storeName = order?.items?.[0]?.vendor?.storeName || "";
       const methodLabel = getPaymentMethodLabel(order.paymentMethod).toLowerCase();
+      const txRef = (
+        order.paymentProof?.transactionRef ||
+        order.payment?.transactionRef ||
+        ""
+      ).toLowerCase();
 
       return (
         (order?.orderNumber && order.orderNumber.toLowerCase().includes(q)) ||
@@ -167,7 +231,8 @@ export const VendorOrdersView = () => {
         (order?.customerEmail &&
           order.customerEmail.toLowerCase().includes(q)) ||
         (storeName && storeName.toLowerCase().includes(q)) ||
-        methodLabel.includes(q)
+        methodLabel.includes(q) ||
+        txRef.includes(q)
       );
     });
   }, [safeOrders, searchQuery, paymentMethodFilter]);
@@ -235,6 +300,8 @@ export const VendorOrdersView = () => {
       }
     }
   };
+
+  const previewProofUrl = getPaymentProofUrl(proofPreviewOrder);
 
   return (
     <section className="space-y-6 animate-fadeIn">
@@ -330,7 +397,7 @@ export const VendorOrdersView = () => {
             />
             <input
               type="text"
-              placeholder="Search by order ID, email, store, or payment method..."
+              placeholder="Search by order ID, email, store, tx ref, or method..."
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -382,45 +449,49 @@ export const VendorOrdersView = () => {
           <table className="w-full text-left border-collapse font-mono text-xs">
             <thead>
               <tr className="border-b border-white/10 text-gray-500 text-[10px] uppercase tracking-wider bg-white/1">
-                <th className="py-4 px-6">Order / Date</th>
-                <th className="py-4 px-6">Customer &amp; Address</th>
-                <th className="py-4 px-6">Payment &amp; Method</th>
-                <th className="py-4 px-6">Net Earnings</th>
-                <th className="py-4 px-6">Commission (8%)</th>
-                <th className="py-4 px-6">Order Status</th>
-                <th className="py-4 px-6 text-right">Actions</th>
+                <th className="py-4 px-5">Order / Date</th>
+                <th className="py-4 px-5">Customer &amp; Address</th>
+                <th className="py-4 px-5">Payment &amp; Method</th>
+                <th className="py-4 px-5">Payment Proof</th>
+                <th className="py-4 px-5">Net Earnings</th>
+                <th className="py-4 px-5">Commission (8%)</th>
+                <th className="py-4 px-5">Order Status</th>
+                <th className="py-4 px-5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="sectionide-y sectionide-white/5">
+            <tbody className="divide-y divide-white/5">
               {loading ? (
                 Array.from({ length: 5 }).map((_, index) => (
                   <tr key={`skeleton-${index}`} className="animate-pulse">
-                    <td className="py-4 px-6">
+                    <td className="py-4 px-5">
                       <section className="h-4 w-20 bg-white/10 rounded mb-1.5" />
                       <section className="h-3 w-14 bg-white/5 rounded" />
                     </td>
-                    <td className="py-4 px-6">
+                    <td className="py-4 px-5">
                       <section className="h-4 w-36 bg-white/10 rounded mb-1.5" />
                       <section className="h-3 w-24 bg-white/5 rounded" />
                     </td>
-                    <td className="py-4 px-6">
+                    <td className="py-4 px-5">
                       <section className="h-6 w-24 bg-white/10 rounded-full" />
                     </td>
-                    <td className="py-4 px-6">
+                    <td className="py-4 px-5">
+                      <section className="h-12 w-16 bg-white/10 rounded-xl" />
+                    </td>
+                    <td className="py-4 px-5">
                       <section className="h-4 w-20 bg-white/10 rounded mb-1" />
                       <section className="h-3 w-12 bg-white/5 rounded" />
                     </td>
-                    <td className="py-4 px-6">
+                    <td className="py-4 px-5">
                       <section className="h-4 w-16 bg-white/10 rounded mb-1" />
                       <section className="h-3 w-10 bg-white/5 rounded" />
                     </td>
-                    <td className="py-4 px-6">
+                    <td className="py-4 px-5">
                       <section className="space-y-2">
                         <section className="h-6 w-24 bg-white/10 rounded-full" />
                         <section className="h-6 w-28 bg-white/5 rounded-lg" />
                       </section>
                     </td>
-                    <td className="py-4 px-6 text-right">
+                    <td className="py-4 px-5 text-right">
                       <section className="flex items-center justify-end space-x-1.5">
                         <section className="h-8 w-8 bg-white/10 rounded-xl" />
                         <section className="h-8 w-8 bg-white/10 rounded-xl" />
@@ -431,7 +502,7 @@ export const VendorOrdersView = () => {
               ) : displayedOrders.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={7}
+                    colSpan={8}
                     className="text-center py-16 text-gray-500 font-mono text-xs"
                   >
                     No orders matching your criteria found.
@@ -456,10 +527,14 @@ export const VendorOrdersView = () => {
 
                   const customerEmail =
                     order.email || order.customerEmail || "No email provided";
+                  const proofUrl = getPaymentProofUrl(order);
+                  const txRef =
+                    order.paymentProof?.transactionRef ||
+                    order.payment?.transactionRef;
 
                   return (
                     <tr key={order.id} className="hover:bg-white/2 transition">
-                      <td className="py-4 px-6 font-bold text-white">
+                      <td className="py-4 px-5 font-bold text-white">
                         #{order.orderNumber}
                         <span className="block text-[10px] text-gray-500 font-normal">
                           {new Date(
@@ -468,7 +543,7 @@ export const VendorOrdersView = () => {
                         </span>
                       </td>
 
-                      <td className="py-4 px-6">
+                      <td className="py-4 px-5">
                         <span className="text-gray-200 font-bold block">
                           {customerEmail}
                         </span>
@@ -480,7 +555,7 @@ export const VendorOrdersView = () => {
                       </td>
 
                       {/* Payment Method, Status Badge & Toggle Dropdown */}
-                      <td className="py-4 px-6">
+                      <td className="py-4 px-5">
                         <section className="flex flex-col gap-1.5 items-start">
                           <span className="text-[10px] text-gray-300 font-semibold">
                             {getPaymentMethodLabel(order.paymentMethod)} · RWF{" "}
@@ -542,8 +617,46 @@ export const VendorOrdersView = () => {
                         </section>
                       </td>
 
+                      {/* Clickable Payment Proof Column */}
+                      <td className="py-4 px-5">
+                        {proofUrl ? (
+                          <button
+                            type="button"
+                            onClick={() => setProofPreviewOrder(order)}
+                            title="Click to inspect payment proof clearly"
+                            className="group relative flex items-center gap-2.5 p-1.5 pr-3 rounded-xl bg-white/5 hover:bg-blue-500/15 border border-white/10 hover:border-blue-500/40 transition cursor-pointer text-left"
+                          >
+                            {isLikelyImageUrl(proofUrl) ? (
+                              <img
+                                src={proofUrl}
+                                alt={`Payment proof for ${order.orderNumber}`}
+                                className="w-12 h-12 rounded-lg object-cover border border-white/10 shrink-0 group-hover:scale-105 transition"
+                              />
+                            ) : (
+                              <span className="w-12 h-12 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                                <ImageIcon size={18} />
+                              </span>
+                            )}
+                            <span className="flex flex-col min-w-0">
+                              <span className="text-[10px] font-bold text-blue-300 group-hover:text-white inline-flex items-center gap-1">
+                                View Proof <ZoomIn size={11} />
+                              </span>
+                              {txRef && (
+                                <span className="text-[9px] text-gray-400 truncate max-w-28">
+                                  {txRef}
+                                </span>
+                              )}
+                            </span>
+                          </button>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/3 border border-white/10 text-[10px] text-gray-500">
+                            No proof
+                          </span>
+                        )}
+                      </td>
+
                       {/* Net Earnings */}
-                      <td className="py-4 px-6">
+                      <td className="py-4 px-5">
                         {isReady ? (
                           <section className="space-y-0.5">
                             <span className="text-emerald-400 font-bold">
@@ -566,7 +679,7 @@ export const VendorOrdersView = () => {
                       </td>
 
                       {/* Commission Breakdown */}
-                      <td className="py-4 px-6">
+                      <td className="py-4 px-5">
                         <section className="space-y-0.5">
                           <span className="text-gray-400 font-bold">
                             RWF {commission.toLocaleString()}
@@ -578,7 +691,7 @@ export const VendorOrdersView = () => {
                       </td>
 
                       {/* Fulfillment Status & Toggle Dropdown */}
-                      <td className="py-4 px-6">
+                      <td className="py-4 px-5">
                         <section className="flex flex-col gap-1.5 items-start">
                           <span
                             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold ${
@@ -651,7 +764,7 @@ export const VendorOrdersView = () => {
                       </td>
 
                       {/* Actions */}
-                      <td className="py-4 px-6 text-right">
+                      <td className="py-4 px-5 text-right">
                         <section className="flex items-center justify-end space-x-1.5">
                           <button
                             type="button"
@@ -711,6 +824,91 @@ export const VendorOrdersView = () => {
         )}
       </section>
 
+      {/* Payment Proof Lightbox Modal */}
+      {proofPreviewOrder && previewProofUrl && (
+        <section
+          onClick={() => setProofPreviewOrder(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn"
+        >
+          <section
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl max-h-[92vh] rounded-3xl bg-[#0c0c0e] border border-white/15 shadow-2xl overflow-hidden flex flex-col"
+          >
+            <section className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-white/10 font-mono text-xs">
+              <div>
+                <span className="text-[10px] uppercase tracking-widest text-blue-400 block">
+                  Payment Proof Verification
+                </span>
+                <h3 className="font-poppins font-bold text-base text-white">
+                  Order #{proofPreviewOrder.orderNumber}
+                </h3>
+                <p className="text-[11px] text-gray-400 mt-0.5">
+                  Ref:{" "}
+                  <span className="text-gray-200">
+                    {proofPreviewOrder.paymentProof?.transactionRef ||
+                      proofPreviewOrder.payment?.transactionRef ||
+                      "N/A"}
+                  </span>{" "}
+                  · Status:{" "}
+                  <span className="text-amber-300">
+                    {proofPreviewOrder.paymentStatus || "PENDING"}
+                  </span>
+                </p>
+              </div>
+
+              <section className="flex items-center gap-2">
+                {isLikelyImageUrl(previewProofUrl) && (
+                  <button
+                    type="button"
+                    onClick={() => setProofZoomed((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition cursor-pointer"
+                  >
+                    {proofZoomed ? <ZoomOut size={14} /> : <ZoomIn size={14} />}
+                    {proofZoomed ? "Fit" : "Zoom"}
+                  </button>
+                )}
+                <a
+                  href={previewProofUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition"
+                >
+                  Open Original <ExternalLink size={14} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setProofPreviewOrder(null)}
+                  className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </section>
+            </section>
+
+            <section className="flex-1 overflow-auto p-6 bg-[#070709] flex items-center justify-center">
+              {isLikelyImageUrl(previewProofUrl) ? (
+                <img
+                  src={previewProofUrl}
+                  alt={`Payment proof for order ${proofPreviewOrder.orderNumber}`}
+                  className={`rounded-2xl border border-white/10 transition-all ${
+                    proofZoomed
+                      ? "max-w-none w-[160%] h-auto cursor-zoom-out"
+                      : "max-w-full max-h-[70vh] object-contain cursor-zoom-in"
+                  }`}
+                  onClick={() => setProofZoomed((prev) => !prev)}
+                />
+              ) : (
+                <iframe
+                  src={previewProofUrl}
+                  title={`Payment proof document for order ${proofPreviewOrder.orderNumber}`}
+                  className="w-full h-[68vh] rounded-2xl border border-white/10 bg-white"
+                />
+              )}
+            </section>
+          </section>
+        </section>
+      )}
+
       {/* Order Details Modal */}
       {selectedOrderDetails &&
         (() => {
@@ -743,6 +941,16 @@ export const VendorOrdersView = () => {
           const orderItems = Array.isArray(selectedOrderDetails.items)
             ? selectedOrderDetails.items
             : [];
+
+          const detailProofUrl = getPaymentProofUrl(selectedOrderDetails);
+          const detailTxRef =
+            selectedOrderDetails.paymentProof?.transactionRef ||
+            selectedOrderDetails.payment?.transactionRef ||
+            "N/A";
+          const detailProvider =
+            selectedOrderDetails.paymentProof?.provider ||
+            selectedOrderDetails.payment?.provider ||
+            getPaymentMethodLabel(selectedOrderDetails.paymentMethod);
 
           return (
             <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
@@ -814,11 +1022,111 @@ export const VendorOrdersView = () => {
                   </section>
                 </section>
 
+                {/* Payment Proof Verification Section */}
+                <section className="space-y-3">
+                  <section className="flex items-center justify-between gap-2">
+                    <h3 className="font-poppins font-semibold text-sm text-gray-300 uppercase tracking-wider">
+                      Payment Proof
+                    </h3>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase border ${
+                        selectedOrderDetails.paymentStatus === "SUCCESS"
+                          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                          : selectedOrderDetails.paymentStatus === "FAILED"
+                            ? "bg-rose-500/10 text-rose-400 border-rose-500/20"
+                            : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                      }`}
+                    >
+                      {selectedOrderDetails.paymentStatus || "INITIALIZED"}
+                    </span>
+                  </section>
+
+                  <section className="p-4 rounded-2xl bg-white/2 border border-white/10 font-mono text-xs space-y-3">
+                    {detailProofUrl ? (
+                      <section className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        {isLikelyImageUrl(detailProofUrl) ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setProofPreviewOrder(selectedOrderDetails)
+                            }
+                            title="Click to inspect full-size proof"
+                            className="group relative rounded-xl overflow-hidden border border-white/15 hover:border-blue-500/50 transition cursor-pointer shrink-0"
+                          >
+                            <img
+                              src={detailProofUrl}
+                              alt={`Payment proof for order ${selectedOrderDetails.orderNumber}`}
+                              className="w-40 h-28 object-cover group-hover:scale-105 transition"
+                            />
+                            <span className="absolute inset-x-0 bottom-0 bg-black/75 text-white text-[10px] py-1 flex items-center justify-center gap-1">
+                              <ZoomIn size={11} /> Inspect
+                            </span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setProofPreviewOrder(selectedOrderDetails)
+                            }
+                            className="w-40 h-28 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-300 flex flex-col items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                          >
+                            <ImageIcon size={22} />
+                            <span className="text-[10px] font-bold">
+                              Preview Proof
+                            </span>
+                          </button>
+                        )}
+
+                        <section className="space-y-1.5 min-w-0 flex-1">
+                          <p className="text-gray-400">
+                            Provider:{" "}
+                            <span className="text-white font-bold">
+                              {detailProvider}
+                            </span>
+                          </p>
+                          <p className="text-gray-400">
+                            Transaction Ref:{" "}
+                            <span className="text-blue-300 font-bold">
+                              {detailTxRef}
+                            </span>
+                          </p>
+                          <p className="text-gray-500 break-all text-[11px]">
+                            {detailProofUrl}
+                          </p>
+                          <section className="flex flex-wrap items-center gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setProofPreviewOrder(selectedOrderDetails)
+                              }
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] transition cursor-pointer"
+                            >
+                              <ZoomIn size={12} /> Full-Screen Lightbox
+                            </button>
+                            <a
+                              href={detailProofUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-gray-200 text-[11px] transition"
+                            >
+                              <ExternalLink size={12} /> Open Original
+                            </a>
+                          </section>
+                        </section>
+                      </section>
+                    ) : (
+                      <p className="text-gray-500">
+                        No payment proof uploaded for this order yet.
+                      </p>
+                    )}
+                  </section>
+                </section>
+
                 <section className="space-y-3">
                   <h3 className="font-poppins font-semibold text-sm text-gray-300 uppercase tracking-wider">
                     Order Items ({orderItems.length})
                   </h3>
-                  <section className="rounded-2xl bg-white/2 border border-white/10 sectionide-y sectionide-white/5 font-mono text-xs">
+                  <section className="rounded-2xl bg-white/2 border border-white/10 divide-y divide-white/5 font-mono text-xs">
                     {orderItems.length === 0 ? (
                       <section className="p-4 text-gray-500 text-center">
                         No line-item details attached to this order.
@@ -839,7 +1147,9 @@ export const VendorOrdersView = () => {
                             className="p-3.5 flex items-center justify-between gap-4"
                           >
                             <section>
-                              <section className="text-white font-bold">{title}</section>
+                              <section className="text-white font-bold">
+                                {title}
+                              </section>
                               <section className="text-[11px] text-gray-500">
                                 Qty: {qty} × RWF {unitPrice.toLocaleString()}
                               </section>
