@@ -1,9 +1,19 @@
 // components/vendor/VendorRequestModal.tsx
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "../../components/ui/Button";
-import { X, Store, Lock, Loader2, Sparkles } from "lucide-react";
+import {
+  X,
+  Store,
+  Lock,
+  Loader2,
+  Sparkles,
+  Phone,
+  MapPin,
+  Wallet,
+  Building2,
+} from "lucide-react";
 import { useAuthState } from "../../context/AuthContext";
 import { useVendorStore } from "../../store/vendorStore";
 import toast from "react-hot-toast";
@@ -13,17 +23,40 @@ interface VendorRequestModalProps {
   onClose: () => void;
 }
 
-export default function VendorRequestModal({ isOpen, onClose }: VendorRequestModalProps) {
+export default function VendorRequestModal({
+  isOpen,
+  onClose,
+}: VendorRequestModalProps) {
   const navigate = useNavigate();
   const user = useAuthState();
   const requestOnboarding = useVendorStore((state) => state.requestOnboarding);
 
+  const [storeName, setStoreName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [momoCode, setMomoCode] = useState("");
+  const [address, setAddress] = useState("");
   const [businessDescription, setBusinessDescription] = useState("");
+
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (isOpen && user?.user?.phone && !phone) {
+      setPhone(user.user.phone);
+    }
+  }, [isOpen, user?.user?.phone, phone]);
+
   if (!isOpen) return null;
+
+  const resetForm = () => {
+    setStoreName("");
+    setPhone(user?.user?.phone || "");
+    setMomoCode("");
+    setAddress("");
+    setBusinessDescription("");
+    setError("");
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,12 +65,23 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
 
     const toastId = toast.loading("Transmitting vendor request...");
 
+    const structuredRequest = [
+      `Store Name: ${storeName.trim()}`,
+      `Phone: ${phone.trim()}`,
+      `MoMo Code/Number: ${momoCode.trim() || "Not provided"}`,
+      `Business Address: ${address.trim()}`,
+      `Description & Inventory Scope: ${businessDescription.trim()}`,
+    ].join("\n");
+
     try {
-      await requestOnboarding(businessDescription);
+      await requestOnboarding(structuredRequest);
       toast.success("Vendor application successfully sent!", { id: toastId });
       setSubmitted(true);
     } catch (err: any) {
-      const errorMsg = err?.response?.data?.message || err.message || "Failed to submit vendor request.";
+      const errorMsg =
+        err?.response?.data?.message ||
+        err.message ||
+        "Failed to submit vendor request.";
       setError(errorMsg);
       toast.error(errorMsg, { id: toastId });
     } finally {
@@ -48,9 +92,8 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
   return (
     <AnimatePresence>
       <section className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto select-none">
-        
         {/* Backdrop */}
-        <motion.section 
+        <motion.section
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -64,14 +107,14 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-zinc-200 dark:border-white/15 rounded-[2rem] w-full max-w-lg p-6 sm:p-8 relative shadow-2xl shadow-black/20 dark:shadow-black/90 overflow-hidden z-10 my-auto"
+          className="bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-zinc-200 dark:border-white/15 rounded-4xl w-full max-w-lg p-6 sm:p-8 relative shadow-2xl shadow-black/20 dark:shadow-black/90 overflow-hidden z-10 my-auto max-h-[90vh] overflow-y-auto"
         >
-          
           {/* Subtle Ambient Glow */}
           <section className="absolute -top-24 -right-24 w-48 h-48 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Close Button */}
-          <button 
+          <button
+            type="button"
             onClick={onClose}
             disabled={loading}
             className="absolute top-5 right-5 text-zinc-400 hover:text-zinc-900 dark:text-gray-400 dark:hover:text-white p-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-white/5 dark:hover:bg-white/10 transition-all disabled:opacity-50 cursor-pointer"
@@ -90,9 +133,10 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                 Authentication Required
               </h2>
               <p className="text-zinc-500 dark:text-gray-400 text-xs sm:text-sm mb-8 max-w-sm mx-auto leading-relaxed font-light">
-                You must sign in or register an account before submitting a vendor onboarding request.
+                You must sign in or register an account before submitting a
+                vendor onboarding request.
               </p>
-              
+
               <section className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
                   label="Sign In"
@@ -124,7 +168,9 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                 Request Dispatched
               </h2>
               <p className="text-zinc-500 dark:text-gray-400 text-xs sm:text-sm mb-8 max-w-sm mx-auto leading-relaxed font-light">
-                Your application has been successfully transmitted to the admin team. We will review your inventory scope and follow up via email.
+                Your application has been successfully transmitted to the admin
+                team. We will review your store details and inventory scope and
+                follow up via email.
               </p>
               <Button
                 label="Close Window"
@@ -132,7 +178,7 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                 className="w-full justify-center"
                 onClick={() => {
                   setSubmitted(false);
-                  setBusinessDescription("");
+                  resetForm();
                   onClose();
                 }}
               />
@@ -149,7 +195,10 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                     Request Vendor Account
                   </h2>
                   <p className="text-xs text-zinc-500 dark:text-gray-400 font-mono mt-0.5">
-                    Authenticated as <span className="text-zinc-800 dark:text-gray-200 font-medium">{user.user.email}</span>
+                    Authenticated as{" "}
+                    <span className="text-zinc-800 dark:text-gray-200 font-medium">
+                      {user.user.email}
+                    </span>
                   </p>
                 </section>
               </section>
@@ -161,18 +210,87 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
                 </section>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Store / Business Name */}
                 <section>
-                  <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-2 font-semibold flex items-center gap-1.5">
+                  <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
+                    <Building2 size={12} className="text-blue-500" />
+                    Store / Business Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={storeName}
+                    onChange={(e) => setStoreName(e.target.value)}
+                    placeholder="e.g. Kigali Tech Hub Ltd"
+                    className="w-full bg-zinc-50 dark:bg-white/2 border border-zinc-200 dark:border-white/10 rounded-xl p-3 text-zinc-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500 transition-all shadow-sm"
+                    required
+                    disabled={loading}
+                  />
+                </section>
+
+                {/* Phone & MoMo Code */}
+                <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <section>
+                    <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
+                      <Phone size={12} className="text-blue-500" />
+                      Phone Number
+                    </label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+250 7XX XXX XXX"
+                      className="w-full bg-zinc-50 dark:bg-white/2 border border-zinc-200 dark:border-white/10 rounded-xl p-3 text-zinc-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500 transition-all shadow-sm"
+                      required
+                      disabled={loading}
+                    />
+                  </section>
+
+                  <section>
+                    <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
+                      <Wallet size={12} className="text-blue-500" />
+                      MoMo Code
+                    </label>
+                    <input
+                      type="text"
+                      value={momoCode}
+                      onChange={(e) => setMomoCode(e.target.value)}
+                      placeholder="e.g. x00xxxx"
+                      className="w-full bg-zinc-50 dark:bg-white/2 border border-zinc-200 dark:border-white/10 rounded-xl p-3 text-zinc-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500 transition-all shadow-sm"
+                      disabled={loading}
+                    />
+                  </section>
+                </section>
+
+                {/* Business Address / Location */}
+                <section>
+                  <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
+                    <MapPin size={12} className="text-blue-500" />
+                    Business Location *
+                  </label>
+                  <input
+                    type="text"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="e.g. KN 4 Ave, Nyarugenge, Kigali"
+                    className="w-full bg-zinc-50 dark:bg-white/2 border border-zinc-200 dark:border-white/10 rounded-xl p-3 text-zinc-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500 transition-all shadow-sm"
+                    required
+                    disabled={loading}
+                  />
+                </section>
+
+                {/* Business Description & Inventory Scope */}
+                <section>
+                  <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-400 mb-1.5 font-semibold md:flex items-center gap-1.5">
                     <Sparkles size={12} className="text-blue-500" />
-                    Business Description & Inventory Scope
+                    Business Description &amp; Inventory Scope *
                   </label>
                   <textarea
                     rows={4}
                     value={businessDescription}
                     onChange={(e) => setBusinessDescription(e.target.value)}
-                    placeholder="Detail what type of products you sell, your business registration name, or catalog background..."
-                    className="w-full bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/10 rounded-2xl p-4 text-zinc-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500 transition-all resize-none shadow-sm"
+                    placeholder="Detail what products you sell, estimated catalog size, business registration/TIN details, or storefront background..."
+                    className="w-full bg-zinc-50 dark:bg-white/2 border border-zinc-200 dark:border-white/10 rounded-2xl p-3.5 text-zinc-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-blue-500 transition-all resize-none shadow-sm"
                     required
                     disabled={loading}
                   />
@@ -195,7 +313,6 @@ export default function VendorRequestModal({ isOpen, onClose }: VendorRequestMod
               </form>
             </section>
           )}
-
         </motion.section>
       </section>
     </AnimatePresence>

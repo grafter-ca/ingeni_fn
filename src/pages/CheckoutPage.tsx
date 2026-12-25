@@ -598,9 +598,13 @@ const CheckoutPage = () => {
                           {item.name}
                         </h3>
                         <p className="text-xs text-gray-500">
-                          Qty: {item.quantity}
-                          {vendorMomoCode ? ` • MoMo: ${vendorMomoCode}` : ""}
-                          {vendorPhone ? ` • Tel: ${vendorPhone}` : ""}
+                          Qty: {item.quantity === 1 || item.quantity === 0? `${item.quantity } Item`: "`${item.quantity } Items`"}
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          {vendorMomoCode ? ` MoMo: ${vendorMomoCode}` : ""}
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          {vendorPhone ? `Tel: ${vendorPhone}` : ""}
                         </p>
                       </section>
 

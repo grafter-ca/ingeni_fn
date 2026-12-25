@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import Button from "../../components/ui/Button";
-import { ArrowRight, UserPlus, Store } from "lucide-react";
+import { ArrowRight, UserPlus, Store,ChevronLeft,ChevronRight} from "lucide-react";
 import { useAuthState } from "../../context/AuthContext";
 import VendorRequestModal from "../../components/common/VendorRequestModal";
 
@@ -15,23 +15,25 @@ const CallToAction = () => {
     <section className="px-4 sm:px-6 py-16 md:py-24 flex flex-col items-center text-center gap-6 relative overflow-hidden bg-white dark:bg-[#0a0a0a] border-t border-zinc-200 dark:border-zinc-800/80 transition-colors">
       
       {/* Subtle Background Glow */}
-      <section className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[650px] h-[200px] sm:h-[350px] bg-blue-600/10 dark:bg-blue-600/10 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
+      <section className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-87.5 sm:w-162.5 h-50 sm:h-87.5 bg-blue-600/10 dark:bg-blue-600/10 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
 
       {/* Infinite shimmer line */}
       <motion.section
-        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"
+        className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-blue-500/50 to-transparent"
         animate={{ x: ["-100%", "100%"] }}
         transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
       />
 
       <motion.section 
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/10 mb-2 backdrop-blur-md z-10 shadow-sm"
+        className="inline-flex text-[10px] items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/4 border border-zinc-200 dark:border-white/10 mb-2 backdrop-blur-md z-10 shadow-sm"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
-        <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-300 font-semibold">
+        <span className="flex items-center">
+          <ChevronLeft /><span className="font-bold">/</span><ChevronRight />
+        </span>
+        <span className="font-mono  uppercase tracking-[0.2em] text-zinc-600 dark:text-gray-300 font-semibold">
           The Ingeni Experience
         </span>
       </motion.section>

@@ -106,7 +106,7 @@ export const ProfilePage = () => {
           {/* Header Section */}
           <section className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#0c0c0e] border border-white/10 p-6 rounded-3xl backdrop-blur-xl shadow-2xl">
             <section className="flex items-center gap-4">
-              <section className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-2xl font-bold uppercase overflow-hidden shadow-lg shrink-0 border border-white/10">
+              <section className="w-16 h-16 rounded-2xl bg-linear-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white text-2xl font-bold uppercase overflow-hidden shadow-lg shrink-0 border border-white/10">
                 {user.image ? (
                   <img src={user.image} alt={user.name} className="w-full h-full object-cover" />
                 ) : (
